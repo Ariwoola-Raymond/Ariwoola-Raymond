@@ -105,7 +105,7 @@
           <p class="section__label">About Me</p>
           <h2>Transforming Organizations<br>Through <span class="gradient-text">People & Culture</span></h2>
           <p class="about__description">
-            {{about.lead}} {{about.builder}}
+            {{about.lead}} {{about.focus}} {{about.builder}}
           </p>
           <div class="about__stats">
 {{#each metrics}}
@@ -183,6 +183,8 @@
       </div>
     </div>
   </section>
+
+{{> ai-leadership}}
 
 {{> people-experience}}
 
@@ -300,12 +302,6 @@
         </p>
 
         <div class="contact__links">
-          <a href="mailto:{{person.email}}" class="contact__link">
-            <span class="contact__link-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            </span>
-            {{person.email}}
-          </a>
           <a href="{{person.linkedin.url}}" target="_blank" rel="noopener noreferrer" class="contact__link">
             <span class="contact__link-icon">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
@@ -315,7 +311,7 @@
         </div>
 
         <div class="contact__cta">
-          <a href="mailto:{{person.email}}" class="btn btn--primary">Send Me a Message</a>
+          <a href="{{person.linkedin.url}}" target="_blank" rel="noopener noreferrer" class="btn btn--primary">Message Me on LinkedIn</a>
         </div>
       </div>
     </div>
@@ -337,7 +333,6 @@
   </button>
 
   <script src="{{theme.path}}script.js"></script>
-  <script src="/assets/mailto-help.js"></script>
   <script src="/assets/resume-fab.js" defer></script>
   <link rel="stylesheet" href="/assets/projects-launcher.css">
   <script src="/assets/projects-launcher.js" defer></script>

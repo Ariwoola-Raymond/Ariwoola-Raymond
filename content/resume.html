@@ -29,7 +29,7 @@
 </head>
 <body>
   <h1>{{person.name}}</h1>
-  <p class="contact"><a href="mailto:{{person.email}}">{{person.email}}</a> | <a href="{{person.linkedin.url}}">{{person.linkedin.url}}</a></p>
+  <p class="contact">{{person.location}} | <a href="{{person.linkedin.url}}">{{person.linkedin.url}}</a></p>
 
   <h2>Professional Summary</h2>
   <p>{{resume.summary}}</p>
@@ -71,7 +71,9 @@
   <h2>Education</h2>
   <ul>
 {{#each education}}
+{{#unless hideOnCv}}
     <li>{{degree}} – {{school}}{{#if active}} (ongoing){{/if}}</li>
+{{/unless}}
 {{/each}}
   </ul>
   </div>

@@ -320,7 +320,28 @@ h1, h2, h3 { color: var(--ink); font-family: var(--display); }
 .node__list li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid var(--signal); }
 
 /* ===========================
-   02 SYSTEMS — four components on a shared bus
+   AI & DIGITAL — principles as nodes, then the stack as wired layers
+   =========================== */
+.sub { margin: clamp(30px, 4vw, 46px) 0 14px; font-size: 1.3rem; font-weight: 700; letter-spacing: -.02em; }
+.sub__note { max-width: 62ch; margin: -6px 0 18px; color: var(--muted); text-wrap: pretty; }
+.tenets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+
+.stack { position: relative; display: grid; gap: 10px; padding-left: 34px; }
+.stack::before { content: ""; position: absolute; left: 9px; top: 26px; bottom: 26px; width: 2px; background: var(--line-3); }
+.stack > .node {
+  display: grid; grid-template-columns: 5.4rem minmax(0, 13rem) minmax(0, 1fr);
+  align-items: center; gap: 8px 22px; padding-block: 16px;
+}
+.stack > .node::before {
+  content: ""; position: absolute; left: -31px; top: calc(50% - 6px); width: 12px; height: 12px;
+  border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 4px var(--bg-2);
+}
+.stack > .node::after { content: ""; position: absolute; left: -19px; top: calc(50% - 1px); width: 19px; height: 2px; background: var(--line-3); }
+.stack .node__type { font: 500 .68rem/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.stack .ports { margin: 0; padding: 0; }
+
+/* ===========================
+   SYSTEMS — four components on a shared bus
    =========================== */
 .bus { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 30px; }
 .bus::before, .bus::after { content: ""; position: absolute; background: var(--line-3); }
@@ -355,7 +376,7 @@ h1, h2, h3 { color: var(--ink); font-family: var(--display); }
 #people-experience::before { display: none; }
 #people-experience .pce-wrap { width: min(var(--wrap), 100% - 2 * var(--gutter)); }
 #people-experience .pce-kicker { color: var(--signal-text); font: 500 .72rem/1.5 var(--mono); letter-spacing: .12em; }
-#people-experience .pce-kicker::before { content: "N.05"; margin-right: 12px; padding: 2px 9px; border: 1px solid var(--line-3); border-radius: 6px; color: var(--ink); }
+#people-experience .pce-kicker::before { content: "N.06"; margin-right: 12px; padding: 2px 9px; border: 1px solid var(--line-3); border-radius: 6px; color: var(--ink); }
 #people-experience .pce-title { font-family: var(--display); font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.2rem); font-weight: 800; line-height: 1.05; letter-spacing: -.035em; text-wrap: balance; }
 #people-experience .pce-grid { gap: 14px; }
 #people-experience .pce-card,
@@ -433,6 +454,9 @@ h1, h2, h3 { color: var(--ink); font-family: var(--display); }
    =========================== */
 @media (max-width: 1080px) {
   .caps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tenets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stack > .node { grid-template-columns: 5.4rem minmax(0, 1fr); }
+  .stack > .node .ports { grid-column: 1 / -1; }
   .lab { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lab > .node, .lab > .node:nth-child(n+4) { grid-column: auto; }
   .lab > .node:last-child:nth-child(odd) { grid-column: 1 / -1; }
@@ -459,7 +483,11 @@ h1, h2, h3 { color: var(--ink); font-family: var(--display); }
   .bus { grid-template-columns: 1fr; gap: 22px; }
   .bus::before { display: none; }
   .bus::after { left: 28px; }
-  .caps, .lab, .creds, .signals { grid-template-columns: 1fr; }
+  .caps, .lab, .creds, .signals, .tenets { grid-template-columns: 1fr; }
+  .stack { padding-left: 26px; }
+  .stack > .node { grid-template-columns: 1fr; }
+  .stack > .node::before { left: -23px; }
+  .stack > .node::after { left: -11px; width: 11px; }
   .track { padding-left: 34px; }
   .track::before { left: 8px; }
   .stop__dot { left: -34px; }

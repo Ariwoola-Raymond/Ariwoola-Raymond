@@ -16,9 +16,9 @@
   function pad(n) { return (n < 10 ? '0' : '') + n; }
 
   /* ----- Palette ----- */
-  var PALETTES = ['petrol', 'midnight', 'graphite'];
+  var PALETTES = ['petrol', 'midnight', 'graphite', 'mono'];
   var PALETTE_KEY = 'ra-theme-brief';
-  var THEME_COLOR = { petrol: '#071d22', midnight: '#0a1020', graphite: '#111213' };
+  var THEME_COLOR = { petrol: '#071d22', midnight: '#0a1020', graphite: '#111213', mono: '#0a0a0a' };
 
   var paletteBtn = doc.getElementById('paletteBtn');
   var swatches = $$('[data-set-theme]');
@@ -32,7 +32,7 @@
       s.setAttribute('aria-pressed', String(s.getAttribute('data-set-theme') === name));
     });
     if (paletteBtn) {
-      paletteBtn.setAttribute('aria-label', 'Change colour palette. Current: ' + name + '.');
+      paletteBtn.setAttribute('aria-label', 'Change colour palette. Current: ' + (name === 'mono' ? 'black and white' : name) + '.');
     }
     if (persist) {
       try { localStorage.setItem(PALETTE_KEY, name); } catch (e) { /* storage unavailable */ }

@@ -1,0 +1,36 @@
+  <!-- AI & digital leadership: shared by the older themes, written from content/site.json -->
+  <section id="ai" class="ail-section" aria-labelledby="ail-title">
+    <div class="ail-wrap">
+      <header class="ail-header">
+        <p class="ail-kicker">{{ai.kicker}}</p>
+        <h2 class="ail-title" id="ail-title">{{ai.title}}</h2>
+        <p class="ail-lead">{{ai.lead}}</p>
+      </header>
+
+      <h3 class="ail-sub">{{ai.principlesTitle}}</h3>
+      <ol class="ail-grid">
+{{#each ai.principles}}
+        <li class="ail-card">
+          <span class="ail-card__number">{{@num2}}</span>
+          <h4>{{title}}</h4>
+          <p>{{text}}</p>
+        </li>
+{{/each}}
+      </ol>
+
+      <h3 class="ail-sub">{{ai.stackTitle}}</h3>
+      <p class="ail-note">{{ai.stackNote}}</p>
+      <ol class="ail-stack">
+{{#each ai.stack}}
+        <li>
+          <b>{{layer}}</b>
+          <ul>
+{{#each items}}
+            <li>{{this}}</li>
+{{/each}}
+          </ul>
+        </li>
+{{/each}}
+      </ol>
+    </div>
+  </section>

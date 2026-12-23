@@ -11,7 +11,7 @@
       { "slug": "systems-view", "name": "Systems View" }
     ],
     "pages": [],
-    "unpublishedAssets": ["profile.jpg", "people-experience.js"]
+    "unpublishedAssets": ["profile.jpg", "people-experience.js", "mailto-help.js"]
   },
 
   "person": {
@@ -19,7 +19,6 @@
     "firstName": "Raymond",
     "lastName": "Ariwoola",
     "location": "Dubai, UAE",
-    "email": "raymondariwoola@gmail.com",
     "linkedin": { "url": "https://www.linkedin.com/in/raym0ndy", "label": "linkedin.com/in/raym0ndy" },
     "sameAs": ["https://www.linkedin.com/in/raym0ndy"],
     "languages": [
@@ -32,14 +31,58 @@
     "title": "Technology & People Transformation Leader",
     "short": "Technology & People Transformation",
     "pageTitle": "Raymond Ariwoola — Technology & People Transformation Leader",
-    "metaDescription": "Technology & People Transformation Leader. Senior Manager, Customer Experience & Digital Transformation at American Hospital Dubai, after 11 years of enterprise transformation at Emirates NBD.",
-    "ogDescription": "Senior Manager, Customer Experience & Digital Transformation at American Hospital Dubai. Technology & People Transformation Leader.",
-    "intro": "Driving enterprise-wide transformation through people enablement, knowledge management, and purpose-led engagement for over a decade."
+    "metaDescription": "Technology & People Transformation Leader working across enterprise AI, digital transformation and customer experience. Senior Manager, Customer Experience & Digital Transformation at American Hospital Dubai.",
+    "ogDescription": "Enterprise AI, digital transformation and customer experience. Senior Manager, Customer Experience & Digital Transformation at American Hospital Dubai.",
+    "intro": "Driving enterprise-wide transformation for over a decade, now focused on AI, digital experience and the people who have to make them work."
   },
 
   "about": {
     "lead": "I lead customer experience and digital transformation at American Hospital Dubai, within Brand, Growth & Innovation. Before that I spent 11 years at Emirates NBD, working across omni-channel transformation, knowledge platforms and customer journeys.",
+    "focus": "My focus now is the practical side of enterprise AI and digital transformation: where to apply it, how to govern it, and how to get people to use it.",
     "builder": "Outside work I build: AI agents, local language models and small web apps."
+  },
+
+  "ai": {
+    "nav": "AI & digital",
+    "kicker": "AI & digital transformation",
+    "title": "AI earns its place when people use it.",
+    "lead": "I work where enterprise AI meets the people expected to use it: choosing the use cases worth funding, getting the knowledge and data underneath them right, and carrying teams through adoption. I have deployed generative AI on the front line of a bank, and I build and run my own agents and local language models, so the strategy stays honest about what the technology can and cannot do.",
+    "principlesTitle": "How I lead AI in the enterprise",
+    "principles": [
+      {
+        "title": "Start from the journey, not the model.",
+        "text": "The best AI use cases come out of customer and employee journeys: the moments where people wait, search or repeat themselves. Technology choices follow from there."
+      },
+      {
+        "title": "Knowledge before intelligence.",
+        "text": "A model is only as good as what it can find. Clean, well-structured knowledge is the difference between an assistant people trust and one they stop using."
+      },
+      {
+        "title": "The right model in the right place.",
+        "text": "Cloud models for reach and capability, local models where data sensitivity, cost or latency demand it. I run both, so the trade-offs are practical, not theoretical."
+      },
+      {
+        "title": "Governance built in, not bolted on.",
+        "text": "Consent, privacy and human oversight belong in the first sketch of a workflow. That matters most in regulated settings such as banking and healthcare."
+      },
+      {
+        "title": "Adoption is the business case.",
+        "text": "A pilot proves a model works. Only adoption proves it was worth funding, so change, training and measurement are planned alongside the build."
+      },
+      {
+        "title": "Build capability, not dependency.",
+        "text": "Teams should leave an AI programme more capable than they started: able to question outputs, improve their own prompts and spot the next use case."
+      }
+    ],
+    "stackTitle": "The enterprise AI stack, as I map it",
+    "stackNote": "Five layers I plan together, because a strong model on weak knowledge, or without adoption, does not pay back.",
+    "stack": [
+      { "layer": "Strategy & value", "items": ["AI strategy and roadmap", "Use-case portfolio", "Business case and measurement", "Operating model"] },
+      { "layer": "Experience", "items": ["Customer and employee journeys", "Conversational and self-service channels", "Search and AI discovery (SEO & GEO)", "Marketing technology"] },
+      { "layer": "Knowledge & data", "items": ["Knowledge architecture", "Retrieval-augmented generation", "Content strategy", "Analytics and dashboards"] },
+      { "layer": "Models & agents", "items": ["Cloud LLMs", "Local and open-weight LLMs", "AI agents and tool use", "Workflow automation"] },
+      { "layer": "Governance & adoption", "items": ["Responsible AI and human oversight", "Data consent and privacy", "Change management", "AI literacy and training"] }
+    ]
   },
 
   "metrics": [
@@ -61,7 +104,7 @@
       "years": "2026 — Present",
       "current": true,
       "shortTitle": "Senior Manager, CX & Digital Transformation",
-      "focus": "Customer Experience · Digital Transformation · MarTech",
+      "focus": "Customer Experience · Digital Transformation · AI",
       "summary": "Leading customer experience, digital transformation and marketing technology within the Brand, Growth & Innovation department, including the strategy, roadmap and adoption of the MarTech stack.",
       "highlights": [
         "MarTech strategy and architecture: roadmap, vendor evaluation, platform selection and integration",
@@ -219,13 +262,18 @@
       "emoji": "🤖",
       "glyph": "</>",
       "items": [
-        { "name": "AI Agents", "featured": true },
-        { "name": "LLMs (Cloud & Local)", "featured": true },
-        { "name": "Digital Transformation" },
+        { "name": "Enterprise AI Strategy", "featured": true },
+        { "name": "Generative AI Adoption", "featured": true },
+        { "name": "Digital Transformation", "featured": true },
+        { "name": "AI Agents & Automation" },
+        { "name": "LLMs (Cloud & Local)" },
+        { "name": "RAG & Knowledge Systems" },
+        { "name": "AI Governance & Responsible AI" },
+        { "name": "MarTech Strategy" },
+        { "name": "SEO & GEO" },
         { "name": "Python" },
         { "name": "JavaScript" },
-        { "name": "Data Analysis" },
-        { "name": "SEO & GEO" }
+        { "name": "Data Analysis" }
       ]
     },
     {
@@ -276,7 +324,7 @@
   ],
 
   "education": [
-    { "degree": "MSc in Computer Science", "school": "IU International University of Applied Sciences", "status": "In Progress", "active": true },
+    { "degree": "MSc in Computer Science", "school": "IU International University of Applied Sciences", "status": "Completed", "completedDegree": true, "hideOnCv": true },
     { "degree": "BSc in Computer Science", "school": "Olabisi Onabanjo University", "status": "Completed", "completedDegree": true },
     { "degree": "CS50: Introduction to Computer Science", "school": "Harvard University (via EDX)", "status": "Completed" },
     { "degree": "Associate's Degree in Computer Science", "school": "Lagos City Computer College", "status": "Completed", "completedDegree": true }

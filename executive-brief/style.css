@@ -76,6 +76,29 @@
   --accent: #d7f25a;
 }
 
+/* Black and white: black ink bands, white paper bands, and the portrait in greyscale */
+[data-theme="mono"] {
+  --ink-950: #000000;
+  --ink-900: #0a0a0a;
+  --ink-800: #161616;
+  --ink-700: #262626;
+  --ink-600: #3d3d3d;
+  --ink-rgb: 10 10 10;
+  --tint-2: #b3b3b3;
+  --tint-1: #d6d6d6;
+  --paper-2: #ebebeb;
+  --paper: #f7f7f7;
+  --card: #ffffff;
+  --snow: #ffffff;
+  --fog: #e0e0e0;
+  --mist: #a6a6a6;
+  --stone: #555555;
+  --signal: #ffffff;
+  --signal-deep: #0a0a0a;
+  --on-signal: #000000;
+  --accent: #ffffff;
+}
+
 :root {
   /* The projects launcher copies --accent once at load; pin it to the
      palette so it follows a palette change too. */
@@ -527,6 +550,7 @@ h2 { font-size: var(--step-3); }
 .swatch--petrol { --s-ink: #0c2a31; --s-paper: #f5f0e6; --s-signal: #ff7a59; }
 .swatch--midnight { --s-ink: #101a30; --s-paper: #f3f5f9; --s-signal: #7ab8ff; }
 .swatch--graphite { --s-ink: #26292c; --s-paper: #f4f3ef; --s-signal: #d7f25a; }
+.swatch--mono { --s-ink: #0a0a0a; --s-paper: #f7f7f7; --s-signal: #8c8c8c; }
 .swatch:hover { border-color: var(--rule-2); color: var(--fg); }
 .swatch[aria-pressed="true"] { border-color: var(--sig); color: var(--fg); background: var(--surface); }
 
@@ -556,6 +580,7 @@ h2 { font-size: var(--step-3); }
   object-position: 50% 14%;
   filter: saturate(.8) contrast(1.05) brightness(.95);
 }
+[data-theme="mono"] .hero__photo img { filter: grayscale(1) contrast(1.12) brightness(.9); }
 .hero__photo::after {
   content: "";
   position: absolute;
@@ -633,7 +658,7 @@ h2 { font-size: var(--step-3); }
 .hero__index { border-top: 1px solid var(--rule); }
 .hero__index ol {
   display: flex;
-  gap: clamp(20px, 3vw, 44px);
+  gap: clamp(16px, 1.9vw, 30px);
   padding-right: 56px;
   overflow-x: auto;
   scrollbar-width: none;
@@ -646,7 +671,7 @@ h2 { font-size: var(--step-3); }
   padding: 18px 0;
   white-space: nowrap;
   color: var(--fg-3);
-  font-size: .92rem;
+  font-size: .88rem;
   transition: color .25s;
 }
 .hero__index .n { color: var(--sig); font: 500 .7rem/1 var(--mono); letter-spacing: .1em; }
@@ -762,6 +787,9 @@ h2 { font-size: var(--step-3); }
 .tile--g { --t-bg: var(--ink-800); --t-fg: var(--fog); --t-strong: var(--snow); --t-sig: var(--signal); }
 .tile--h { --t-bg: var(--signal); --t-fg: var(--on-signal); --t-strong: var(--on-signal); --t-sig: var(--on-signal); }
 .tile--h .tile__ctx { opacity: .9; }
+/* In black and white this tile is white on near-white paper, so it gets a drawn edge */
+[data-theme="mono"] .tile--h { box-shadow: inset 0 0 0 2px var(--ink-900); }
+[data-theme="mono"] .tile--h:hover { box-shadow: inset 0 0 0 2px var(--ink-900), 0 22px 44px -22px rgb(var(--ink-rgb) / .5); }
 
 /* Before / after bars inside the search-time tile */
 .ba { display: grid; gap: 8px; margin-top: 18px; }
@@ -892,7 +920,32 @@ html:not(.js) .sit__panel + .sit__panel { border-top: 1px solid var(--rule); }
 .stack__list li:not(:last-child)::after { content: "·"; margin: 0 .75em; color: var(--sig); }
 
 /* ===========================
-   03 APPROACH
+   AI & DIGITAL
+   =========================== */
+.lede--wide { max-width: 70ch; }
+
+.tenets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3.4vw, 44px) clamp(20px, 3vw, 44px); }
+.tenets > li { padding-top: 18px; border-top: 2px solid var(--fg); }
+.tenets__num { color: var(--sig); font: 500 .72rem/1 var(--mono); letter-spacing: .14em; }
+.tenets h4 { margin: 14px 0 8px; color: var(--fg); font: 300 var(--step-2)/1.08 var(--display); letter-spacing: -.04em; text-wrap: balance; }
+.tenets p { color: var(--fg-3); line-height: 1.55; }
+
+.layers { border-bottom: 1px solid var(--rule); }
+.layers > li {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 3fr) minmax(0, 8fr);
+  align-items: baseline;
+  gap: 10px clamp(16px, 3vw, 40px);
+  padding: clamp(16px, 2vw, 24px) 0;
+  border-top: 1px solid var(--rule);
+}
+.layers__n { color: var(--sig); font: 500 .72rem/1 var(--mono); letter-spacing: .14em; }
+.layers b { color: var(--fg); font: 300 var(--step-2)/1.08 var(--display); letter-spacing: -.04em; }
+.layers ul { display: flex; flex-wrap: wrap; gap: 6px; }
+.layers ul li { padding: 4px 11px; border: 1px solid var(--rule-2); border-radius: 999px; color: var(--fg-2); font-size: .86rem; line-height: 1.4; }
+
+/* ===========================
+   APPROACH
    =========================== */
 .pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 44px); }
 .pillars li { padding-top: 22px; border-top: 2px solid var(--fg); }
@@ -1223,7 +1276,8 @@ html:not(.js) .sit__panel + .sit__panel { border-top: 1px solid var(--rule); }
 .contact__cta p { color: var(--fg-3); }
 
 .channels { border-bottom: 1px solid var(--rule); }
-.channels a {
+.channels a,
+.channels__row {
   display: grid;
   grid-template-columns: 6rem minmax(0, 1fr) auto;
   align-items: baseline;
@@ -1331,6 +1385,7 @@ html:not(.js) .sit__panel + .sit__panel { border-top: 1px solid var(--rule); }
   .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tile--a { grid-row: auto; }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tenets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .builds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .build, .build:nth-child(n+4) { grid-column: auto; }
   .build:last-child:nth-child(odd) { grid-column: 1 / -1; }
@@ -1411,6 +1466,9 @@ html:not(.js) .sit__panel + .sit__panel { border-top: 1px solid var(--rule); }
   .tile__ctx { font-size: .84rem; }
 
   .steps { grid-template-columns: 1fr; }
+  .tenets { grid-template-columns: 1fr; }
+  .layers > li { grid-template-columns: 3rem minmax(0, 1fr); }
+  .layers > li ul { grid-column: 1 / -1; }
   .builds { grid-template-columns: 1fr; }
   .creds { grid-template-columns: 1fr; }
   .creds__list li { grid-template-columns: 1fr; }

@@ -16,7 +16,7 @@
       d.classList.add('js');
       try {
         var t = localStorage.getItem('ra-theme-brief');
-        if (t === 'petrol' || t === 'midnight' || t === 'graphite') d.setAttribute('data-theme', t);
+        if (t === 'petrol' || t === 'midnight' || t === 'graphite' || t === 'mono') d.setAttribute('data-theme', t);
       } catch (e) {}
     }());
   </script>
@@ -68,7 +68,6 @@
       <aside class="idx__side" aria-label="Contact and display options">
         <div class="idx__block">
           <p class="idx__k">Get in touch</p>
-          <a href="mailto:{{person.email}}">{{person.email}}</a>
           <a href="{{person.linkedin.url}}" target="_blank" rel="noopener noreferrer">{{person.linkedin.label}} <span aria-hidden="true">↗</span></a>
         </div>
         <div class="idx__block">
@@ -83,6 +82,7 @@
             <button type="button" class="swatch swatch--petrol" data-set-theme="petrol" aria-pressed="true">Petrol</button>
             <button type="button" class="swatch swatch--midnight" data-set-theme="midnight" aria-pressed="false">Midnight</button>
             <button type="button" class="swatch swatch--graphite" data-set-theme="graphite" aria-pressed="false">Graphite</button>
+            <button type="button" class="swatch swatch--mono" data-set-theme="mono" aria-pressed="false">Black &amp; white</button>
           </div>
         </div>
         <p class="idx__hint">Press <kbd>1</kbd>–<kbd id="idxMax">9</kbd> to jump to a section.</p>
@@ -126,13 +126,14 @@
           <ol data-index-list="strip">
             <li><a href="#results"><span class="n">01</span><span class="t">Results</span></a></li>
             <li><a href="#solve"><span class="n">02</span><span class="t">What I solve</span></a></li>
-            <li><a href="#approach"><span class="n">03</span><span class="t">Approach</span></a></li>
-            <li><a href="#experience"><span class="n">04</span><span class="t">Career</span></a></li>
-            <li><a href="#builds"><span class="n">05</span><span class="t">Builds</span></a></li>
-            <li><a href="#about"><span class="n">06</span><span class="t">About</span></a></li>
-            <li><a href="#people-experience"><span class="n">07</span><span class="t">People experience</span></a></li>
-            <li><a href="#education"><span class="n">08</span><span class="t">Credentials</span></a></li>
-            <li><a href="#contact"><span class="n">09</span><span class="t">Contact</span></a></li>
+            <li><a href="#ai"><span class="n">03</span><span class="t">AI &amp; digital</span></a></li>
+            <li><a href="#approach"><span class="n">04</span><span class="t">Approach</span></a></li>
+            <li><a href="#experience"><span class="n">05</span><span class="t">Career</span></a></li>
+            <li><a href="#builds"><span class="n">06</span><span class="t">Builds</span></a></li>
+            <li><a href="#about"><span class="n">07</span><span class="t">About</span></a></li>
+            <li><a href="#people-experience"><span class="n">08</span><span class="t">People experience</span></a></li>
+            <li><a href="#education"><span class="n">09</span><span class="t">Credentials</span></a></li>
+            <li><a href="#contact"><span class="n">10</span><span class="t">Contact</span></a></li>
           </ol>
         </div>
       </nav>
@@ -292,7 +293,7 @@
               <ul class="sit__proof">
                 <li>Rolled out to front-line staff at Emirates NBD</li>
                 <li>Technical foundation in Python, JavaScript and data analysis</li>
-                <li>MSc in Computer Science in progress</li>
+                <li>{{education.0.degree}}{{#if education.0.active}} in progress{{/if}}</li>
               </ul>
               <a class="link" href="#contact">Talk this through <span aria-hidden="true">→</span></a>
             </div>
@@ -338,12 +339,52 @@
       </div>
     </section>
 
-    <!-- 03 APPROACH -->
-    <section class="band tone-paper" id="approach" data-num="03" data-nav="Approach" data-blurb="How the work gets done" aria-labelledby="approach-title">
+    <!-- 03 AI & DIGITAL -->
+    <section class="band tone-paper" id="ai" data-num="03" data-nav="AI &amp; digital" data-blurb="{{ai.principlesTitle}}" aria-labelledby="ai-title">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal><span class="eyebrow__num" data-sec-num>03</span>{{ai.kicker}}</p>
+        <h2 class="statement" id="ai-title" data-reveal><span class="statement__b">{{ai.title}}</span></h2>
+        <p class="lede lede--wide" data-reveal>{{ai.lead}}</p>
+
+        <div class="sub-head" data-reveal>
+          <h3>{{ai.principlesTitle}}.</h3>
+        </div>
+        <ol class="tenets">
+{{#each ai.principles}}
+          <li data-reveal style="--i:{{@index}}">
+            <span class="tenets__num">{{@num2}}</span>
+            <h4>{{title}}</h4>
+            <p>{{text}}</p>
+          </li>
+{{/each}}
+        </ol>
+
+        <div class="sub-head" data-reveal>
+          <h3>{{ai.stackTitle}}.</h3>
+          <p>{{ai.stackNote}}</p>
+        </div>
+        <ol class="layers">
+{{#each ai.stack}}
+          <li data-reveal>
+            <span class="layers__n">L{{@number}}</span>
+            <b>{{layer}}</b>
+            <ul>
+{{#each items}}
+              <li>{{this}}</li>
+{{/each}}
+            </ul>
+          </li>
+{{/each}}
+        </ol>
+      </div>
+    </section>
+
+    <!-- 04 APPROACH -->
+    <section class="band tone-paper tone-paper--deep" id="approach" data-num="04" data-nav="Approach" data-blurb="How the work gets done" aria-labelledby="approach-title">
       <div class="wrap">
         <div class="split-head">
           <div>
-            <p class="eyebrow" data-reveal><span class="eyebrow__num" data-sec-num>03</span>Approach</p>
+            <p class="eyebrow" data-reveal><span class="eyebrow__num" data-sec-num>04</span>Approach</p>
             <h2 id="approach-title" data-reveal>How I work.</h2>
           </div>
           <p class="split-head__note" data-reveal>Human-centered design, applied behavioral psychology and rigorous program governance. Three habits that run through the work.</p>
@@ -419,12 +460,12 @@
       </div>
     </section>
 
-    <!-- 04 CAREER -->
-    <section class="band tone-ink" id="experience" data-num="04" data-nav="Career" data-blurb="From Emirates NBD to American Hospital Dubai" aria-labelledby="career-title">
+    <!-- 05 CAREER -->
+    <section class="band tone-ink" id="experience" data-num="05" data-nav="Career" data-blurb="From Emirates NBD to American Hospital Dubai" aria-labelledby="career-title">
       <div class="wrap">
         <div class="split-head">
           <div>
-            <p class="eyebrow" data-reveal><span class="eyebrow__num" data-sec-num>04</span>Career</p>
+            <p class="eyebrow" data-reveal><span class="eyebrow__num" data-sec-num>05</span>Career</p>
             <h2 id="career-title" data-reveal>Professional journey.</h2>
           </div>
           <p class="split-head__note" data-reveal>{{careerIntro}}</p>
@@ -454,12 +495,12 @@
       </div>
     </section>
 
-    <!-- 05 BUILDS -->
-    <section class="band tone-paper tone-paper--deep" id="builds" data-num="05" data-nav="Builds" data-blurb="What I make outside work" aria-labelledby="builds-title">
+    <!-- 06 BUILDS -->
+    <section class="band tone-paper tone-paper--deep" id="builds" data-num="06" data-nav="Builds" data-blurb="What I make outside work" aria-labelledby="builds-title">
       <div class="wrap">
         <div class="split-head">
           <div>
-            <p class="eyebrow" data-reveal><span class="eyebrow__num" data-sec-num>05</span>Builds</p>
+            <p class="eyebrow" data-reveal><span class="eyebrow__num" data-sec-num>06</span>Builds</p>
             <h2 id="builds-title" data-reveal>Things I build.</h2>
           </div>
           <p class="split-head__note" data-reveal>{{about.builder}}</p>
@@ -489,14 +530,15 @@
       </div>
     </section>
 
-    <!-- 06 ABOUT -->
-    <section class="band tone-paper" id="about" data-num="06" data-nav="About" data-blurb="Who I am, and what colleagues say" aria-labelledby="about-title">
+    <!-- 07 ABOUT -->
+    <section class="band tone-paper" id="about" data-num="07" data-nav="About" data-blurb="Who I am, and what colleagues say" aria-labelledby="about-title">
       <div class="wrap">
-        <p class="eyebrow" data-reveal><span class="eyebrow__num" data-sec-num>06</span>About</p>
+        <p class="eyebrow" data-reveal><span class="eyebrow__num" data-sec-num>07</span>About</p>
         <div class="about">
           <div class="about__copy">
             <h2 id="about-title" data-reveal>Strategic vision meets human-centered execution.</h2>
             <p class="about__lead" data-reveal>{{about.lead}}</p>
+            <p data-reveal>{{about.focus}}</p>
             <p class="about__side" data-reveal>
               {{about.builder}}
               <a class="link" href="#builds">See what I build <span aria-hidden="true">→</span></a>
@@ -519,7 +561,7 @@
 {{/each}}
             </div>
             <div>
-              <dt>Studying</dt>
+              <dt>{{#if education.0.active}}Studying{{else}}Education{{/if}}</dt>
               <dd>{{education.0.degree}}<small>{{education.0.school}}</small></dd>
             </div>
           </dl>
@@ -539,11 +581,11 @@
 {{> people-experience}}
 
     <!-- CREDENTIALS -->
-    <section class="band tone-paper tone-paper--deep" id="education" data-num="08" data-nav="Credentials" data-blurb="Education, certifications and awards" aria-labelledby="edu-title">
+    <section class="band tone-paper tone-paper--deep" id="education" data-num="09" data-nav="Credentials" data-blurb="Education, certifications and awards" aria-labelledby="edu-title">
       <div class="wrap">
         <div class="split-head">
           <div>
-            <p class="eyebrow" data-reveal><span class="eyebrow__num" data-sec-num>08</span>Credentials</p>
+            <p class="eyebrow" data-reveal><span class="eyebrow__num" data-sec-num>09</span>Credentials</p>
             <h2 id="edu-title" data-reveal>Academic background.</h2>
           </div>
         </div>
@@ -584,31 +626,30 @@
     </section>
 
     <!-- CONTACT -->
-    <section class="band band--contact tone-ink" id="contact" data-num="09" data-nav="Contact" data-blurb="Start a conversation" aria-labelledby="contact-title">
+    <section class="band band--contact tone-ink" id="contact" data-num="10" data-nav="Contact" data-blurb="Start a conversation" aria-labelledby="contact-title">
       <div class="wrap contact">
         <div class="contact__copy">
-          <p class="eyebrow" data-reveal><span class="eyebrow__num" data-sec-num>09</span>Contact</p>
+          <p class="eyebrow" data-reveal><span class="eyebrow__num" data-sec-num>10</span>Contact</p>
           <h2 class="contact__title" id="contact-title" data-reveal>Let's build something meaningful together.</h2>
           <p class="contact__lead" data-reveal>{{contact.lead}}</p>
           <div class="contact__cta" data-reveal>
-            <a class="btn btn--signal" href="mailto:{{person.email}}">Send a message</a>
+            <a class="btn btn--signal" href="{{person.linkedin.url}}" target="_blank" rel="noopener noreferrer">Message me on LinkedIn <span aria-hidden="true">↗</span></a>
           </div>
         </div>
 
         <ul class="channels" data-reveal>
-          <li>
-            <a href="mailto:{{person.email}}">
-              <span class="channels__k">Email</span>
-              <span class="channels__v">{{person.email}}</span>
-              <span class="channels__go" aria-hidden="true">→</span>
-            </a>
-          </li>
           <li>
             <a href="{{person.linkedin.url}}" target="_blank" rel="noopener noreferrer">
               <span class="channels__k">LinkedIn</span>
               <span class="channels__v">{{person.linkedin.label}}</span>
               <span class="channels__go" aria-hidden="true">↗</span>
             </a>
+          </li>
+          <li>
+            <div class="channels__row">
+              <span class="channels__k">Based in</span>
+              <span class="channels__v">{{person.location}}</span>
+            </div>
           </li>
         </ul>
       </div>
@@ -628,20 +669,20 @@
         <ol data-index-list="footer">
           <li><a href="#results"><span class="n">01</span><span class="t">Results</span></a></li>
           <li><a href="#solve"><span class="n">02</span><span class="t">What I solve</span></a></li>
-          <li><a href="#approach"><span class="n">03</span><span class="t">Approach</span></a></li>
-          <li><a href="#experience"><span class="n">04</span><span class="t">Career</span></a></li>
-          <li><a href="#builds"><span class="n">05</span><span class="t">Builds</span></a></li>
-          <li><a href="#about"><span class="n">06</span><span class="t">About</span></a></li>
-          <li><a href="#people-experience"><span class="n">07</span><span class="t">People experience</span></a></li>
-          <li><a href="#education"><span class="n">08</span><span class="t">Credentials</span></a></li>
-          <li><a href="#contact"><span class="n">09</span><span class="t">Contact</span></a></li>
+          <li><a href="#ai"><span class="n">03</span><span class="t">AI &amp; digital</span></a></li>
+          <li><a href="#approach"><span class="n">04</span><span class="t">Approach</span></a></li>
+          <li><a href="#experience"><span class="n">05</span><span class="t">Career</span></a></li>
+          <li><a href="#builds"><span class="n">06</span><span class="t">Builds</span></a></li>
+          <li><a href="#about"><span class="n">07</span><span class="t">About</span></a></li>
+          <li><a href="#people-experience"><span class="n">08</span><span class="t">People experience</span></a></li>
+          <li><a href="#education"><span class="n">09</span><span class="t">Credentials</span></a></li>
+          <li><a href="#contact"><span class="n">10</span><span class="t">Contact</span></a></li>
         </ol>
       </nav>
 
       <div class="ftr__base">
         <p>&copy; <span id="year">{{build.year}}</span> {{person.name}}. Built in Dubai.</p>
         <div class="ftr__links">
-          <a href="mailto:{{person.email}}">Email</a>
           <a href="{{person.linkedin.url}}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
         </div>
@@ -653,7 +694,6 @@
   </footer>
 
   <script src="{{theme.path}}script.js"></script>
-  <script src="/assets/mailto-help.js"></script>
   <script src="/assets/resume-fab.js" defer></script>
   <link rel="stylesheet" href="/assets/projects-launcher.css">
   <script src="/assets/projects-launcher.js" defer></script>
