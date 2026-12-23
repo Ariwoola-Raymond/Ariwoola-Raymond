@@ -6,3 +6,6 @@
 *.github
 
 CLOUDFLARE_WEB_ANALYTICS_SETUP.md
+
+# Built site (made by: node build.mjs)
+dist/

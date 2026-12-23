@@ -1,14 +1,10 @@
 <!DOCTYPE html>
+{{! TEMPLATE: the text in double curly braces comes from content/site.json. Build the site with: node build.mjs }}
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Raymond Ariwoola</title>
-  <meta name="description" content="Strategic Technology &amp; People Transformation Leader with 10+ years driving enterprise-wide transformation.">
-
-  <meta property="og:title" content="Raymond Ariwoola">
-  <meta property="og:description" content="Technology &amp; People Transformation Leader. Knowledge Management. Digital Transformation.">
-  <meta property="og:type" content="website">
+{{> head-meta}}
 
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text x='50' y='72' font-family='Georgia' font-size='60' text-anchor='middle' fill='%231a1a1a'>R</text></svg>">
 
@@ -16,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Satoshi:wght@300;400;500;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="{{theme.path}}style.css">
 </head>
 <body>
 
@@ -62,13 +58,12 @@
   <section class="hero section" id="hero">
     <div class="wrap">
       <div class="hero__content">
-        <p class="label hero__label reveal">Technology &amp; People Transformation Leader — Dubai, UAE</p>
+        <p class="label hero__label reveal">{{positioning.title}} — {{person.location}}</p>
         <h1 class="heading-xl hero__name reveal d1">
-          Raymond<br><em class="serif-i">Ariwoola</em>
+          {{person.firstName}}<br><em class="serif-i">{{person.lastName}}</em>
         </h1>
         <p class="body-text hero__intro reveal d2">
-          Driving enterprise-wide transformation through people enablement, 
-          knowledge management, and purpose-led engagement.
+          {{positioning.intro}}
         </p>
         <div class="hero__actions reveal d3">
           <a href="#about" class="btn btn--pill">Learn More</a>
@@ -84,7 +79,7 @@
     <div class="wrap">
       <div class="about__inner">
         <div class="about__photo reveal">
-          <img src="../assets/profile.jpg" alt="Raymond Ariwoola">
+          <img src="/assets/profile-1200.jpg" srcset="/assets/profile-720.jpg 720w, /assets/profile-1200.jpg 1200w" sizes="(max-width: 768px) 92vw, 40vw" loading="lazy" alt="{{person.name}}">
         </div>
 
         <div>
@@ -93,36 +88,25 @@
             Strategic vision,<br><span class="serif-i">human-centered</span> execution
           </h2>
           <p class="body-text about__body reveal d2">
-            A Strategic Technology &amp; People Transformation Leader with over a decade of experience
-            designing and executing frameworks that unify leadership, enhance 
-            organizational health, and translate strategy into meaningful employee 
-            experiences. Expert in learning strategy, digital transformation, and 
-            cultural innovation.
+            {{about.lead}} {{about.builder}}
           </p>
 
           <div class="about__numbers">
-            <div class="num reveal d3">
-              <div class="num__value" data-count="10">0</div>
-              <div class="num__label">Years of Experience</div>
+{{#each metrics}}
+            <div class="num reveal d{{@number}}">
+              <div class="num__value" data-count="{{value}}" data-suffix="{{suffix}}">{{display}}</div>
+              <div class="num__label">{{label}}</div>
             </div>
-            <div class="num reveal d4">
-              <div class="num__value" data-count="10000">0</div>
-              <div class="num__label">Employees Impacted</div>
-            </div>
-            <div class="num reveal d5">
-              <div class="num__value" data-count="100">0</div>
-              <div class="num__label">Customer Journeys</div>
-            </div>
-            <div class="num reveal d6">
-              <div class="num__value" data-count="240">0</div>
-              <div class="num__label">Self-Service Solutions</div>
-            </div>
+{{/each}}
           </div>
 
           <div class="about__languages reveal">
-            <span class="about__lang">English <small>(Full Professional)</small></span>
+{{#each person.languages}}
+            <span class="about__lang">{{name}} <small>({{level}})</small></span>
+{{#unless @last}}
             <span class="about__lang-divider">/</span>
-            <span class="about__lang">Yoruba <small>(Professional Working)</small></span>
+{{/unless}}
+{{/each}}
           </div>
         </div>
       </div>
@@ -134,73 +118,25 @@
     <div class="wrap">
       <p class="label reveal">Experience</p>
       <h2 class="heading-lg experience__heading reveal d1">
-        A decade at <span class="serif-i">Emirates NBD</span>
+        From banking to <span class="serif-i">healthcare</span>
       </h2>
 
+{{#each roles}}
       <div class="exp-row reveal">
-        <div class="exp-row__year">2024 — Present</div>
+        <div class="exp-row__year">{{years}}</div>
         <div>
-          <h3 class="heading-md exp-row__title">Knowledge Office Lead, People &amp; Culture</h3>
-          <p class="exp-row__org">Emirates NBD · Dubai</p>
-          <p class="body-sm exp-row__desc">Enabling large-scale change and system adoption across 10,000+ employees through data-driven learning and capability enablement.</p>
+          <h3 class="heading-md exp-row__title">{{title}}</h3>
+          <p class="exp-row__org">{{org}} · {{#if concurrent}}Concurrent role{{else}}{{place}}{{/if}}</p>
+          <p class="body-sm exp-row__desc">{{summary}}</p>
           <div class="exp-row__points">
-            <div class="exp-row__point">Change management strategies for 10,000+ staff — improved NPS and CSAT scores</div>
-            <div class="exp-row__point">Deployed Gen AI tools increasing front-line productivity</div>
-            <div class="exp-row__point">Reduced average search time from 3 minutes to 30 seconds</div>
-            <div class="exp-row__point">KPI-driven dashboards ensuring program effectiveness and ROI</div>
+{{#each highlights}}
+            <div class="exp-row__point">{{this}}</div>
+{{/each}}
           </div>
         </div>
       </div>
 
-      <div class="exp-row reveal">
-        <div class="exp-row__year">2023 — 2024</div>
-        <div>
-          <h3 class="heading-md exp-row__title">Content &amp; Knowledge Experience Lead</h3>
-          <p class="exp-row__org">Emirates NBD · Group Customer Experience</p>
-          <p class="body-sm exp-row__desc">Drove enterprise content and knowledge enablement to accelerate digital adoption and strengthen CX outcomes.</p>
-          <div class="exp-row__points">
-            <div class="exp-row__point">Led 20+ enterprise knowledge and digital enablement initiatives</div>
-            <div class="exp-row__point">Increased content utilization by 75% across business units</div>
-            <div class="exp-row__point">Launched 50+ engagement activities; trained 2,500+ frontline staff</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="exp-row reveal">
-        <div class="exp-row__year">2019 — 2023</div>
-        <div>
-          <h3 class="heading-md exp-row__title">CX Digital Transformation Lead</h3>
-          <p class="exp-row__org">Emirates NBD &amp; Emirates Islamic</p>
-          <p class="body-sm exp-row__desc">Led group-wide omni-channel transformation, simplifying customer interactions and accelerating digital adoption.</p>
-          <div class="exp-row__points">
-            <div class="exp-row__point">Delivered Omni-Channel Optimization Program — website, chatbot, IVR</div>
-            <div class="exp-row__point">Complete website revamp driving self-service for 240+ services</div>
-            <div class="exp-row__point">Designed 100+ customer journeys enabling digital service requests</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="exp-row reveal">
-        <div class="exp-row__year">2021 — 2022</div>
-        <div>
-          <h3 class="heading-md exp-row__title">Training Manager, L&amp;D</h3>
-          <p class="exp-row__org">Emirates NBD · Concurrent role</p>
-          <p class="body-sm exp-row__desc">Enterprise system adoption through targeted learning programs and instructional design.</p>
-          <div class="exp-row__points">
-            <div class="exp-row__point">Designed training for system implementations and compliance</div>
-            <div class="exp-row__point">Created facilitator guides, e-learning modules, and assessments</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="exp-row reveal">
-        <div class="exp-row__year">2015 — 2019</div>
-        <div>
-          <h3 class="heading-md exp-row__title">Senior Subject Matter Expert</h3>
-          <p class="exp-row__org">Emirates NBD (Tanfeeth)</p>
-          <p class="body-sm exp-row__desc">Supported L&amp;D and business projects, mentored colleagues, authored knowledge-sharing materials.</p>
-        </div>
-      </div>
+{{/each}}
     </div>
   </section>
 
@@ -213,63 +149,23 @@
       </h2>
 
       <div class="skills__grid">
-        <div class="skill-block reveal d1">
-          <div class="skill-block__num">01</div>
-          <h3 class="skill-block__title">Knowledge &amp; Learning</h3>
+{{#each skills}}
+        <div class="skill-block reveal d{{@number}}">
+          <div class="skill-block__num">{{@num2}}</div>
+          <h3 class="skill-block__title">{{title}}</h3>
           <div class="skill-block__list">
-            <span class="skill-pill skill-pill--featured">Knowledge Management Strategy</span>
-            <span class="skill-pill skill-pill--featured">Knowledge Base Design &amp; Maintenance</span>
-            <span class="skill-pill">Digital Learning</span>
-            <span class="skill-pill">Blended Learning</span>
-            <span class="skill-pill">Instructional Design</span>
-            <span class="skill-pill">Curriculum Dev</span>
-            <span class="skill-pill">Needs Analysis</span>
+{{#each items}}
+            <span class="skill-pill{{#if featured}} skill-pill--featured{{/if}}">{{name}}</span>
+{{/each}}
           </div>
         </div>
 
-        <div class="skill-block reveal d2">
-          <div class="skill-block__num">02</div>
-          <h3 class="skill-block__title">Strategy &amp; Leadership</h3>
-          <div class="skill-block__list">
-            <span class="skill-pill">L&D Strategy</span>
-            <span class="skill-pill skill-pill--featured">Change Management &amp; Process Improvement</span>
-            <span class="skill-pill">Agile</span>
-            <span class="skill-pill">Waterfall</span>
-            <span class="skill-pill">Stakeholder Engagement</span>
-            <span class="skill-pill">KPI Reporting</span>
-          </div>
-        </div>
-
-        <div class="skill-block reveal d3">
-          <div class="skill-block__num">03</div>
-          <h3 class="skill-block__title">Digital &amp; Technical</h3>
-          <div class="skill-block__list">
-            <span class="skill-pill">SharePoint</span>
-            <span class="skill-pill">ServiceNow</span>
-            <span class="skill-pill">Sitecore CMS</span>
-            <span class="skill-pill">Oracle Cloud</span>
-            <span class="skill-pill">Python</span>
-            <span class="skill-pill">JavaScript</span>
-            <span class="skill-pill">Data Analysis</span>
-            <span class="skill-pill">ITIL</span>
-          </div>
-        </div>
-
-        <div class="skill-block reveal d4">
-          <div class="skill-block__num">04</div>
-          <h3 class="skill-block__title">Customer Experience</h3>
-          <div class="skill-block__list">
-            <span class="skill-pill">CX Design</span>
-            <span class="skill-pill">Digital Transformation</span>
-            <span class="skill-pill">Content Strategy</span>
-            <span class="skill-pill">Service Excellence</span>
-            <span class="skill-pill">Omni-Channel</span>
-            <span class="skill-pill">Training Facilitation</span>
-          </div>
-        </div>
+{{/each}}
       </div>
     </div>
   </section>
+
+{{> people-experience}}
 
   <!-- EDUCATION -->
   <section class="section" id="education">
@@ -279,45 +175,29 @@
         Academic <span class="serif-i">foundation</span>
       </h2>
 
-      <div class="edu-row reveal d1">
-        <div class="edu-row__school">IUBH University</div>
-        <div class="edu-row__degree">MSc in Computer Science</div>
-        <div class="edu-row__status">In Progress</div>
+{{#each education}}
+      <div class="edu-row reveal d{{@number}}">
+        <div class="edu-row__school">{{school}}</div>
+        <div class="edu-row__degree">{{degree}}</div>
+        <div class="edu-row__status">{{status}}</div>
       </div>
 
-      <div class="edu-row reveal d2">
-        <div class="edu-row__school">Olabisi Onabanjo University</div>
-        <div class="edu-row__degree">BSc in Computer Science</div>
-        <div class="edu-row__status">Completed</div>
-      </div>
-
-      <div class="edu-row reveal d3">
-        <div class="edu-row__school">Harvard (EDX)</div>
-        <div class="edu-row__degree">CS50: Intro to Computer Science</div>
-        <div class="edu-row__status">Completed</div>
-      </div>
-
-      <div class="edu-row reveal d4">
-        <div class="edu-row__school">Lagos City Computer College</div>
-        <div class="edu-row__degree">Associate's in Computer Science</div>
-        <div class="edu-row__status">Completed</div>
-      </div>
-
+{{/each}}
       <div class="edu-extras">
         <div class="edu-extras__group reveal">
           <p class="label">Certifications</p>
           <div class="edu-extras__list">
-            <span class="edu-extras__item">Python: Data Analysis</span>
-            <span class="edu-extras__item">Analytics Using Python — Masterclass</span>
-            <span class="edu-extras__item">Python Essential Training</span>
-            <span class="edu-extras__item">Certified Associate</span>
-            <span class="edu-extras__item">Certificate of Gratitude</span>
+{{#each certifications}}
+            <span class="edu-extras__item">{{this}}</span>
+{{/each}}
           </div>
         </div>
         <div class="edu-extras__group reveal">
           <p class="label">Honors &amp; Awards</p>
           <div class="edu-extras__list">
-            <span class="edu-extras__item edu-extras__item--award">Aspire Awards — Emirates NBD</span>
+{{#each awards}}
+            <span class="edu-extras__item edu-extras__item--award">{{this}}</span>
+{{/each}}
           </div>
         </div>
       </div>
@@ -333,45 +213,19 @@
       </h2>
 
       <div class="portfolio__grid">
-        <div class="project reveal d1">
-          <div class="project__icon">◐</div>
-          <h3 class="project__title">Omni-Channel Optimization Program</h3>
-          <p class="project__desc">Website transformation, chatbot enablement, and EVA-IVR enhancement for consistent end-to-end customer experiences.</p>
+{{#each initiatives}}
+        <div class="project reveal d{{@number}}">
+          <div class="project__icon">{{glyph}}</div>
+          <h3 class="project__title">{{title}}</h3>
+          <p class="project__desc">{{desc}}</p>
           <div class="project__tags">
-            <span class="project__tag">Digital Strategy</span>
-            <span class="project__tag">CX Design</span>
+{{#each tags}}
+            <span class="project__tag">{{this}}</span>
+{{/each}}
           </div>
         </div>
 
-        <div class="project reveal d2">
-          <div class="project__icon">◑</div>
-          <h3 class="project__title">Enterprise Knowledge Platform</h3>
-          <p class="project__desc">Redesigned knowledge architecture reducing search time from 3 minutes to 30 seconds across 10,000+ employees.</p>
-          <div class="project__tags">
-            <span class="project__tag">Knowledge Mgmt</span>
-            <span class="project__tag">Information Architecture</span>
-          </div>
-        </div>
-
-        <div class="project reveal d3">
-          <div class="project__icon">◧</div>
-          <h3 class="project__title">Gen AI Productivity Suite</h3>
-          <p class="project__desc">Implemented Gen AI tools across front-line staff driving measurable improvements in productivity and customer interactions.</p>
-          <div class="project__tags">
-            <span class="project__tag">Gen AI</span>
-            <span class="project__tag">Automation</span>
-          </div>
-        </div>
-
-        <div class="project reveal d4">
-          <div class="project__icon">◨</div>
-          <h3 class="project__title">Website Revamp &amp; Self-Service</h3>
-          <p class="project__desc">Led public website revamp for Emirates NBD and Emirates Islamic, driving self-service adoption for 240+ services.</p>
-          <div class="project__tags">
-            <span class="project__tag">UX/UI</span>
-            <span class="project__tag">Self-Service</span>
-          </div>
-        </div>
+{{/each}}
       </div>
     </div>
   </section>
@@ -385,19 +239,15 @@
       </h2>
 
       <div class="testimonials__grid">
-        <div class="quote-card reveal d1">
+{{#each testimonials}}
+        <div class="quote-card reveal d{{@number}}">
           <div class="quote-card__mark">"</div>
-          <p class="quote-card__text">Raymond brings a unique blend of strategic vision and hands-on execution. His ability to translate complex transformation goals into actionable programs is truly remarkable.</p>
-          <div class="quote-card__author">— Colleague</div>
-          <div class="quote-card__role">Emirates NBD</div>
+          <p class="quote-card__text">{{quote}}</p>
+          <div class="quote-card__author">— {{author}}</div>
+          <div class="quote-card__role">{{org}}</div>
         </div>
 
-        <div class="quote-card reveal d2">
-          <div class="quote-card__mark">"</div>
-          <p class="quote-card__text">His knowledge management initiatives fundamentally changed how our teams access and share information. The impact on productivity has been outstanding.</p>
-          <div class="quote-card__author">— Colleague</div>
-          <div class="quote-card__role">Emirates NBD</div>
-        </div>
+{{/each}}
       </div>
     </div>
   </section>
@@ -411,26 +261,21 @@
           Let's <span class="serif-i">connect</span>
         </h2>
         <p class="body-text contact__body reveal d2">
-          Open to exploring new opportunities, collaborations, and meaningful 
-          conversations around people strategy and digital transformation.
+          {{contact.lead}}
         </p>
 
         <div class="contact__links reveal d3">
-          <a href="mailto:raymondariwoola@gmail.com" class="contact__link">
+          <a href="mailto:{{person.email}}" class="contact__link">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
             Email
           </a>
-          <a href="https://www.linkedin.com/in/raym0ndy" target="_blank" rel="noopener noreferrer" class="contact__link">
+          <a href="{{person.linkedin.url}}" target="_blank" rel="noopener noreferrer" class="contact__link">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
             LinkedIn
           </a>
-          <a href="tel:+971521515432" class="contact__link">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            Phone
-          </a>
         </div>
 
-        <a href="mailto:raymondariwoola@gmail.com" class="btn btn--pill reveal d4">Send a message</a>
+        <a href="mailto:{{person.email}}" class="btn btn--pill reveal d4">Send a message</a>
       </div>
     </div>
   </section>
@@ -439,6 +284,7 @@
   <footer class="footer">
     <div class="wrap">
       <p class="footer__text">&copy; <script>document.write(new Date().getFullYear())</script> Raymond Ariwoola</p>
+{{> theme-switcher}}
     </div>
   </footer>
 
@@ -446,8 +292,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
   </button>
 
-  <script src="script.js"></script>
-  <script src="/assets/people-experience.js"></script>
+  <script src="{{theme.path}}script.js"></script>
   <script src="/assets/mailto-help.js"></script>
   <script src="/assets/resume-fab.js" defer></script>
   <link rel="stylesheet" href="/assets/projects-launcher.css">

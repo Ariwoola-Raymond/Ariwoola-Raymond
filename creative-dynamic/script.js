@@ -204,10 +204,11 @@
       var eased = 1 - Math.pow(1 - progress, 3);
       var current = Math.floor(eased * target);
 
+      var suffix = (el.hasAttribute('data-suffix') ? el.getAttribute('data-suffix') : '+');
       if (target >= 1000) {
-        el.textContent = current.toLocaleString() + '+';
+        el.textContent = current.toLocaleString() + suffix;
       } else {
-        el.textContent = current + '+';
+        el.textContent = current + suffix;
       }
 
       if (progress < 1) {

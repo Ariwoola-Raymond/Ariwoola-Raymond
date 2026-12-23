@@ -131,7 +131,7 @@
       var progress = Math.min((ts - start) / duration, 1);
       var eased = 1 - Math.pow(1 - progress, 3);
       var current = Math.floor(eased * target);
-      el.textContent = (target >= 1000 ? current.toLocaleString() : current) + '+';
+      el.textContent = (target >= 1000 ? current.toLocaleString() : current) + (el.hasAttribute('data-suffix') ? el.getAttribute('data-suffix') : '+');
       if (progress < 1) requestAnimationFrame(step);
     }
 

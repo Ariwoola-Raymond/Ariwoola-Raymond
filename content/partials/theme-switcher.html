@@ -1,0 +1,6 @@
+<nav class="ts" aria-label="Site themes">
+  <span class="ts__k">Theme</span>
+{{#each themes}}
+  <a href="{{href}}"{{#if active}} aria-current="page"{{/if}}>{{name}}</a>
+{{/each}}
+</nav>

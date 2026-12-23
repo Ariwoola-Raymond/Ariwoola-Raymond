@@ -1,0 +1,29 @@
+/* ============================================================
+   Theme switcher — a plain row of links placed in every theme's
+   footer by content/partials/theme-switcher.html.
+   Inherits the theme's own text colour and font.
+   ============================================================ */
+.ts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .35rem 1.1rem;
+  margin: 1rem 0 0;
+  font-size: .82rem;
+  line-height: 1.7;
+}
+.ts__k {
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  opacity: .7;
+}
+.ts a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.ts a:hover { text-decoration-thickness: 2px; }
+.ts a[aria-current="page"] { font-weight: 700; text-decoration: none; }

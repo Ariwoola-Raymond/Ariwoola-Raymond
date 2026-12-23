@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+{{! TEMPLATE: the text in double curly braces comes from content/site.json. Build the site with: node build.mjs }}
+<html lang="en" data-theme="petrol">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{{> head-meta}}
+  <meta name="theme-color" content="#071d22">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='6' fill='%23071d22'/><text x='50' y='66' font-family='Arial' font-size='44' font-weight='bold' text-anchor='middle' fill='%23ff7a59'>RA</text></svg>">
+
+  <!-- Runs before first paint: flags JS support and restores the saved palette -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var t = localStorage.getItem('ra-theme-brief');
+        if (t === 'petrol' || t === 'midnight' || t === 'graphite') d.setAttribute('data-theme', t);
+      } catch (e) {}
+    }());
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{{theme.path}}style.css">
+</head>
+<body>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- HEADER -->
+  <header class="hdr" id="hdr">
+    <div class="wrap hdr__in">
+      <a class="brand" href="#top">
+        <b>{{person.name}}</b>
+        <span>{{positioning.short}}</span>
+      </a>
+
+      <div class="hdr__act">
+        <button class="pal" id="paletteBtn" type="button" aria-label="Change colour palette">
+          <i></i><i></i><i></i>
+        </button>
+        <a class="btn btn--ghost btn--sm hdr__contact" href="#contact">Contact</a>
+        <button class="idx-btn" id="indexBtn" type="button" aria-haspopup="dialog" aria-controls="indexDialog" aria-expanded="false">
+          <span class="vh">Open section index.</span>
+          <span class="idx-btn__num" id="indexNum" aria-hidden="true"></span>
+          <span class="idx-btn__label" id="indexLabel">Index</span>
+          <span class="idx-btn__bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+      </div>
+    </div>
+    <div class="hdr__bar" aria-hidden="true"><i id="progress"></i></div>
+  </header>
+
+  <!-- SECTION INDEX (opened from the header) -->
+  <dialog class="idx tone-ink" id="indexDialog" aria-labelledby="idxTitle">
+    <div class="wrap idx__in">
+      <div class="idx__head">
+        <p class="eyebrow" id="idxTitle"><span class="eyebrow__num">00</span>Index</p>
+        <button class="idx__close" id="indexClose" type="button">Close <kbd>Esc</kbd></button>
+      </div>
+
+      <ol class="idx__list" data-index-list="full"></ol>
+
+      <aside class="idx__side" aria-label="Contact and display options">
+        <div class="idx__block">
+          <p class="idx__k">Get in touch</p>
+          <a href="mailto:{{person.email}}">{{person.email}}</a>
+          <a href="{{person.linkedin.url}}" target="_blank" rel="noopener noreferrer">{{person.linkedin.label}} <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="idx__block">
+          <p class="idx__k">Theme</p>
+{{#each themes}}
+          <a href="{{href}}"{{#if active}} aria-current="page"{{/if}}>{{name}}</a>
+{{/each}}
+        </div>
+        <div class="idx__block">
+          <p class="idx__k">Palette</p>
+          <div class="swatches" role="group" aria-label="Colour palette">
+            <button type="button" class="swatch swatch--petrol" data-set-theme="petrol" aria-pressed="true">Petrol</button>
+            <button type="button" class="swatch swatch--midnight" data-set-theme="midnight" aria-pressed="false">Midnight</button>
+            <button type="button" class="swatch swatch--graphite" data-set-theme="graphite" aria-pressed="false">Graphite</button>
+          </div>
+        </div>
+        <p class="idx__hint">Press <kbd>1</kbd>–<kbd id="idxMax">9</kbd> to jump to a section.</p>
+      </aside>
+    </div>
+  </dialog>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero tone-ink" id="top" aria-labelledby="hero-title">
+      <div class="hero__photo">
+        <img src="/assets/profile-1200.jpg"
+             srcset="/assets/profile-720.jpg 720w, /assets/profile-1200.jpg 1200w"
+             sizes="(max-width: 860px) 100vw, 48vw"
+             width="1200" height="1800" alt="{{person.name}}" fetchpriority="high">
+      </div>
+
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <h1 class="hero__id" id="hero-title" style="--d:0">
+            <span class="hero__name">{{person.name}}</span>
+            <span class="hero__role">{{positioning.title}}</span>
+          </h1>
+          <p class="hero__headline" style="--d:1">
+            Built around people.
+            <span class="hero__sub">Proven at scale.</span>
+          </p>
+          <p class="hero__intro" style="--d:2">
+            {{positioning.intro}}
+          </p>
+          <div class="hero__cta" style="--d:3">
+            <a class="btn btn--signal" href="#contact">Start a conversation</a>
+            <a class="link" href="#solve">What I solve <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+      </div>
+
+      <nav class="hero__index" aria-label="Sections">
+        <div class="wrap">
+          <ol data-index-list="strip">
+            <li><a href="#results"><span class="n">01</span><span class="t">Results</span></a></li>
+            <li><a href="#solve"><span class="n">02</span><span class="t">What I solve</span></a></li>
+            <li><a href="#approach"><span class="n">03</span><span class="t">Approach</span></a></li>
+            <li><a href="#experience"><span class="n">04</span><span class="t">Career</span></a></li>
+            <li><a href="#builds"><span class="n">05</span><span class="t">Builds</span></a></li>
+            <li><a href="#about"><span class="n">06</span><span class="t">About</span></a></li>
+            <li><a href="#people-experience"><span class="n">07</span><span class="t">People experience</span></a></li>
+            <li><a href="#education"><span class="n">08</span><span class="t">Credentials</span></a></li>
+            <li><a href="#contact"><span class="n">09</span><span class="t">Contact</span></a></li>
+          </ol>
+        </div>
+      </nav>
+    </section>
+
+    <!-- 01 RESULTS -->
+    <section class="band tone-paper" id="results" data-num="01" data-nav="Results" data-blurb="What changed, in numbers" aria-labelledby="results-title">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal><span class="eyebrow__num" data-sec-num>01</span>Results</p>
+        <h2 class="statement" id="results-title" data-reveal>
+          <span class="statement__a">Shipping is the easy part.</span>
+          <span class="statement__b">Adoption is the work.</span>
+        </h2>
+        <p class="lede" data-reveal>Eleven years of enterprise transformation at Emirates NBD, across learning, knowledge, customer experience and people experience, counted by what changed for the people on the receiving end.</p>
+
+        <ol class="wall">
+          <li class="tile tile--a" data-reveal>
+            <span class="tile__num"><span class="count" data-to="10000">10,000</span><span class="tile__unit">+</span></span>
+            <span class="tile__label">Employees enabled</span>
+            <span class="tile__ctx">Large-scale change and system adoption through data-driven learning, knowledge and capability enablement.</span>
+          </li>
+          <li class="tile tile--b" data-reveal style="--i:1">
+            <span class="tile__num">
+              <small>3 min</small>
+              <span class="tile__arrow" aria-hidden="true">→</span><span class="vh">down to</span>
+              <span class="count" data-from="180" data-to="30">30</span><span class="tile__unit">sec</span>
+            </span>
+            <span class="ba" aria-hidden="true">
+              <span class="ba__row"><b>Before</b><i></i></span>
+              <span class="ba__row ba__row--after"><b>After</b><i></i></span>
+            </span>
+            <span class="tile__label">Average knowledge search time</span>
+            <span class="tile__ctx">After redesigning the knowledge architecture.</span>
+          </li>
+          <li class="tile tile--c" data-reveal style="--i:2">
+            <span class="tile__num"><span class="count" data-to="75">75</span><span class="tile__unit">%</span></span>
+            <span class="tile__label">Increase in content utilization</span>
+            <span class="tile__ctx">Across business units.</span>
+          </li>
+          <li class="tile tile--d" data-reveal style="--i:3">
+            <span class="tile__num"><span class="count" data-to="240">240</span></span>
+            <span class="tile__label">Self-service solutions</span>
+            <span class="tile__ctx">Adoption driven by the public website revamp for Emirates NBD and Emirates Islamic.</span>
+          </li>
+          <li class="tile tile--e" data-reveal>
+            <span class="tile__num"><span class="count" data-to="100">100</span><span class="tile__unit">+</span></span>
+            <span class="tile__label">Customer journeys designed</span>
+            <span class="tile__ctx">Enabling digital service requests end to end.</span>
+          </li>
+          <li class="tile tile--f" data-reveal style="--i:1">
+            <span class="tile__num"><span class="count" data-to="2500">2,500</span><span class="tile__unit">+</span></span>
+            <span class="tile__label">Frontline staff trained</span>
+            <span class="tile__ctx">On the knowledge management platform.</span>
+          </li>
+          <li class="tile tile--g" data-reveal style="--i:2">
+            <span class="tile__num"><span class="count" data-to="20">20</span></span>
+            <span class="tile__label">Enterprise initiatives led</span>
+            <span class="tile__ctx">Knowledge and digital enablement.</span>
+          </li>
+          <li class="tile tile--h" data-reveal style="--i:3">
+            <span class="tile__num"><span class="count" data-to="10">10</span><span class="tile__unit">+</span></span>
+            <span class="tile__label">Years of experience</span>
+            <span class="tile__ctx">Driving enterprise-wide transformation.</span>
+          </li>
+        </ol>
+
+        <a class="link" href="#experience" data-reveal>Where these numbers come from <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <!-- 02 WHAT I SOLVE -->
+    <section class="band tone-ink" id="solve" data-num="02" data-nav="What I solve" data-blurb="Six problems, and what I did about them" aria-labelledby="solve-title">
+      <div class="wrap">
+        <div class="split-head">
+          <div>
+            <p class="eyebrow" data-reveal><span class="eyebrow__num" data-sec-num>02</span>What I solve</p>
+            <h2 id="solve-title" data-reveal>Six problems,<br>solved before.</h2>
+          </div>
+          <p class="split-head__note" data-reveal>Pick the one that sounds like your week. Each is something I have delivered at enterprise scale.</p>
+        </div>
+
+        <div class="sit" data-tabs data-reveal>
+          <div class="sit__list" role="tablist" aria-label="Situations" aria-orientation="vertical">
+            <button class="sit__tab" type="button" role="tab" id="sit-tab-1" aria-controls="sit-panel-1" aria-selected="true">
+              <span class="sit__num">01</span>
+              <span class="sit__label">Knowledge</span>
+              <span class="sit__q">“Our people can’t find the answer while the customer is waiting.”</span>
+            </button>
+            <button class="sit__tab" type="button" role="tab" id="sit-tab-2" aria-controls="sit-panel-2" aria-selected="false">
+              <span class="sit__num">02</span>
+              <span class="sit__label">Adoption</span>
+              <span class="sit__q">“We launched the system. Now we need people to use it.”</span>
+            </button>
+            <button class="sit__tab" type="button" role="tab" id="sit-tab-3" aria-controls="sit-panel-3" aria-selected="false">
+              <span class="sit__num">03</span>
+              <span class="sit__label">Self-service</span>
+              <span class="sit__q">“Customers still call us for things they could do themselves.”</span>
+            </button>
+            <button class="sit__tab" type="button" role="tab" id="sit-tab-4" aria-controls="sit-panel-4" aria-selected="false">
+              <span class="sit__num">04</span>
+              <span class="sit__label">Gen AI</span>
+              <span class="sit__q">“We have AI pilots. The front line hasn’t felt the difference yet.”</span>
+            </button>
+            <button class="sit__tab" type="button" role="tab" id="sit-tab-5" aria-controls="sit-panel-5" aria-selected="false">
+              <span class="sit__num">05</span>
+              <span class="sit__label">Measurement</span>
+              <span class="sit__q">“We run the programmes. We can’t show what they changed.”</span>
+            </button>
+            <button class="sit__tab" type="button" role="tab" id="sit-tab-6" aria-controls="sit-panel-6" aria-selected="false">
+              <span class="sit__num">06</span>
+              <span class="sit__label">Delivery</span>
+              <span class="sit__q">“Business, IT, Risk and Legal each have their own version of the plan.”</span>
+            </button>
+          </div>
+
+          <div class="sit__panels">
+            <div class="sit__panel" role="tabpanel" id="sit-panel-1" aria-labelledby="sit-tab-1" tabindex="0">
+              <p class="sit__kicker"><span>01</span>Knowledge management</p>
+              <p class="sit__quote">“Our people can’t find the answer while the customer is waiting.”</p>
+              <p class="sit__answer">I redesign the knowledge architecture so the right answer sits where people already look. At Emirates NBD that cut average search time from 3 minutes to 30 seconds for 10,000+ employees.</p>
+              <ul class="sit__proof">
+                <li>Content utilization up 75% across business units</li>
+                <li>Knowledge platform training for 2,500+ frontline staff</li>
+                <li>50+ engagement activities boosting article visibility</li>
+              </ul>
+              <a class="link" href="#contact">Talk this through <span aria-hidden="true">→</span></a>
+            </div>
+
+            <div class="sit__panel" role="tabpanel" id="sit-panel-2" aria-labelledby="sit-tab-2" tabindex="0">
+              <p class="sit__kicker"><span>02</span>Change &amp; adoption</p>
+              <p class="sit__quote">“We launched the system. Now we need people to use it.”</p>
+              <p class="sit__answer">Change management and learning built around how people actually work. I led change strategies for 10,000+ staff that improved call handling, NPS and CSAT scores.</p>
+              <ul class="sit__proof">
+                <li>Training designed and evaluated for system implementations and compliance</li>
+                <li>Facilitator guides, e-learning modules and assessments</li>
+                <li>Journey mapping, choice architecture and habit-formation principles applied to adoption</li>
+              </ul>
+              <a class="link" href="#contact">Talk this through <span aria-hidden="true">→</span></a>
+            </div>
+
+            <div class="sit__panel" role="tabpanel" id="sit-panel-3" aria-labelledby="sit-tab-3" tabindex="0">
+              <p class="sit__kicker"><span>03</span>Digital customer experience</p>
+              <p class="sit__quote">“Customers still call us for things they could do themselves.”</p>
+              <p class="sit__answer">I led the Omni-Channel Optimization Program across Emirates NBD and Emirates Islamic, spanning the website, chatbot and IVR, so customers get one consistent experience end to end.</p>
+              <ul class="sit__proof">
+                <li>Public website revamp driving self-service adoption for 240 services</li>
+                <li>100+ customer journeys designed for digital service requests</li>
+                <li>Chatbot enablement and EVA-IVR enhancement</li>
+              </ul>
+              <a class="link" href="#contact">Talk this through <span aria-hidden="true">→</span></a>
+            </div>
+
+            <div class="sit__panel" role="tabpanel" id="sit-panel-4" aria-labelledby="sit-tab-4" tabindex="0">
+              <p class="sit__kicker"><span>04</span>Gen AI productivity</p>
+              <p class="sit__quote">“We have AI pilots. The front line hasn’t felt the difference yet.”</p>
+              <p class="sit__answer">I have deployed Gen AI tools across front-line operations, driving measurable improvements in productivity and customer interactions.</p>
+              <ul class="sit__proof">
+                <li>Rolled out to front-line staff at Emirates NBD</li>
+                <li>Technical foundation in Python, JavaScript and data analysis</li>
+                <li>MSc in Computer Science in progress</li>
+              </ul>
+              <a class="link" href="#contact">Talk this through <span aria-hidden="true">→</span></a>
+            </div>
+
+            <div class="sit__panel" role="tabpanel" id="sit-panel-5" aria-labelledby="sit-tab-5" tabindex="0">
+              <p class="sit__kicker"><span>05</span>Insight &amp; measurement</p>
+              <p class="sit__quote">“We run the programmes. We can’t show what they changed.”</p>
+              <p class="sit__answer">I design KPI-driven dashboards that make programme effectiveness and ROI visible, so leaders can make data-informed decisions.</p>
+              <ul class="sit__proof">
+                <li>People &amp; Culture Dashboard covering engagement, culture-health and knowledge-performance measures</li>
+                <li>KPI tracking and executive reporting</li>
+                <li>Data analysis in Python</li>
+              </ul>
+              <a class="link" href="#contact">Talk this through <span aria-hidden="true">→</span></a>
+            </div>
+
+            <div class="sit__panel" role="tabpanel" id="sit-panel-6" aria-labelledby="sit-tab-6" tabindex="0">
+              <p class="sit__kicker"><span>06</span>Cross-functional delivery</p>
+              <p class="sit__quote">“Business, IT, Risk and Legal each have their own version of the plan.”</p>
+              <p class="sit__answer">I bridge Business, IT, CRM, Risk and Legal so one programme moves as one team, working in Agile or Waterfall as the work demands.</p>
+              <ul class="sit__proof">
+                <li>20 enterprise knowledge and digital enablement initiatives led</li>
+                <li>Group-wide omni-channel transformation across Emirates NBD and Emirates Islamic</li>
+                <li>Stakeholder engagement and process improvement</li>
+              </ul>
+              <a class="link" href="#contact">Talk this through <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack" data-reveal>
+          <p class="stack__k">Platforms &amp; tools</p>
+          <ul class="stack__list">
+            <li>SharePoint</li>
+            <li>ServiceNow</li>
+            <li>Sitecore CMS</li>
+            <li>Oracle Cloud (OCI)</li>
+            <li>Python</li>
+            <li>JavaScript</li>
+            <li>ITIL</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 APPROACH -->
+    <section class="band tone-paper" id="approach" data-num="03" data-nav="Approach" data-blurb="How the work gets done" aria-labelledby="approach-title">
+      <div class="wrap">
+        <div class="split-head">
+          <div>
+            <p class="eyebrow" data-reveal><span class="eyebrow__num" data-sec-num>03</span>Approach</p>
+            <h2 id="approach-title" data-reveal>How I work.</h2>
+          </div>
+          <p class="split-head__note" data-reveal>Human-centered design, applied behavioral psychology and rigorous program governance. Three habits that run through the work.</p>
+        </div>
+
+        <ol class="pillars">
+          <li data-reveal>
+            <span class="pillars__word">Human-centered.</span>
+            <p class="pillars__lead">Design from the user’s seat, not the org chart.</p>
+            <p>Journey mapping and moments-that-matter design, built on more than 100 end-to-end journeys delivered.</p>
+          </li>
+          <li data-reveal style="--i:1">
+            <span class="pillars__word">Behavior-led.</span>
+            <p class="pillars__lead">Apply the psychology of adoption.</p>
+            <p>Motivation theory, choice architecture and habit-formation principles, so the change holds after launch.</p>
+          </li>
+          <li data-reveal style="--i:2">
+            <span class="pillars__word">Governed.</span>
+            <p class="pillars__lead">Run it with rigor.</p>
+            <p>Structured review, direct ownership and KPI-driven dashboards that tie each programme to its outcomes.</p>
+          </li>
+        </ol>
+
+        <div class="sub-head" data-reveal>
+          <h3>From need to measurable change.</h3>
+          <p>How a programme typically runs, and the skills each stage draws on.</p>
+        </div>
+
+        <ol class="steps">
+          <li class="step" data-reveal>
+            <span class="step__num">Step 01</span>
+            <h4>Understand</h4>
+            <p>Find out where the day actually gets stuck, from the teams living it.</p>
+            <ul class="step__tags">
+              <li>Learning Needs Analysis</li>
+              <li>Stakeholder Engagement</li>
+              <li>Journey Mapping</li>
+            </ul>
+          </li>
+          <li class="step" data-reveal style="--i:1">
+            <span class="step__num">Step 02</span>
+            <h4>Design</h4>
+            <p>Shape the journey, the content and the knowledge architecture together.</p>
+            <ul class="step__tags">
+              <li>CX Design</li>
+              <li>Instructional Design</li>
+              <li>Knowledge Base Design</li>
+              <li>Content Strategy</li>
+            </ul>
+          </li>
+          <li class="step" data-reveal style="--i:2">
+            <span class="step__num">Step 03</span>
+            <h4>Enable</h4>
+            <p>Carry people through launch with learning that fits the way they work.</p>
+            <ul class="step__tags">
+              <li>Change Management</li>
+              <li>Blended Learning</li>
+              <li>Training Facilitation</li>
+              <li>Digital Learning Solutions</li>
+            </ul>
+          </li>
+          <li class="step" data-reveal style="--i:3">
+            <span class="step__num">Step 04</span>
+            <h4>Measure</h4>
+            <p>Show what changed, then decide what to improve next.</p>
+            <ul class="step__tags">
+              <li>KPI Tracking &amp; Reporting</li>
+              <li>Data Analysis</li>
+              <li>Process Improvement</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 04 CAREER -->
+    <section class="band tone-ink" id="experience" data-num="04" data-nav="Career" data-blurb="From Emirates NBD to American Hospital Dubai" aria-labelledby="career-title">
+      <div class="wrap">
+        <div class="split-head">
+          <div>
+            <p class="eyebrow" data-reveal><span class="eyebrow__num" data-sec-num>04</span>Career</p>
+            <h2 id="career-title" data-reveal>Professional journey.</h2>
+          </div>
+          <p class="split-head__note" data-reveal>{{careerIntro}}</p>
+        </div>
+
+        <div class="ledger">
+{{#each roles}}
+          <details class="role"{{#if @first}} open{{/if}} data-reveal>
+            <summary>
+              <span class="role__date">{{start}} — {{end}}{{#if concurrent}} <em>Concurrent</em>{{/if}}</span>
+              <span class="role__title">{{title}}</span>
+              <span class="role__co">{{org}}</span>
+              <span class="role__tog" aria-hidden="true"></span>
+            </summary>
+            <div class="role__body">
+              <p>{{summary}}</p>
+              <ul>
+{{#each highlights}}
+                <li>{{this}}</li>
+{{/each}}
+              </ul>
+            </div>
+          </details>
+
+{{/each}}
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 BUILDS -->
+    <section class="band tone-paper tone-paper--deep" id="builds" data-num="05" data-nav="Builds" data-blurb="What I make outside work" aria-labelledby="builds-title">
+      <div class="wrap">
+        <div class="split-head">
+          <div>
+            <p class="eyebrow" data-reveal><span class="eyebrow__num" data-sec-num>05</span>Builds</p>
+            <h2 id="builds-title" data-reveal>Things I build.</h2>
+          </div>
+          <p class="split-head__note" data-reveal>{{about.builder}}</p>
+        </div>
+
+        <ul class="builds">
+{{#each builds}}
+          <li class="build" data-reveal style="--i:{{@index}}">
+            <span class="build__num">{{@num2}}</span>
+            <h3>{{title}}</h3>
+            <p>{{desc}}</p>
+            <ul class="build__tags">
+{{#each tags}}
+              <li>{{this}}</li>
+{{/each}}
+            </ul>
+{{#if url}}
+            <a class="link" href="{{url}}" target="_blank" rel="noopener noreferrer">{{linkLabel}} <span aria-hidden="true">↗</span></a>
+{{/if}}
+          </li>
+{{/each}}
+        </ul>
+
+        <p class="builds__more" data-reveal>
+          <button class="link" type="button" data-open-projects hidden>Browse more side projects <span aria-hidden="true">→</span></button>
+        </p>
+      </div>
+    </section>
+
+    <!-- 06 ABOUT -->
+    <section class="band tone-paper" id="about" data-num="06" data-nav="About" data-blurb="Who I am, and what colleagues say" aria-labelledby="about-title">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal><span class="eyebrow__num" data-sec-num>06</span>About</p>
+        <div class="about">
+          <div class="about__copy">
+            <h2 id="about-title" data-reveal>Strategic vision meets human-centered execution.</h2>
+            <p class="about__lead" data-reveal>{{about.lead}}</p>
+            <p class="about__side" data-reveal>
+              {{about.builder}}
+              <a class="link" href="#builds">See what I build <span aria-hidden="true">→</span></a>
+            </p>
+          </div>
+
+          <dl class="facts" data-reveal>
+            <div>
+              <dt>Based in</dt>
+              <dd>{{person.location}}</dd>
+            </div>
+            <div>
+              <dt>Now</dt>
+              <dd>{{current.title}}<small>{{current.org}}</small></dd>
+            </div>
+            <div>
+              <dt>Languages</dt>
+{{#each person.languages}}
+              <dd>{{name}}<small>{{level}}</small></dd>
+{{/each}}
+            </div>
+            <div>
+              <dt>Studying</dt>
+              <dd>{{education.0.degree}}<small>{{education.0.school}}</small></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="voices">
+{{#each testimonials}}
+          <figure class="voice" data-reveal style="--i:{{@index}}">
+            <blockquote><p>{{quote}}</p></blockquote>
+            <figcaption>{{author}}<span>{{org}}</span></figcaption>
+          </figure>
+{{/each}}
+        </div>
+      </div>
+    </section>
+
+{{> people-experience}}
+
+    <!-- CREDENTIALS -->
+    <section class="band tone-paper tone-paper--deep" id="education" data-num="08" data-nav="Credentials" data-blurb="Education, certifications and awards" aria-labelledby="edu-title">
+      <div class="wrap">
+        <div class="split-head">
+          <div>
+            <p class="eyebrow" data-reveal><span class="eyebrow__num" data-sec-num>08</span>Credentials</p>
+            <h2 id="edu-title" data-reveal>Academic background.</h2>
+          </div>
+        </div>
+
+        <div class="creds">
+          <div class="creds__col creds__col--wide" data-reveal>
+            <h3 class="creds__k">Education</h3>
+            <ul class="creds__list">
+{{#each education}}
+              <li>
+                <span class="chip{{#if active}} chip--live{{/if}}">{{status}}</span>
+                <b>{{degree}}</b>
+                <span>{{school}}</span>
+              </li>
+{{/each}}
+            </ul>
+          </div>
+
+          <div class="creds__col" data-reveal style="--i:1">
+            <h3 class="creds__k">Certifications</h3>
+            <ul class="creds__plain">
+{{#each certifications}}
+              <li>{{this}}</li>
+{{/each}}
+            </ul>
+          </div>
+
+          <div class="creds__col" data-reveal style="--i:2">
+            <h3 class="creds__k">Honors &amp; awards</h3>
+            <ul class="creds__plain">
+{{#each awards}}
+              <li>{{this}}</li>
+{{/each}}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="band band--contact tone-ink" id="contact" data-num="09" data-nav="Contact" data-blurb="Start a conversation" aria-labelledby="contact-title">
+      <div class="wrap contact">
+        <div class="contact__copy">
+          <p class="eyebrow" data-reveal><span class="eyebrow__num" data-sec-num>09</span>Contact</p>
+          <h2 class="contact__title" id="contact-title" data-reveal>Let's build something meaningful together.</h2>
+          <p class="contact__lead" data-reveal>{{contact.lead}}</p>
+          <div class="contact__cta" data-reveal>
+            <a class="btn btn--signal" href="mailto:{{person.email}}">Send a message</a>
+          </div>
+        </div>
+
+        <ul class="channels" data-reveal>
+          <li>
+            <a href="mailto:{{person.email}}">
+              <span class="channels__k">Email</span>
+              <span class="channels__v">{{person.email}}</span>
+              <span class="channels__go" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li>
+            <a href="{{person.linkedin.url}}" target="_blank" rel="noopener noreferrer">
+              <span class="channels__k">LinkedIn</span>
+              <span class="channels__v">{{person.linkedin.label}}</span>
+              <span class="channels__go" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="ftr tone-ink">
+    <div class="wrap ftr__in">
+      <div class="ftr__brand">
+        <b>{{person.name}}</b>
+        <span>{{positioning.title}}</span>
+        <span>{{person.location}}</span>
+      </div>
+
+      <nav class="ftr__nav" aria-label="Footer">
+        <ol data-index-list="footer">
+          <li><a href="#results"><span class="n">01</span><span class="t">Results</span></a></li>
+          <li><a href="#solve"><span class="n">02</span><span class="t">What I solve</span></a></li>
+          <li><a href="#approach"><span class="n">03</span><span class="t">Approach</span></a></li>
+          <li><a href="#experience"><span class="n">04</span><span class="t">Career</span></a></li>
+          <li><a href="#builds"><span class="n">05</span><span class="t">Builds</span></a></li>
+          <li><a href="#about"><span class="n">06</span><span class="t">About</span></a></li>
+          <li><a href="#people-experience"><span class="n">07</span><span class="t">People experience</span></a></li>
+          <li><a href="#education"><span class="n">08</span><span class="t">Credentials</span></a></li>
+          <li><a href="#contact"><span class="n">09</span><span class="t">Contact</span></a></li>
+        </ol>
+      </nav>
+
+      <div class="ftr__base">
+        <p>&copy; <span id="year">{{build.year}}</span> {{person.name}}. Built in Dubai.</p>
+        <div class="ftr__links">
+          <a href="mailto:{{person.email}}">Email</a>
+          <a href="{{person.linkedin.url}}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        </div>
+      </div>
+      <div class="ftr__themes">
+{{> theme-switcher}}
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{theme.path}}script.js"></script>
+  <script src="/assets/mailto-help.js"></script>
+  <script src="/assets/resume-fab.js" defer></script>
+  <link rel="stylesheet" href="/assets/projects-launcher.css">
+  <script src="/assets/projects-launcher.js" defer></script>
+  <script src="/assets/cloudflare-web-analytics.js" defer></script>
+</body>
+</html>

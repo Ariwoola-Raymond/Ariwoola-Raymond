@@ -1,0 +1,430 @@
+{
+  "site": {
+    "url": "https://raymondariwoola.com/",
+    "defaultTheme": "executive-brief",
+    "themes": [
+      { "slug": "executive-brief", "name": "Executive Brief" },
+      { "slug": "corporate-polished", "name": "Corporate Polished" },
+      { "slug": "minimal-elegant", "name": "Minimal Elegant" },
+      { "slug": "creative-dynamic", "name": "Creative Dynamic" },
+      { "slug": "tech-forward", "name": "Tech Forward" },
+      { "slug": "systems-view", "name": "Systems View" }
+    ],
+    "pages": [],
+    "unpublishedAssets": ["profile.jpg", "people-experience.js"]
+  },
+
+  "person": {
+    "name": "Raymond Ariwoola",
+    "firstName": "Raymond",
+    "lastName": "Ariwoola",
+    "location": "Dubai, UAE",
+    "email": "raymondariwoola@gmail.com",
+    "linkedin": { "url": "https://www.linkedin.com/in/raym0ndy", "label": "linkedin.com/in/raym0ndy" },
+    "sameAs": ["https://www.linkedin.com/in/raym0ndy"],
+    "languages": [
+      { "name": "English", "level": "Full Professional" },
+      { "name": "Yoruba", "level": "Professional Working" }
+    ]
+  },
+
+  "positioning": {
+    "title": "Technology & People Transformation Leader",
+    "short": "Technology & People Transformation",
+    "pageTitle": "Raymond Ariwoola — Technology & People Transformation Leader",
+    "metaDescription": "Technology & People Transformation Leader. Senior Manager, Customer Experience & Digital Transformation at American Hospital Dubai, after 11 years of enterprise transformation at Emirates NBD.",
+    "ogDescription": "Senior Manager, Customer Experience & Digital Transformation at American Hospital Dubai. Technology & People Transformation Leader.",
+    "intro": "Driving enterprise-wide transformation through people enablement, knowledge management, and purpose-led engagement for over a decade."
+  },
+
+  "about": {
+    "lead": "I lead customer experience and digital transformation at American Hospital Dubai, within Brand, Growth & Innovation. Before that I spent 11 years at Emirates NBD, working across omni-channel transformation, knowledge platforms and customer journeys.",
+    "builder": "Outside work I build: AI agents, local language models and small web apps."
+  },
+
+  "metrics": [
+    { "value": 10, "suffix": "+", "display": "10+", "label": "Years of Experience" },
+    { "value": 10000, "suffix": "+", "display": "10,000+", "label": "Employees Impacted" },
+    { "value": 100, "suffix": "+", "display": "100+", "label": "Customer Journeys" },
+    { "value": 240, "suffix": "", "display": "240", "label": "Self-Service Solutions" }
+  ],
+
+  "careerIntro": "Eleven years of driving transformation at Emirates NBD, now leading customer experience and digital transformation at American Hospital Dubai.",
+
+  "roles": [
+    {
+      "title": "Senior Manager, Customer Experience & Digital Transformation",
+      "org": "American Hospital Dubai",
+      "place": "Dubai, UAE",
+      "start": "Nov 2026",
+      "end": "Present",
+      "years": "2026 — Present",
+      "current": true,
+      "shortTitle": "Senior Manager, CX & Digital Transformation",
+      "focus": "Customer Experience · Digital Transformation · MarTech",
+      "summary": "Leading customer experience, digital transformation and marketing technology within the Brand, Growth & Innovation department, including the strategy, roadmap and adoption of the MarTech stack.",
+      "highlights": [
+        "MarTech strategy and architecture: roadmap, vendor evaluation, platform selection and integration",
+        "Digital experience across web, social, messaging and contact channels, from first search to follow-up care",
+        "Website and content strategy for search and AI-driven discovery (SEO and GEO)",
+        "Performance marketing measurement, workflow automation and responsible, compliant adoption of AI"
+      ],
+      "cv": {
+        "summary": "Leading customer experience, digital transformation and marketing technology within the Brand, Growth & Innovation department, including the strategy, roadmap and adoption of the MarTech stack.",
+        "bulletsTitle": "Focus areas",
+        "bullets": [
+          {"text": "MarTech strategy and architecture: roadmap, vendor evaluation, platform selection and integration across CRM, social listening and engagement, marketing automation, web and analytics."},
+          {"text": "Digital experience across web, social, messaging and contact channels, from first search to follow-up care."},
+          {"text": "Website and content strategy for search and AI-driven discovery (SEO and GEO)."},
+          {"text": "Performance marketing enablement: tracking, attribution, measurement and dashboards for digital and paid media."},
+          {"text": "Marketing operations and workflow automation, including responsible, compliant adoption of AI across the team."},
+          {"text": "Data governance, consent and privacy-by-design in a regulated healthcare environment."}
+        ]
+      }
+    },
+    {
+      "title": "Knowledge Office Lead, People & Culture",
+      "org": "Emirates NBD",
+      "place": "Dubai, UAE",
+      "start": "Sep 2024",
+      "end": "Oct 2026",
+      "years": "2024 — 2026",
+      "summary": "Enabled large-scale change and system adoption across 10,000+ employees through data-driven learning, knowledge, and capability enablement.",
+      "highlights": [
+        "Change management strategies for 10,000+ staff, improving call handling, NPS and CSAT scores",
+        "Deployed Gen AI tools to increase productivity across front-line operations",
+        "Reduced average search time from 3 minutes to 30 seconds via improved knowledge architecture",
+        "Designed KPI-driven dashboards ensuring program effectiveness and ROI",
+        "Later joined the Customer Journey team in Group Customer Experience: data analysis, journey mapping, finding bottlenecks and proposing solutions"
+      ],
+      "cv": {
+        "summary": "Enabled large-scale change and system adoption across 10,000+ employees through data-driven learning, knowledge, and capability enablement. Drove measurable improvements in productivity, service quality, and customer experience through data-driven capability enablement and digital innovation.",
+        "bullets": [
+          {"text": "Implemented change management strategies to support adoption of new methods including systems and processes for 10,000+ staff leading to improvements in call handling as well as increase in Net Promoter Score and Customer Satisfaction scores."},
+          {"text": "Led enterprise-wide learning and knowledge management initiatives, driving program design, implementation, and evaluation."},
+          {"text": "Implemented automation strategies that led to increase in productivity across multiple channels and departments across the Group. This includes implementation of Gen AI tools to help increase productivity across front-line staff and enhance customer interactions."},
+          {"text": "Enabled faster decision-making by reducing average search time from 3 minutes to 30 seconds via improved knowledge architecture."},
+          {"text": "Drove enterprise-wide learning needs assessments, aligning capability-building initiatives with strategic priorities, regulatory standards, and business performance outcome."},
+          {"text": "Crafted and governed scalable blended learning ecosystems—combining digital, instructor-led, and experiential formats—to accelerate adoption, capability uplift, and workforce readiness."},
+          {"text": "Designed and delivered KPI-driven dashboards and reports to leadership, ensuring program effectiveness and ROI."},
+          {"text": "Later joined the Customer Journey team in Group Customer Experience: data analysis, journey mapping, finding bottlenecks and proposing solutions."}
+        ]
+      }
+    },
+    {
+      "title": "Content & Knowledge Experience Lead",
+      "org": "Emirates NBD",
+      "place": "Dubai, UAE",
+      "start": "Feb 2023",
+      "end": "Sep 2024",
+      "years": "2023 — 2024",
+      "summary": "Drove enterprise content and knowledge enablement to accelerate digital adoption and strengthen customer and employee experience outcomes.",
+      "highlights": [
+        "Led 20 enterprise knowledge and digital enablement initiatives",
+        "Increased content utilization by 75% across business units",
+        "Launched 50+ engagement activities boosting article visibility",
+        "Delivered KM Platform training for over 2,500 frontline staff"
+      ],
+      "cv": {
+        "title": "Content & Knowledge Experience Lead, Group Customer Experience",
+        "summary": "Drove enterprise content and knowledge enablement to accelerate digital adoption, improve self-service, and strengthen customer and employee experience outcomes.",
+        "bullets": [
+          {"text": "Led enterprise knowledge and digital enablement initiatives (20 initiatives) to simplify customer and employee interactions, improve content discoverability, and accelerate digital adoption across Emirates NBD Group. Bridged knowledge management, content strategy, and customer experience to deliver measurable improvements in engagement, efficiency, and service outcomes."},
+          {"text": "Designed content strategies that enhanced accessibility, boosted engagement, and improved learning outcomes (increased utilization by 75% across different business units)."},
+          {"text": "Produced SEO-optimized content for knowledge management systems, boosting article visibility and user engagement (launched 50+ engagement activities that led to increase in utilization)."},
+          {"text": "Coordinated with cross-functional teams to identify user requirements and ensure content alignment with business goals."},
+          {"text": "Delivered KM Platform training programs across multiple business units (for over 2,500 frontline staff)."},
+          {"text": "Designed and implemented dashboards that are used in various forums to track project status, utilization and key concerns across different teams."}
+        ]
+      }
+    },
+    {
+      "title": "Customer Experience Digital Transformation Lead",
+      "org": "Emirates NBD",
+      "place": "Dubai, UAE",
+      "start": "Jan 2019",
+      "end": "Jan 2023",
+      "years": "2019 — 2023",
+      "summary": "Led group-wide omni-channel transformation across Emirates NBD and Emirates Islamic, simplifying customer interactions and accelerating digital adoption.",
+      "highlights": [
+        "Delivered the Omni-Channel Optimization Program (OCOP) spanning website, chatbot, and IVR",
+        "Led complete public website revamp driving self-service adoption for 240 services",
+        "Designed 100+ customer journeys enabling digital service requests",
+        "Bridged Business, IT, CRM, Risk, and Legal teams"
+      ],
+      "cv": {
+        "title": "Primary role: Customer Experience Digital Transformation Lead",
+        "summary": "Led group-wide omni-channel transformation initiatives across Emirates NBD and Emirates Islamic, focused on simplifying customer interactions, accelerating digital adoption, and reducing operational dependency on assisted channels. Partnered closely with business, technology, risk, and legal teams to deliver scalable, compliant and customer-centric digital solutions. Spearheaded multi-channel programs that revolutionized customer interaction management, creating seamless and personalized engagement across all touchpoints throughout the customer journey.",
+        "bulletsTitle": "Key Responsibilities & Impact",
+        "bullets": [
+          {"lead": "Enterprise Omni-Channel Strategy", "text": "Owned and delivered the Omni-Channel Optimization Program (OCOP), spanning website transformation, chatbot enablement, and EVA-IVR enhancement, with the objective of creating consistent, end-to-end customer experiences across digital and assisted channels."},
+          {"lead": "Digital Experience Transformation", "text": "Led the complete public website revamp for Emirates NBD and Emirates Islamic, driving self-service (240 services) adoption through improved information architecture, enhanced search functionality, intuitive UI/UX, and structured customer journeys."},
+          {"lead": "Customer Journey & Service Design", "text": "Designed and implemented customer journeys (100+ journeys) that enabled customers to initiate service requests digitally reducing inbound contact volumes and improving service efficiency and turnaround times."},
+          {"lead": "Cross-Functional Delivery Leadership", "text": "Acted as the bridge between Business, IT, CRM, Risk, and Legal, ensuring all solutions met regulatory requirements while remaining practical, scalable, and customer-focused."},
+          {"lead": "Business & Functional Design Governance", "text": "Owned the development of BRDs, FSDs, PFDs, and NPPA artefacts, translating strategic business intent into executable technology and operational outcomes."},
+          {"lead": "Implementation & Execution Oversight", "text": "Worked closely with IT delivery teams through build, testing, and release phases to ensure quality, timeliness, and alignment to business objectives."},
+          {"lead": "CRM Configuration & Enablement", "text": "Partnered with CRM teams to configure service requests, manage system testing, and support training and adoption across relevant business units."}
+        ]
+      }
+    },
+    {
+      "title": "Training Manager, Learning & Development",
+      "org": "Emirates NBD",
+      "place": "Dubai, UAE",
+      "start": "Mar 2021",
+      "end": "Sep 2022",
+      "years": "2021 — 2022",
+      "concurrent": true,
+      "summary": "Enabled enterprise system adoption and workforce readiness through targeted learning programs and instructional design.",
+      "highlights": [
+        "Designed and evaluated training for system implementations and compliance",
+        "Created facilitator guides, e-learning modules, and assessments"
+      ],
+      "cv": {
+        "title": "Concurrent role: Training Manager, Learning & Development",
+        "summary": "Enabled enterprise system adoption and workforce readiness through targeted learning programs, instructional design, and performance-driven training execution.",
+        "bullets": [
+          {"text": "Designed, delivered, and evaluated training programs for system implementations, compliance, and customer service."},
+          {"text": "Created instructional design materials including facilitator guides, e-learning modules, and assessments."},
+          {"text": "Facilitated workshops and monitored learning effectiveness through feedback and performance metrics."},
+          {"text": "Aligned L&D initiatives with business priorities to improve adoption of digital tools."}
+        ]
+      }
+    },
+    {
+      "title": "Senior Subject Matter Expert",
+      "org": "Emirates NBD (Tanfeeth)",
+      "place": "Dubai, UAE",
+      "start": "Jun 2015",
+      "end": "Jan 2019",
+      "years": "2015 — 2019",
+      "summary": "Supported L&D and business projects by evaluating systems and recommending innovative solutions.",
+      "highlights": [
+        "Mentored colleagues on technical tools and process enhancements",
+        "Authored user guides and knowledge-sharing materials"
+      ],
+      "cv": {
+        "bullets": [
+          {"text": "Supported L&D and business projects by evaluating systems and recommending innovative solutions."},
+          {"text": "Mentored colleagues on technical tools and process enhancements, improving team efficiency."},
+          {"text": "Authored user guides, training documentation, and knowledge-sharing materials."}
+        ]
+      }
+    }
+  ],
+
+  "skills": [
+    {
+      "title": "AI & Digital",
+      "emoji": "🤖",
+      "glyph": "</>",
+      "items": [
+        { "name": "AI Agents", "featured": true },
+        { "name": "LLMs (Cloud & Local)", "featured": true },
+        { "name": "Digital Transformation" },
+        { "name": "Python" },
+        { "name": "JavaScript" },
+        { "name": "Data Analysis" },
+        { "name": "SEO & GEO" }
+      ]
+    },
+    {
+      "title": "Customer Experience",
+      "emoji": "🎯",
+      "glyph": "⟐",
+      "items": [
+        { "name": "Customer Experience Design", "featured": true },
+        { "name": "Journey Mapping" },
+        { "name": "Omni-Channel Strategy" },
+        { "name": "Content Strategy" },
+        { "name": "Service Excellence" }
+      ]
+    },
+    {
+      "title": "Knowledge & Learning",
+      "emoji": "🧠",
+      "glyph": "⚡",
+      "items": [
+        { "name": "Knowledge Management Strategy", "featured": true },
+        { "name": "Knowledge Base Design & Maintenance" },
+        { "name": "L&D Strategy" },
+        { "name": "Digital Learning Solutions" },
+        { "name": "Blended Learning" },
+        { "name": "Instructional Design" },
+        { "name": "Curriculum Development" },
+        { "name": "Learning Needs Analysis" },
+        { "name": "Training Facilitation" }
+      ]
+    },
+    {
+      "title": "Strategy & Platforms",
+      "emoji": "🚀",
+      "glyph": "◈",
+      "items": [
+        { "name": "Change Management & Process Improvement", "featured": true },
+        { "name": "Agile Project Management" },
+        { "name": "Waterfall" },
+        { "name": "Stakeholder Engagement" },
+        { "name": "KPI Tracking & Reporting" },
+        { "name": "SharePoint" },
+        { "name": "ServiceNow" },
+        { "name": "Sitecore CMS" },
+        { "name": "Oracle Cloud (OCI)" },
+        { "name": "ITIL" }
+      ]
+    }
+  ],
+
+  "education": [
+    { "degree": "MSc in Computer Science", "school": "IU International University of Applied Sciences", "status": "In Progress", "active": true },
+    { "degree": "BSc in Computer Science", "school": "Olabisi Onabanjo University", "status": "Completed", "completedDegree": true },
+    { "degree": "CS50: Introduction to Computer Science", "school": "Harvard University (via EDX)", "status": "Completed" },
+    { "degree": "Associate's Degree in Computer Science", "school": "Lagos City Computer College", "status": "Completed", "completedDegree": true }
+  ],
+
+  "certifications": [
+    "Python: Data Analysis",
+    "Analytics Using Python — Masterclass",
+    "Python Essential Training",
+    "Certified Associate",
+    "Certificate of Gratitude"
+  ],
+
+  "awards": ["Aspire Awards — Emirates NBD"],
+
+  "initiatives": [
+    {
+      "title": "Omni-Channel Optimization Program",
+      "desc": "Delivered OCOP spanning website transformation, chatbot enablement, and EVA-IVR enhancement for consistent end-to-end customer experiences.",
+      "tags": ["Digital Strategy", "CX Design"],
+      "emoji": "🌐",
+      "glyph": "◐"
+    },
+    {
+      "title": "Gen AI Productivity Suite",
+      "desc": "Implemented Gen AI tools across front-line staff driving measurable improvements in productivity and customer interactions.",
+      "tags": ["Gen AI", "Automation"],
+      "emoji": "🤖",
+      "glyph": "◧"
+    },
+    {
+      "title": "Website Revamp & Self-Service",
+      "desc": "Led public website revamp for Emirates NBD and Emirates Islamic, driving self-service adoption for 240 services.",
+      "tags": ["UX/UI", "Self-Service"],
+      "emoji": "🎯",
+      "glyph": "◨"
+    },
+    {
+      "title": "Enterprise Knowledge Platform",
+      "desc": "Redesigned knowledge architecture reducing average search time from 3 minutes to 30 seconds across 10,000+ employees.",
+      "tags": ["Knowledge Mgmt", "Info Architecture"],
+      "emoji": "📚",
+      "glyph": "◑"
+    }
+  ],
+
+  "builds": [
+    {
+      "title": "The Brain",
+      "desc": "A shared memory that my AI agents read from and write to, with access levels that decide what each one can see.",
+      "tags": ["AI agents", "Shared memory"]
+    },
+    {
+      "title": "Personal AI agents",
+      "desc": "Assistants I run on my own hardware.",
+      "tags": ["AI agents", "Self-hosted"]
+    },
+    {
+      "title": "Local LLMs",
+      "desc": "Language models running on my own RTX 4090 PC.",
+      "tags": ["LLMs", "Local"]
+    },
+    {
+      "title": "StackFall",
+      "desc": "A mobile-first browser game in a single HTML, Canvas and JavaScript file, with a leaderboard on a Cloudflare Worker.",
+      "tags": ["Game", "Canvas", "Cloudflare Worker"],
+      "url": "https://raymondariwoola.github.io/StackFall/",
+      "linkLabel": "Play it"
+    },
+    {
+      "title": "Thai phrase flashcards",
+      "desc": "A four-file flashcard web app for learning Thai phrases.",
+      "tags": ["Web app", "Learning"],
+      "url": "https://raymondariwoola.github.io/thai-phrases-flashcards/",
+      "linkLabel": "Open it"
+    }
+  ],
+
+  "testimonials": [
+    {
+      "quote": "Raymond brings a unique blend of strategic vision and hands-on execution. His ability to translate complex transformation goals into actionable programs is truly remarkable.",
+      "author": "Colleague",
+      "org": "Emirates NBD"
+    },
+    {
+      "quote": "His knowledge management initiatives fundamentally changed how our teams access and share information. The impact on productivity and decision-making has been outstanding.",
+      "author": "Colleague",
+      "org": "Emirates NBD"
+    }
+  ],
+
+  "peopleExperience": {
+    "kicker": "People Experience & Engagement",
+    "title": "Turning people strategy into experiences that stick.",
+    "lead": "At Emirates NBD I designed and governed the platforms, journeys, and moments that helped 10,000+ employees connect, learn, contribute, and thrive - combining human-centered design, applied behavioral psychology, and rigorous program governance.",
+    "cards": [
+      {
+        "title": "Employee voice to action",
+        "text": "I conceived and led Think Space, a group-wide idea platform that enables employees to submit, track, and champion ideas, with structured review and direct ownership that closes the loop between employee voice and organizational action."
+      },
+      {
+        "title": "Insight-led people decisions",
+        "text": "I designed and governed the People & Culture Dashboard, bringing engagement, culture-health, and knowledge-performance measures into a central leadership view for data-informed decisions and executive reporting."
+      },
+      {
+        "title": "Culture, values, and recognition",
+        "text": "I led a culture transformation within the Group Knowledge Office, redesigning team rituals, feedback loops, and recognition practices to strengthen engagement and knowledge-sharing behaviors and inform wider interventions."
+      },
+      {
+        "title": "Journey and behavior design",
+        "text": "I apply journey mapping, moments-that-matter design, motivation theory, choice architecture, and habit-formation principles to improve adoption - building on experience delivering more than 100 end-to-end journeys."
+      }
+    ],
+    "practice": {
+      "title": "Psychology-informed practice",
+      "text": "Behavioral and organizational psychology shape how I approach employee experience and sustained change: decision biases in adoption, autonomy and mastery in engagement, and habit-loop design in system rollouts.",
+      "applied": ["Thinking, Fast and Slow", "Drive", "The Power of Habit"],
+      "building": ["Nudge", "Your Brain at Work", "The Culture Code"]
+    }
+  },
+
+  "contact": {
+    "lead": "I'm always open to collaborations and meaningful conversations about customer experience, digital transformation and AI."
+  },
+
+  "resume": {
+    "summary": "Strategic Technology & People Transformation Leader with 10+ years of experience driving enterprise-wide transformation across people enablement, knowledge management, learning & development, and purpose-led engagement. Proven track record in designing and executing frameworks that unify leadership, enhance organizational health, and translate strategy into meaningful employee experiences. Expert in learning strategy, digital transformation, and cultural innovation, leveraging analytics, technology, and human-centered design to foster inclusion, wellbeing, and performance. Recognized for building ecosystems that empower employees to connect, learn, and thrive while aligning talent strategies with organizational goals.",
+    "skills": [
+      {"lead": "Cross-Functional Collaboration & Stakeholder Engagement", "text": "Lead multi-disciplinary partnerships to proactively identify emerging business needs, ensuring user requirements are strategically integrated with organizational objectives."},
+      {"lead": "Content Strategy & Digital Transformation", "text": "Champions digital transformation initiatives that align technology investments with long-term business goals, driving sustainable efficiency and cultural evolution."},
+      {"lead": "Learning & Knowledge Management Leadership", "text": "Leads enterprise-wide learning and knowledge management initiatives, designing scalable blended learning programs that not only meet current regulatory and strategic imperatives but also anticipate future organizational needs."},
+      {"lead": "Mentoring, Coaching & Capability Building", "text": "Cultivates a high-performing culture by empowering teams to drive process enhancements and knowledge sharing, positioning the organization for sustained success."},
+      {"lead": "Instructional Design & Program Management", "text": "Governs the lifecycle of learning needs, ensuring alignment with transformation agendas and maximizing return on investment."},
+      {"lead": "Data-Driven Insights & Organizational Health", "text": "Utilizes data analytics and KPI monitoring to guide executive strategy, fostering a culture of transparency, collaboration, and wellbeing."},
+      {"lead": "Customer Experience & Service Excellence", "text": "Designs and implements strategic training programs that elevate customer service standards and accelerate system adoption across all channels. Leverages real-time feedback and performance metrics to inform continuous improvement cycles, ensuring a consistently superior customer experience aligned with business strategy."}
+    ],
+    "coreSkills": [
+      "Knowledge Management Systems | Digital Learning Solutions | Blended Learning Programs",
+      "Learning & Development Strategy | Instructional Design | Curriculum Development",
+      "Program & Project Management (Agile, Waterfall) | Change Management | Stakeholder Engagement",
+      "Training Facilitation | Learning Needs Analysis | KPI Tracking & Reporting",
+      "Digital Platforms: SharePoint, ServiceNow, Sitecore CMS, Oracle Cloud (OCI)",
+      "Technical Skills: Python, JavaScript, Data Analysis, ITIL Practices"
+    ],
+    "competencies": [
+      "Results-Oriented Leadership | Innovative Learning Design | Knowledge Sharing & Collaboration",
+      "Data-Driven Insights & KPI Monitoring | Project Leadership | Global Best Practices Alignment",
+      "Customer Experience Enhancement | Analytical & Conceptual Thinking"
+    ]
+  }
+}

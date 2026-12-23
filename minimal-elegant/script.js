@@ -129,7 +129,7 @@
       var p = Math.min((ts - start) / dur, 1);
       var e = 1 - Math.pow(1 - p, 3);
       var v = Math.floor(e * target);
-      el.textContent = (target >= 1000 ? v.toLocaleString() : v) + '+';
+      el.textContent = (target >= 1000 ? v.toLocaleString() : v) + (el.hasAttribute('data-suffix') ? el.getAttribute('data-suffix') : '+');
       if (p < 1) requestAnimationFrame(step);
     }
 

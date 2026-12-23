@@ -1,0 +1,27 @@
+  <!-- People Experience & Engagement: shared by every theme, written from content/site.json -->
+  <section id="people-experience" class="pce-section" aria-labelledby="pce-title" data-nav="People experience" data-blurb="{{peopleExperience.title}}">
+    <div class="pce-wrap">
+      <header class="pce-header">
+        <p class="pce-kicker">{{peopleExperience.kicker}}</p>
+        <h2 class="pce-title" id="pce-title">{{peopleExperience.title}}</h2>
+        <p class="pce-lead">{{peopleExperience.lead}}</p>
+      </header>
+
+      <ul class="pce-grid" aria-label="People experience capabilities and outcomes">
+{{#each peopleExperience.cards}}
+        <li class="pce-card">
+          <span class="pce-card__number">{{@num2}}</span>
+          <h3>{{title}}</h3>
+          <p>{{text}}</p>
+        </li>
+{{/each}}
+      </ul>
+
+      <div class="pce-foundation">
+        <h3>{{peopleExperience.practice.title}}</h3>
+        <p>{{peopleExperience.practice.text}}</p>
+        <p><strong>Read and applied:</strong> {{#each peopleExperience.practice.applied}}<em>{{this}}</em>{{#unless @last}}, {{/unless}}{{/each}}.</p>
+        <p><strong>Currently building on:</strong> {{#each peopleExperience.practice.building}}<em>{{this}}</em>{{#unless @last}}, {{/unless}}{{/each}}.</p>
+      </div>
+    </div>
+  </section>

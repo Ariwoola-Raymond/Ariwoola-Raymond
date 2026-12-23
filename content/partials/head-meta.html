@@ -1,0 +1,20 @@
+  <title>{{positioning.pageTitle}}</title>
+  <meta name="description" content="{{positioning.metaDescription}}">
+  <link rel="canonical" href="{{canonical}}">
+{{#if page.isRoot}}
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+{{/if}}
+
+  <meta property="og:title" content="{{positioning.pageTitle}}">
+  <meta property="og:description" content="{{positioning.ogDescription}}">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="{{canonical}}">
+
+  <script type="application/ld+json">
+{{{jsonld}}}
+  </script>
+
+  <link rel="stylesheet" href="/assets/people-experience.css">
+  <link rel="stylesheet" href="/assets/theme-switcher.css">

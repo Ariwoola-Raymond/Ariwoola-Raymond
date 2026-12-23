@@ -186,7 +186,7 @@
       <header class="pce-header">
         <p class="pce-kicker">People Experience &amp; Engagement</p>
         <h2 class="pce-title" id="pce-title">Turning people strategy into experiences that stick.</h2>
-        <p class="pce-lead">I design and govern the platforms, journeys, and moments that help 10,000+ employees connect, learn, contribute, and thrive - combining human-centered design, applied behavioral psychology, and rigorous program governance.</p>
+        <p class="pce-lead">At Emirates NBD I designed and governed the platforms, journeys, and moments that helped 10,000+ employees connect, learn, contribute, and thrive - combining human-centered design, applied behavioral psychology, and rigorous program governance.</p>
       </header>
 
       <div class="pce-grid" role="list" aria-label="People experience capabilities and outcomes">
@@ -198,7 +198,7 @@
         <article class="pce-card" role="listitem">
           <span class="pce-card__number">02</span>
           <h3>Insight-led people decisions</h3>
-          <p>I designed and now govern the People &amp; Culture Dashboard, bringing engagement, culture-health, and knowledge-performance measures into a central leadership view for data-informed decisions and executive reporting.</p>
+          <p>I designed and governed the People &amp; Culture Dashboard, bringing engagement, culture-health, and knowledge-performance measures into a central leadership view for data-informed decisions and executive reporting.</p>
         </article>
         <article class="pce-card" role="listitem">
           <span class="pce-card__number">03</span>

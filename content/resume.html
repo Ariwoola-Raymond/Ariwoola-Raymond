@@ -1,0 +1,88 @@
+{{! TEMPLATE for the printable CV. Text comes from content/site.json. Make the PDF with: node build.mjs --resume (it prints the next step). }}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>{{person.name}} — Résumé</title>
+  <style>
+    @page { size: Letter; margin: 0.62in 0.8in; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 10.5pt/1.36 Calibri, Carlito, "Segoe UI", Arial, sans-serif; color: #111; }
+    @media screen { body { max-width: 8.5in; margin: 0 auto; padding: 0.75in 0.8in; } }
+    h1 { margin: 0; padding-bottom: 6pt; border-bottom: 1.25pt solid #2f5496; color: #1f3864; font-size: 26pt; font-weight: 400; }
+    .contact { margin: 16pt 0 0; }
+    a { color: #0563c1; }
+    h2 { margin: 17pt 0 2pt; color: #2f5496; font-size: 14pt; font-weight: 700; break-after: avoid; }
+    h3 { margin: 12pt 0 0; color: #4472c4; font-size: 12.5pt; font-weight: 700; break-after: avoid; }
+    p { margin: 0 0 6pt; }
+    .meta { break-after: avoid; }
+    .sub { margin: 8pt 0 6pt; font-weight: 700; break-after: avoid; }
+    ul { margin: 6pt 0 0; padding-left: 0.42in; }
+    li { margin: 0 0 1.5pt; break-inside: avoid; }
+    li:last-child { break-before: avoid; }
+    .keep { break-inside: avoid; }
+    .new-page { break-before: page; margin-top: 0; }
+    .skills p { margin-bottom: 9pt; break-inside: avoid; }
+  </style>
+</head>
+<body>
+  <h1>{{person.name}}</h1>
+  <p class="contact"><a href="mailto:{{person.email}}">{{person.email}}</a> | <a href="{{person.linkedin.url}}">{{person.linkedin.url}}</a></p>
+
+  <h2>Professional Summary</h2>
+  <p>{{resume.summary}}</p>
+
+  <h2>Professional Skills</h2>
+  <div class="skills">
+{{#each resume.skills}}
+    <p><strong>{{lead}}:</strong> {{text}}</p>
+{{/each}}
+  </div>
+
+  <h2 class="new-page">Professional Experience</h2>
+{{#each roles}}
+  <h3>{{#if cv.title}}{{cv.title}}{{else}}{{title}}{{/if}}</h3>
+  <p class="meta">{{org}}, {{place}} | {{start}} – {{end}}</p>
+{{#if cv.summary}}
+  <p>{{cv.summary}}</p>
+{{/if}}
+{{#if cv.bulletsTitle}}
+  <p class="sub">{{cv.bulletsTitle}}</p>
+{{/if}}
+  <ul>
+{{#each cv.bullets}}
+    <li>{{#if lead}}<strong>{{lead}}:</strong> {{/if}}{{text}}</li>
+{{/each}}
+  </ul>
+{{/each}}
+
+  <div class="keep">
+  <h2>Core Skills &amp; Expertise</h2>
+  <ul>
+{{#each resume.coreSkills}}
+    <li>{{this}}</li>
+{{/each}}
+  </ul>
+  </div>
+
+  <div class="keep">
+  <h2>Education</h2>
+  <ul>
+{{#each education}}
+    <li>{{degree}} – {{school}}{{#if active}} (ongoing){{/if}}</li>
+{{/each}}
+  </ul>
+  </div>
+
+  <div class="keep">
+  <h2>Key Competencies</h2>
+  <ul>
+{{#each resume.competencies}}
+    <li>{{this}}</li>
+{{/each}}
+  </ul>
+  </div>
+</body>
+</html>

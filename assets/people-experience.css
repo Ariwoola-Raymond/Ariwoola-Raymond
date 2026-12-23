@@ -1,0 +1,142 @@
+/* ============================================================
+   People Experience & Engagement
+   Styles for the section written into every theme by
+   content/partials/people-experience.html.
+   Picks up each theme's colours through its CSS variables.
+   ============================================================ */
+.pce-section {
+  --pce-accent: var(--accent, var(--accent-1, #7c6aef));
+  --pce-bg: var(--bg-alt, var(--bg-secondary, var(--bg-gradient-2, transparent)));
+  --pce-card: var(--bg-card, var(--surface, var(--glass-bg, rgba(127, 127, 127, .08))));
+  --pce-text: var(--text-primary, var(--text, var(--heading, inherit)));
+  --pce-muted: var(--text-secondary, var(--text-2, var(--text-muted, var(--text-dim, currentColor))));
+  --pce-border: var(--border-color, var(--border, var(--line, var(--glass-border, rgba(127, 127, 127, .2)))));
+  position: relative;
+  z-index: 3;
+  padding: clamp(5rem, 8vw, 8rem) 1.5rem;
+  background: var(--pce-bg);
+  color: var(--pce-text);
+  overflow: hidden;
+}
+.pce-section::before {
+  content: '';
+  position: absolute;
+  width: 26rem;
+  height: 26rem;
+  top: -13rem;
+  right: -8rem;
+  border-radius: 50%;
+  background: var(--pce-accent);
+  opacity: .06;
+  filter: blur(24px);
+  pointer-events: none;
+}
+.pce-wrap {
+  width: min(1160px, 100%);
+  margin: 0 auto;
+  position: relative;
+}
+.pce-header {
+  max-width: 830px;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+.pce-kicker {
+  margin: 0 0 .85rem;
+  color: var(--pce-accent);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.pce-title {
+  margin: 0;
+  color: var(--pce-text);
+  font: inherit;
+  font-size: clamp(2rem, 4.8vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -.035em;
+  line-height: 1.08;
+}
+.pce-lead {
+  max-width: 760px;
+  margin: 1.25rem 0 0;
+  color: var(--pce-muted);
+  font-size: clamp(1rem, 1.4vw, 1.12rem);
+  line-height: 1.8;
+}
+.pce-grid {
+  display: grid;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.pce-card,
+.pce-foundation {
+  border: 1px solid var(--pce-border);
+  background: var(--pce-card);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+.pce-card {
+  min-height: 220px;
+  padding: clamp(1.5rem, 3vw, 2.15rem);
+  border-radius: 18px;
+  transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.pce-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--pce-accent);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, .12);
+}
+.pce-card__number {
+  display: inline-grid;
+  width: 2.4rem;
+  height: 2.4rem;
+  place-items: center;
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--pce-accent);
+  border-radius: 999px;
+  color: var(--pce-accent);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+.pce-card h3,
+.pce-foundation h3 {
+  margin: 0 0 .75rem;
+  color: var(--pce-text);
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.pce-card p,
+.pce-foundation p {
+  max-width: 80ch;
+  margin: 0;
+  color: var(--pce-muted);
+  font-size: .94rem;
+  line-height: 1.75;
+}
+.pce-foundation {
+  margin-top: 1rem;
+  padding: clamp(1.75rem, 4vw, 3rem);
+  border-radius: 18px;
+}
+.pce-foundation strong {
+  color: var(--pce-text);
+  font-weight: 700;
+}
+@media (max-width: 760px) {
+  .pce-section { padding-inline: 1.1rem; }
+  .pce-grid { grid-template-columns: 1fr; }
+  .pce-card { min-height: 0; }
+}
+  
+.pce-foundation p + p {
+  margin-top: .85rem;
+}
+
