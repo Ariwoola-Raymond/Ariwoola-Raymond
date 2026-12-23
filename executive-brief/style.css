@@ -304,6 +304,7 @@ h2 { font-size: var(--step-3); }
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: .5em;
   min-height: 50px;
   padding: 0 26px;
   border: 1px solid transparent;
