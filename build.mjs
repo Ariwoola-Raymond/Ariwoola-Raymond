@@ -263,6 +263,11 @@ function readingBlock() {
       book.isbn = isbn;
       book.bookUrl = `https://openlibrary.org/isbn/${isbn}`;
     }
+    if (b.ol !== undefined && b.ol !== null && b.ol !== '') {
+      // An Open Library work key names the book itself, not one edition of it.
+      if (!/^OL[1-9]\d{0,11}W$/.test(String(b.ol))) throw new Error(`${where}: "ol" must be an Open Library work key such as OL1968368W. It was: ${b.ol}`);
+      if (!book.bookUrl) book.bookUrl = `https://openlibrary.org/works/${b.ol}`;
+    }
     return book;
   });
 

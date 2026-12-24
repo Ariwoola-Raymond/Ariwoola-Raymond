@@ -55,6 +55,7 @@ function longReadingList(content) {
       };
       if (n % 3 !== 0) book.cover = 900000000 + n;          // two in three have a cover number; the rest only a drawn cover
       if (n % 4 === 0) book.isbn = '978000000' + String(n).padStart(4, '0');
+      if (n % 4 === 1) book.ol = `OL9${String(n).padStart(4, '0')}W`;   // one in four links by work key instead of ISBN
       if (n === 11) delete book.line;                        // one book with no note
       books.push(book);
     }

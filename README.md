@@ -45,7 +45,8 @@ Each book can have:
 | `topic` | Groups the book in the full collection. Topics appear in the order they first appear in the list; books with no topic go last, under "More". |
 | `featured` | `true` puts the book on the shelf in the page. The shelf holds eight. With no book marked, it takes the first eight. |
 | `cover` | The book's cover number on Open Library, for example `7889800`. Leave it out and the book gets a cover drawn in the theme's colours. |
-| `isbn` | Turns the title into a link to the book's page on Open Library. |
+| `ol` | The book's work key on Open Library, for example `OL1968368W`. Turns the title into a link to the book's page there. It names the book itself, not one edition. |
+| `isbn` | Links the title to one edition on Open Library instead. Used only when a particular edition matters; it wins over `ol`. |
 
 How it behaves:
 

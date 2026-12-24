@@ -67,7 +67,8 @@ function shelfProblems(s, p) {
     if (!want) return;
     if (!b.text.includes(want.author)) problems.push(`${want.title}: author missing`);
     if (want.line && !b.text.includes(want.line)) problems.push(`${want.title}: note missing`);
-    if ((b.href || null) !== (want.isbn ? `https://openlibrary.org/isbn/${want.isbn}` : null)) problems.push(`${want.title}: link is ${b.href}`);
+    const wantLink = want.isbn ? `https://openlibrary.org/isbn/${want.isbn}` : want.ol ? `https://openlibrary.org/works/${want.ol}` : null;
+    if ((b.href || null) !== wantLink) problems.push(`${want.title}: link is ${b.href}`);
     if (b.drawnTitle !== want.title || b.coverHidden !== 'true') problems.push(`${want.title}: drawn cover is wrong`);
     if (b.picture !== !!want.cover) problems.push(`${want.title}: picture layer ${b.picture ? 'present' : 'absent'}`);
   });
