@@ -1159,8 +1159,8 @@ html:not(.js) .sit__panel + .sit__panel { border-top: 1px solid var(--rule); }
 
 /* ===========================
    SHARED SECTION — People Experience & Engagement
-   Injected by /assets/people-experience.js. Its stylesheet is added
-   after this one, so every rule here is scoped by id to win.
+   Written into the page by the build from content/partials. Its stylesheet
+   is added after this one, so every rule here is scoped by id to win.
    =========================== */
 #people-experience {
   --accent: var(--signal);
