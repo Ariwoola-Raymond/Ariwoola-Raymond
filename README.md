@@ -33,6 +33,26 @@ Notes:
 - `--out` only accepts a folder outside the project that is new, empty or was made by an earlier `--out` build,
   so a build can never write over other work. The build never deletes anything.
 
+## Copies of the profile for AI assistants
+
+Each build also writes the profile in three forms a machine can read, from the same `content/site.json`:
+
+| File | What it is |
+| --- | --- |
+| `/llms.txt` | A short guide for AI assistants, in the llmstxt.org layout: who this is, a few notes, and links to the two files below. The notes come from `llms` in the content file. |
+| `/index.md` | The whole profile as Markdown. |
+| `/profile.json` | The same facts as JSON Resume. `tests/validate_profile.js` checks it against the official schema. |
+
+Every page links to them from its `<head>`. None of the three carries an email address or a phone number, and the
+tests fail if one appears.
+
+## Quick jump
+
+Pressing `/` or Ctrl+K on any page, or using the "Quick jump" button in the footer, opens a list of everything
+the page offers: its sections, the other themes, the colour options and the files above. `assets/command-palette.js`
+reads that list from the page itself, so a new section or theme appears in it without any other change. A section
+shows up under the name in its `data-nav` attribute. A visitor can switch the `/` key off from inside the list.
+
 ## The security policy
 
 Every built page carries a Content Security Policy: a list, in a `<meta>` tag at the top of the page, of the
