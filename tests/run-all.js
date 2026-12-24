@@ -9,6 +9,7 @@
 const { spawn, spawnSync } = require('child_process');
 const fs = require('fs');
 const http = require('http');
+const https = require('https');
 const net = require('net');
 const os = require('os');
 const path = require('path');
@@ -42,9 +43,10 @@ const freePort = () => new Promise((resolve, reject) => {
   s.listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => resolve(port)); });
 });
 const answers = (url) => new Promise((resolve) => {
-  const req = http.get(url, (res) => { res.resume(); resolve(res.statusCode === 200); });
+  // BASE may be the live site, which is served over https.
+  const req = (url.startsWith('https:') ? https : http).get(url, (res) => { res.resume(); resolve(res.statusCode === 200); });
   req.on('error', () => resolve(false));
-  req.setTimeout(1500, () => { req.destroy(); resolve(false); });
+  req.setTimeout(url.startsWith('https:') ? 8000 : 1500, () => { req.destroy(); resolve(false); });
 });
 
 const servers = [];
