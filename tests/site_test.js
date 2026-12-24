@@ -20,6 +20,8 @@ const books = readingPlan(JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 
       page.on('response', (r) => { if (r.status() >= 400 && !/cloudflareinsights|covers\.openlibrary\.org/.test(r.url())) failed.push(r.status() + ' ' + r.url().replace(BASE, '')); });
       await page.goto(BASE + path, { waitUntil: 'load' });
       await page.waitForTimeout(1500);
+      // Measured here too, before any scrolling: a block waiting to slide in from the side can widen the page until it arrives.
+      const overflowAtTop = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       // Scroll the whole page so every scroll-triggered entrance has run before anything is measured.
       const total = await page.evaluate(() => document.documentElement.scrollHeight);
       for (let y = 0; y < total; y += Math.round(h * 0.7)) { await page.evaluate((v) => window.scrollTo(0, v), y); await page.waitForTimeout(110); }
@@ -56,6 +58,7 @@ const books = readingPlan(JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 
       if (errors.length) problems.push('JS errors ' + JSON.stringify(errors));
       if (failed.length) problems.push('failed requests ' + JSON.stringify(failed));
       if (info.overflow > 1) problems.push('sideways overflow ' + info.overflow + 'px');
+      if (overflowAtTop > 1) problems.push('sideways overflow at the top of the page, before scrolling: ' + overflowAtTop + 'px');
       if (info.roles !== 6 && info.stops !== 6) problems.push('roles=' + info.roles);
       if (!info.order) problems.push('current role is not first');
       if (!info.pce || info.pceCards !== 4 || info.pceCss !== 'grid' || info.pceBeforeEducation !== true) problems.push('people-experience ' + JSON.stringify([info.pce, info.pceCards, info.pceCss, info.pceBeforeEducation]));

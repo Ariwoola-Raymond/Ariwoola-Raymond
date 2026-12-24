@@ -452,7 +452,7 @@
     "nav": "Reading",
     "kicker": "Reading",
     "title": "Books that shaped my thinking.",
-    "lead": "The books behind how I think about people, behavior and change. These eight show up in my work most; the full collection runs wider, novels included.",
+    "lead": "The books behind how I think about people, behavior and change. The full collection runs wider, novels included.",
     "moreLabel": "View the full collection",
     "collectionTitle": "The full collection",
     "books": [
@@ -481,7 +481,7 @@
         "featured": true,
         "ol": "OL22484556W",
         "cover": 14668140,
-        "line": "Grant makes the case for doubting what we know and for the joy of being wrong. Adoption depends on people being willing to rethink how they work."
+        "line": "Grant makes the case for doubting what we know, rethinking it, and finding joy in being wrong."
       },
       {
         "title": "Drive",
@@ -499,7 +499,7 @@
         "featured": true,
         "ol": "OL19670476W",
         "cover": 8825118,
-        "line": "Coyle studies highly successful groups and finds that they build safety, share vulnerability and establish a clear purpose. I am building on it in my work on team rituals, feedback and recognition."
+        "line": "Coyle studies highly successful groups and finds that they build safety, share vulnerability and establish a clear purpose. It is one of the books I am building on."
       },
       {
         "title": "The Lucifer Effect",
@@ -557,7 +557,7 @@
         "featured": true,
         "ol": "OL17930368W",
         "cover": 12539702,
-        "line": "Clear argues that small habits compound and that systems matter more than goals. It sits beside The Power of Habit in how I think about making a new way of working stick."
+        "line": "Clear argues that small habits compound and that systems matter more than goals. A practical companion to The Power of Habit."
       },
       {
         "title": "Your Brain at Work",
@@ -566,7 +566,7 @@
         "featured": true,
         "ol": "OL18617397W",
         "cover": 12936325,
-        "line": "Rock draws on brain research to explain why attention is limited, and how to overcome distraction, regain focus and work smarter through the day. I am building on it in how I design employee experience."
+        "line": "Rock draws on brain research to explain why attention is limited, and how to overcome distraction, regain focus and work smarter through the day. I am building on it in how I approach employee experience."
       },
       {
         "title": "Hyperfocus",
