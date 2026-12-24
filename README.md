@@ -46,6 +46,13 @@ page cannot run. `securityPolicy()` in `build.mjs` writes it.
 - A page's own inline `<script>` is allowed by a fingerprint the build works out, so editing one needs no
   other change. An inline handler such as `onclick="..."` will not run: attach handlers in a script file.
 
+## The page for a missing address
+
+`content/not-found.html` is the page a visitor sees for an address that does not exist, such as a link to
+a design that was retired. The build writes it to `dist/404.html`, which GitHub Pages serves for every
+missing address; the local preview does the same. Its links are absolute because it can appear at any
+depth, and it lists the current themes from `content/site.json`.
+
 ## The reading list
 
 `reading.books` in `content/site.json` is the whole collection, in the order the full list shows it.

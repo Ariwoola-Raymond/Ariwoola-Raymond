@@ -2,7 +2,7 @@
 // Usage: node site_test.js
 const fs = require('fs');
 const path = require('path');
-const { BASE, OUT, ROOT, PAGES, launch, newPage, reporter } = require('./helpers');
+const { BASE, OUT, ROOT, PAGES, launch, newPage, reporter, axeViolations } = require('./helpers');
 const { readingPlan } = require('./fixture');
 
 // How many books the Reading shelf should hold, worked out from the content file.
@@ -80,6 +80,47 @@ const books = readingPlan(JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 
       t.check(!problems.length, `${name.padEnd(19)} ${tag}  themes:${info.themeLinks.join(' ')}  img:${info.img.join(',')}`, problems.join('\n       '));
       await context.close();
     }
+  }
+  // An address that does not exist gets the "not found" page: GitHub Pages serves dist/404.html for it, and so does the preview.
+  for (const [tag, w, h, mobile] of [['d', 1440, 900, false], ['m', 390, 844, true]]) {
+    const { context, page } = await newPage(browser, { viewport: { width: w, height: h }, isMobile: mobile, hasTouch: mobile });
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(e.message.slice(0, 140)));
+    const response = await page.goto(BASE + '/an-old-design/that-was-retired/', { waitUntil: 'load' });
+    await page.waitForTimeout(700);
+    const nf = await page.evaluate(() => {
+      const de = document.documentElement, q = (s) => document.querySelector(s);
+      return {
+        heading: ((q('h1') || {}).textContent || '').trim(),
+        home: ((q('main a[href="/"]') || {}).textContent || '').trim(),
+        themeLinks: [...document.querySelectorAll('nav a')].map((a) => a.getAttribute('href')),
+        overflow: de.scrollWidth - de.clientWidth,
+        noindex: !!q('meta[name="robots"][content*="noindex"]'),
+        policy: (q('meta[http-equiv="Content-Security-Policy"]') || {}).content || '',
+        blocked: (window.__blockedByPolicy || []).slice(0, 6),
+        contact: document.querySelectorAll('a[href^="mailto:"], a[href^="tel:"]').length + (/gmail\.com/.test(de.innerHTML) ? 1 : 0),
+      };
+    });
+    const violations = await axeViolations(page);
+    await page.screenshot({ path: `${OUT}/not-found-${tag}.png` });
+    await page.click('main a[href="/"]');
+    await page.waitForLoadState('load');
+    const landed = await page.evaluate(() => ({ path: location.pathname, home: !!document.getElementById('contact') }));
+    const problems = [];
+    if (!response || response.status() !== 404) problems.push('answered with status ' + (response ? response.status() : 'nothing') + ', expected 404');
+    if (errors.length) problems.push('JS errors ' + JSON.stringify(errors));
+    if (!nf.heading) problems.push('no heading');
+    if (!nf.home) problems.push('no link to the home page');
+    if (nf.themeLinks.length !== PAGES.length - 1 || nf.themeLinks.some((href) => !href.startsWith('/'))) problems.push('theme links: ' + nf.themeLinks.join(' '));
+    if (nf.overflow > 1) problems.push('sideways overflow ' + nf.overflow + 'px');
+    if (!nf.noindex) problems.push('not marked noindex');
+    if (!/script-src 'self'/.test(nf.policy) || !/object-src 'none'/.test(nf.policy)) problems.push('the page carries no Content Security Policy');
+    if (nf.blocked.length) problems.push('the security policy blocked something the page needs: ' + JSON.stringify(nf.blocked));
+    if (nf.contact) problems.push('contact details present');
+    if (violations.length) problems.push('accessibility: ' + JSON.stringify(violations).slice(0, 300));
+    if (landed.path !== '/' || !landed.home) problems.push('the home link led to ' + landed.path);
+    t.check(!problems.length, `${'not found'.padEnd(19)} ${tag}  status 404, links home and to ${nf.themeLinks.length} designs`, problems.join('\n       '));
+    await context.close();
   }
   t.done('all page views pass');
   await browser.close();

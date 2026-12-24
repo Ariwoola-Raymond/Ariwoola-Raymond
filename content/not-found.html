@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+{{! TEMPLATE for the "page not found" page. The build writes it to dist/404.html, which GitHub Pages serves for any address that does not exist. Every link here is absolute, because the page can appear at any depth. It carries its own small stylesheet and no script. }}
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page not found — {{person.name}}</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#071d22">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='6' fill='%23071d22'/><text x='50' y='66' font-family='Arial' font-size='44' font-weight='bold' text-anchor='middle' fill='%23ff7a59'>RA</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400..700&amp;display=swap" rel="stylesheet">
+  <style>
+    /* The Executive Brief's ink band, type and single accent, in one small page. */
+    :root {
+      --ink-950: #04141a;
+      --ink-900: #071d22;
+      --snow: #f7fbf9;
+      --fog: #d5e0dc;
+      --mist: #9fb6b4;
+      --signal: #ff7a59;
+      --on-signal: #04141a;
+      --rule: rgb(255 255 255 / .13);
+      --display: "Bricolage Grotesque", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --body: "Instrument Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+      --gutter: clamp(20px, 5vw, 64px);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--ink-950); -webkit-text-size-adjust: 100%; }
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      background: var(--ink-900);
+      color: var(--fog);
+      font-family: var(--body);
+      font-size: clamp(1rem, .96rem + .2vw, 1.125rem);
+      line-height: 1.6;
+    }
+    .nf {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: min(100% - 2 * var(--gutter), 1000px);
+      margin-inline: auto;
+      padding-block: clamp(48px, 10vh, 120px);
+    }
+    .nf__kicker { font-family: var(--mono); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--mist); margin-bottom: 28px; }
+    .nf__kicker span { color: var(--signal); margin-right: 14px; }
+    .nf__title { font-family: var(--display); font-weight: 500; font-size: clamp(2.4rem, 1.4rem + 5vw, 5.2rem); line-height: 1.04; letter-spacing: -.02em; color: var(--snow); max-width: 14ch; }
+    .nf__lead { margin-top: 28px; max-width: 52ch; font-size: clamp(1.1rem, 1rem + .5vw, 1.35rem); }
+    .nf__actions { margin-top: 40px; }
+    .nf__btn { display: inline-flex; align-items: center; gap: 12px; padding: 16px 26px; border-radius: 4px; background: var(--signal); color: var(--on-signal); font-weight: 600; text-decoration: none; }
+    .nf__btn:hover { background: #ff9477; }
+    .nf__themes { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--rule); }
+    .nf__k { display: block; font-family: var(--mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--mist); margin-bottom: 14px; }
+    .nf__themes ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 28px; }
+    .nf__themes a { display: inline-block; padding-block: 6px; color: var(--snow); text-decoration: underline; text-decoration-color: rgb(255 255 255 / .34); text-underline-offset: 5px; }
+    .nf__themes a:hover { text-decoration-color: var(--signal); }
+    .nf__foot { display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: space-between; padding: 22px var(--gutter); border-top: 1px solid var(--rule); font-size: .9rem; color: var(--mist); }
+    .nf__foot a { color: var(--snow); font-weight: 600; text-decoration: none; }
+    a:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main class="nf">
+    <p class="nf__kicker"><span>404</span>Page not found</p>
+    <h1 class="nf__title">This page is no longer here.</h1>
+    <p class="nf__lead">The site was rebuilt in December 2026 and some older pages were retired. Everything current is one step away.</p>
+    <p class="nf__actions"><a class="nf__btn" href="/">Go to the home page <span aria-hidden="true">&rarr;</span></a></p>
+    <nav class="nf__themes" aria-label="Site themes">
+      <span class="nf__k">Or open a design</span>
+      <ul>
+{{#each themes}}
+        <li><a href="{{href}}">{{name}}</a></li>
+{{/each}}
+      </ul>
+    </nav>
+  </main>
+  <footer class="nf__foot"><a href="/">{{person.name}}</a><span>{{positioning.title}}</span></footer>
+</body>
+</html>

@@ -555,6 +555,12 @@ function build() {
     report.push(`/${extra.slug}/`);
   }
 
+  // The page GitHub Pages shows for any address that does not exist.
+  const lost = 'content/not-found.html';
+  const home = site.themes.find((t) => t.slug === site.defaultTheme) || site.themes[0];
+  write(join(OUT, '404.html'), withSecurityPolicy(render(parse(readFileSync(join(ROOT, 'content', 'not-found.html'), 'utf8'), lost).children, rootCtx(pageData(home, true)), lost), '404.html'));
+  report.push('/404.html (shown for any address that does not exist)');
+
   write(join(OUT, 'llms.txt'), llmsTxt());
   write(join(OUT, 'index.md'), profileMarkdown());
   write(join(OUT, 'profile.json'), JSON.stringify(jsonResume(), null, 2) + '\n');
@@ -578,8 +584,11 @@ function serve(port) {
     if (path.endsWith('/')) path += 'index.html';
     const file = resolve(join(OUT, path));
     if (!file.startsWith(OUT + sep) || !existsSync(file) || statSync(file).isDirectory()) {
-      res.writeHead(404, { 'Content-Type': 'text/plain' });
-      res.end('Not found');
+      // As GitHub Pages does: an address that does not exist gets the "not found" page.
+      const lost = join(OUT, '404.html');
+      const hasPage = existsSync(lost);
+      res.writeHead(404, { 'Content-Type': hasPage ? 'text/html; charset=utf-8' : 'text/plain', 'Cache-Control': 'no-store' });
+      res.end(hasPage ? readFileSync(lost) : 'Not found');
       return;
     }
     res.writeHead(200, { 'Content-Type': TYPES[extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
