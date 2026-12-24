@@ -400,6 +400,60 @@ h1, h2, h3 { color: var(--ink); font-family: var(--display); }
 #people-experience .pce-foundation h3 { font-family: var(--display); font-size: 1.2rem; letter-spacing: -.01em; }
 
 /* ===========================
+   READING — each book a node: its cover beside its note
+   Each cover is drawn by /assets/reading.css in this theme's colours;
+   the real cover from Open Library is laid over it when it loads.
+   =========================== */
+#reading {
+  --rd-bg: var(--surface);
+  --rd-fg: var(--ink);
+  --rd-dim: var(--muted);
+  --rd-line: var(--line-2);
+  --rd-accent: var(--signal);
+  --rd-radius: var(--radius);
+}
+.shelf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.node--book {
+  display: grid;
+  grid-template-columns: clamp(78px, 9vw, 112px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(14px, 2vw, 22px);
+}
+.node--book:nth-child(even) { --i: 1; }
+.book { display: grid; gap: 8px; }
+.book .node__title a { border-bottom: 1.5px solid var(--line-2); transition: color .25s, border-color .25s; }
+.book .node__title a:hover { color: var(--signal-text); border-bottom-color: currentColor; }
+.shelf__foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 28px; margin-top: 22px; }
+.rd-credit { font: 500 .72rem/1.6 var(--mono); letter-spacing: .04em; }
+.rd-credit a { color: var(--signal-text); }
+
+/* Drawn covers: solid, drawing-sheet and signal, repeating along the shelf */
+.node--book .bk,
+.rd-row .bk { --bk-bg: var(--ink); --bk-fg: var(--bg); --bk-mark: var(--signal); border-radius: 3px 6px 6px 3px; }
+.node--book:nth-child(3n+2) .bk,
+.rd-row:nth-child(3n+2) .bk {
+  --bk-bg: var(--surface);
+  --bk-fg: var(--ink);
+  background: var(--bk-bg) radial-gradient(var(--dot) 1px, transparent 1.5px) 0 0 / 9px 9px;
+}
+.node--book:nth-child(3n+3) .bk,
+.rd-row:nth-child(3n+3) .bk { --bk-bg: var(--signal-text); --bk-fg: var(--on-solid); --bk-mark: var(--on-solid); }
+[data-theme="dark"] .node--book:nth-child(3n+3) .bk,
+[data-theme="dark"] .rd-row:nth-child(3n+3) .bk { --bk-bg: var(--signal); }
+.bk__title { font-family: var(--display); font-weight: 800; letter-spacing: -.03em; }
+.bk__author { font-family: var(--mono); font-weight: 500; }
+
+/* The full collection (/assets/reading.css), dressed as one large node */
+.rd-all { font-family: var(--body); }
+.rd-all__count { color: var(--signal-text); font: 500 .68rem/1.5 var(--mono); letter-spacing: .1em; }
+.rd-all__title { font-family: var(--display); font-weight: 800; letter-spacing: -.035em; }
+.rd-all__close { border-color: var(--line-3); border-radius: 10px; }
+.rd-all__topic { font-family: var(--display); font-size: 1.2rem; letter-spacing: -.02em; }
+.rd-all__topic span { font: 500 .68rem/1 var(--mono); letter-spacing: .1em; }
+.rd-row__title { color: var(--ink); font-family: var(--display); }
+.rd-row__title a:hover { color: var(--signal-text); }
+
+/* ===========================
    CREDENTIALS, SIGNALS, INTERFACES
    =========================== */
 .creds { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
@@ -477,7 +531,7 @@ h1, h2, h3 { color: var(--ink); font-family: var(--display); }
 }
 
 @media (max-width: 900px) {
-  .hero__grid, .about, .contact { grid-template-columns: 1fr; }
+  .hero__grid, .about, .contact, .shelf { grid-template-columns: 1fr; }
   .contact { align-items: start; }
   .bar__path { display: none; }
 
@@ -495,7 +549,14 @@ h1, h2, h3 { color: var(--ink); font-family: var(--display); }
   .bus { grid-template-columns: 1fr; gap: 22px; }
   .bus::before { display: none; }
   .bus::after { left: 28px; }
-  .caps, .lab, .creds, .signals, .tenets { grid-template-columns: 1fr; }
+  .caps, .lab, .creds, .signals, .tenets, .shelf { grid-template-columns: 1fr; }
+  /* Phones: the cover sits beside the title, and the note runs the full width underneath */
+  .node--book { grid-template-columns: 72px minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; gap: 6px 14px; }
+  .book { display: contents; }
+  .node--book .bk { grid-row: 1 / span 3; align-self: start; }
+  .book > .node__head, .book > .node__title, .book > .node__org { grid-column: 2; }
+  .book > .node__org { align-self: start; }
+  .book__note { grid-column: 1 / -1; margin-top: 8px; }
   .stack { padding-left: 26px; }
   .stack > .node { grid-template-columns: 1fr; }
   .stack > .node::before { left: -23px; }

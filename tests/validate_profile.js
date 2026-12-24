@@ -44,6 +44,10 @@ verdict(!problems.length, `llms.txt follows the llmstxt.org layout (${links.leng
 const md = fs.readFileSync(path.join(dist, 'index.md'), 'utf8');
 const priv = /@|gmail|\+971|tel:/i;
 verdict(!(priv.test(md) || priv.test(llms.join('\n')) || priv.test(JSON.stringify(profile))), 'no email or phone in llms.txt, index.md or profile.json', 'email or phone found in a machine-readable file');
+const site = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'content', 'site.json'), 'utf8'));
+const titles = ((site.reading && site.reading.books) || []).map((b) => b.title);
+const absent = titles.filter((title) => !md.includes(`**${title}**, `));
+verdict(!absent.length, `index.md lists all ${titles.length} books of the reading list`, 'index.md is missing: ' + absent.join(', '));
 console.log('     index.md:', md.split('\n').length, 'lines,', md.split(/\s+/).length, 'words; sections:', (md.match(/^## .+$/gm) || []).map((h) => h.slice(3)).join(' | '));
 
 console.log(failed ? `\nvalidate_profile: ${failed} check(s) FAILED` : '\nvalidate_profile: all checks pass');

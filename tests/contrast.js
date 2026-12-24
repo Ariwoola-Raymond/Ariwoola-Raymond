@@ -54,6 +54,14 @@ for (const [name, re] of Object.entries(blocks)) {
     ['tile g ctx fog@.82/ink-800', mix(v.fog, v['ink-800'], 0.82), v['ink-800'], 4.5],
     ['tile g unit signal/ink-800 (large)', v.signal, v['ink-800'], 3],
     ['tile h ctx on-signal@.9/signal', mix(v['on-signal'], v.signal, 0.9), v.signal, 4.5],
+    ['cover 1 snow/ink-900', v.snow, v['ink-900'], 4.5],
+    ['cover 2 ink-900/tint-1', v['ink-900'], v['tint-1'], 4.5],
+    ['cover 3 on-signal/signal', v['on-signal'], v.signal, 4.5],
+    ['cover 4 snow/ink-600', v.snow, v['ink-600'], 4.5],
+    ['cover 5 ink-900/paper-2', v['ink-900'], v['paper-2'], 4.5],
+    ['cover 6 ink-950/tint-2', v['ink-950'], v['tint-2'], 4.5],
+    ['dialog muted mist/ink-950', v.mist, v['ink-950'], 4.5],
+    ['dialog body fog/ink-950', v.fog, v['ink-950'], 4.5],
   ];
   console.log('== ' + name);
   for (const [label, fg, bg, min] of pairs) {

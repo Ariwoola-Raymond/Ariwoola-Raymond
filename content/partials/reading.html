@@ -1,0 +1,38 @@
+{{#if reading.books}}
+  <!-- Reading: shared by the older themes, written from content/site.json -->
+  <section id="reading" class="rd-section" data-nav="{{reading.nav}}" aria-labelledby="rd-title">
+    <div class="rd-wrap">
+      <header class="rd-header">
+        <p class="rd-kicker">{{reading.kicker}}</p>
+        <h2 class="rd-title" id="rd-title">{{reading.title}}</h2>
+        <p class="rd-lead">{{reading.lead}}</p>
+      </header>
+
+      <ul class="rd-shelf" data-reading-shelf>
+{{#each reading.shelf}}
+        <li class="rd-book">
+{{> book-cover}}
+          <div class="rd-book__text">
+{{#if topic}}
+            <p class="rd-book__topic">{{topic}}</p>
+{{/if}}
+            <h3 class="rd-book__title">{{> book-title}}</h3>
+            <p class="rd-book__author">{{author}}</p>
+{{#if line}}
+            <p class="rd-book__line">{{line}}</p>
+{{/if}}
+          </div>
+        </li>
+{{/each}}
+      </ul>
+
+      <div class="rd-foot">
+{{#if reading.more}}
+        <a class="rd-more" href="#reading-all" data-reading-open>{{reading.moreLabel}} <span>({{reading.count}})</span></a>
+{{/if}}
+{{> reading-credit}}
+      </div>
+{{> reading-collection}}
+    </div>
+  </section>
+{{/if}}

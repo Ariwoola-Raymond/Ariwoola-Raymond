@@ -1,6 +1,12 @@
 // Every built page, on a desktop and on a phone: loads cleanly, shows the shared content, leaks no contact details.
 // Usage: node site_test.js
-const { BASE, OUT, PAGES, launch, newPage, reporter } = require('./helpers');
+const fs = require('fs');
+const path = require('path');
+const { BASE, OUT, ROOT, PAGES, launch, newPage, reporter } = require('./helpers');
+const { readingPlan } = require('./fixture');
+
+// How many books the Reading shelf should hold, worked out from the content file.
+const books = readingPlan(JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'site.json'), 'utf8'))).shelf.length;
 
 (async () => {
   const browser = await launch();
@@ -10,7 +16,8 @@ const { BASE, OUT, PAGES, launch, newPage, reporter } = require('./helpers');
       const { context, page } = await newPage(browser, { viewport: { width: w, height: h }, isMobile: mobile, hasTouch: mobile });
       const errors = [], failed = [];
       page.on('pageerror', (e) => errors.push(e.message.slice(0, 140)));
-      page.on('response', (r) => { if (r.status() >= 400 && !/cloudflareinsights/.test(r.url())) failed.push(r.status() + ' ' + r.url().replace(BASE, '')); });
+      // A book cover that fails to load is an expected case with its own test (reading_test.js), so it is not counted here.
+      page.on('response', (r) => { if (r.status() >= 400 && !/cloudflareinsights|covers\.openlibrary\.org/.test(r.url())) failed.push(r.status() + ' ' + r.url().replace(BASE, '')); });
       await page.goto(BASE + path, { waitUntil: 'load' });
       await page.waitForTimeout(1500);
       // Scroll the whole page so every scroll-triggered entrance has run before anything is measured.
@@ -36,6 +43,7 @@ const { BASE, OUT, PAGES, launch, newPage, reporter } = require('./helpers');
           fab: !!q('.pl-fab'),
           mail: qa('a[href^="mailto:"]').length + (/gmail\.com/.test(document.documentElement.innerHTML) ? 1 : 0),
           ai: !!q('#ai'), aiItems: qa('#ai li').length,
+          books: qa('#reading [data-reading-shelf] > li').length,
           contactHref: (q('#contact a[href*="linkedin"]') || {}).href || null,
           hiddenText,
         };
@@ -57,6 +65,7 @@ const { BASE, OUT, PAGES, launch, newPage, reporter } = require('./helpers');
       if (!info.fab) problems.push('no projects launcher');
       if (info.mail) problems.push('email still present: ' + info.mail);
       if (!info.ai || info.aiItems < 11) problems.push('AI section missing or short: ' + info.aiItems);
+      if (info.books !== books) problems.push(`Reading shelf shows ${info.books} book(s), expected ${books}`);
       if (!info.contactHref) problems.push('no LinkedIn contact link');
       if (info.hiddenText) problems.push('still-hidden text blocks: ' + info.hiddenText);
       // The four older themes count their headline figures up on screen; the final values must match the content file.

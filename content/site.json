@@ -448,6 +448,71 @@
     }
   },
 
+  "reading": {
+    "nav": "Reading",
+    "kicker": "Reading",
+    "title": "Books that shaped my thinking.",
+    "lead": "The books behind how I think about people, behavior and change, and where each one shows up in my work.",
+    "moreLabel": "View the full collection",
+    "collectionTitle": "The full collection",
+    "books": [
+      {
+        "title": "Thinking, Fast and Slow",
+        "author": "Daniel Kahneman",
+        "topic": "Behavior and decisions",
+        "featured": true,
+        "cover": 7889800,
+        "isbn": "9780374533557",
+        "line": "Kahneman shows how much of our judgment runs on fast, intuitive thinking, and the predictable biases that come with it. It is why I plan for decision biases whenever a new system asks people to change how they work."
+      },
+      {
+        "title": "Drive",
+        "author": "Daniel H. Pink",
+        "topic": "Motivation and habits",
+        "featured": true,
+        "cover": 7350799,
+        "isbn": "9781594484803",
+        "line": "Pink argues that autonomy, mastery and purpose motivate people far more than rewards and penalties do. Autonomy and mastery are what I design for when the goal is engagement."
+      },
+      {
+        "title": "The Power of Habit",
+        "author": "Charles Duhigg",
+        "topic": "Motivation and habits",
+        "featured": true,
+        "cover": 15266525,
+        "isbn": "9780812981605",
+        "line": "Duhigg explains a habit as a loop of cue, routine and reward, and shows that changing the routine changes the habit. I use that loop when I design a system rollout, so the new way of working becomes the normal one."
+      },
+      {
+        "title": "Nudge",
+        "author": "Richard H. Thaler and Cass R. Sunstein",
+        "topic": "Behavior and decisions",
+        "featured": true,
+        "cover": 5728636,
+        "isbn": "9780300122237",
+        "line": "Thaler and Sunstein show that the way a choice is presented changes what people choose. I am building on it in the choice architecture I apply to adoption."
+      },
+      {
+        "title": "Your Brain at Work",
+        "author": "David Rock",
+        "topic": "Work and culture",
+        "featured": true,
+        "cover": 12936325,
+        "isbn": "9780061771293",
+        "line": "Rock draws on brain research to explain why attention is limited, and how to overcome distraction, regain focus and work smarter through the day. I am building on it in how I design employee experience."
+      },
+      {
+        "title": "The Culture Code",
+        "author": "Daniel Coyle",
+        "topic": "Work and culture",
+        "featured": true,
+        "cover": 8825118,
+        "isbn": "9781524797096",
+        "line": "Coyle studies highly successful groups and finds that they build safety, share vulnerability and establish a clear purpose. I am building on it in my work on team rituals, feedback and recognition."
+      }
+    ]
+  },
+
   "contact": {
     "lead": "I'm always open to collaborations and meaningful conversations about customer experience, digital transformation and AI."
   },

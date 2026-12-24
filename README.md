@@ -5,7 +5,7 @@ Personal portfolio at [raymondariwoola.com](https://raymondariwoola.com).
 ## How the site is put together
 
 The facts every theme shares live in one file, `content/site.json`: name and headline, roles, skills, education,
-projects, testimonials and contact details. Each theme folder holds a page template (`index.html`), a stylesheet
+projects, testimonials, the reading list and contact details. Each theme folder holds a page template (`index.html`), a stylesheet
 and a script. The build fills every template from the content file and writes the finished site into `dist/`.
 
 A theme's own storytelling stays in its template. In `executive-brief/index.html` that is the hero statement,
@@ -19,6 +19,8 @@ from the content file, so change a figure in both places.
 | Add or retire a theme, or pick the home page theme | Edit `site.themes` and `site.defaultTheme` in `content/site.json` |
 | Update the CV PDF | `node build.mjs --resume`, then run the Chrome command it prints |
 | Check the site still works | `cd tests`, `npm install` (first time only), `npm test`. Details in `tests/README.md` |
+| Add, remove or feature a book | Edit `reading.books` in `content/site.json`. See "The reading list" below |
+| Try out content without touching the real file or `dist/` | `node build.mjs --content my-test.json --out ../site-preview --serve` |
 | Publish | Push to `main`. GitHub Actions runs the build and publishes `dist/` |
 
 Notes:
@@ -28,3 +30,34 @@ Notes:
 - Inside a template, `{{name}}` prints a value, `{{#each list}}…{{/each}}` repeats a block,
   `{{#if x}}…{{/if}}` shows a block conditionally and `{{> name}}` inserts a snippet from `content/partials/`.
 - The build needs Node 18 or newer and has no other dependencies.
+- `--out` only accepts a folder outside the project that is new, empty or was made by an earlier `--out` build,
+  so a build can never write over other work. The build never deletes anything.
+
+## The reading list
+
+`reading.books` in `content/site.json` is the whole collection, in the order the full list shows it.
+Each book can have:
+
+| Field | What it does |
+| --- | --- |
+| `title`, `author` | Needed for every book. |
+| `line` | The note beside the book: what it argues and where it shows up in the work. Leave it out and the book shows without a note. |
+| `topic` | Groups the book in the full collection. Topics appear in the order they first appear in the list; books with no topic go last, under "More". |
+| `featured` | `true` puts the book on the shelf in the page. The shelf holds eight. With no book marked, it takes the first eight. |
+| `cover` | The book's cover number on Open Library, for example `7889800`. Leave it out and the book gets a cover drawn in the theme's colours. |
+| `isbn` | Turns the title into a link to the book's page on Open Library. |
+
+How it behaves:
+
+- When the list is longer than the shelf, a "View the full collection" link appears under the shelf. It opens every
+  book in a dialog, grouped by topic. With JavaScript off, the same link opens the list in place.
+- Cover pictures are not stored in this repo. The visitor's browser loads them from `covers.openlibrary.org`, the
+  shelf's only when it comes near the screen and the full collection's only when it is opened. Every book also has
+  a cover drawn in CSS underneath, so a missing or slow picture never leaves a gap.
+- To find a cover number, open `https://openlibrary.org/isbn/<the ISBN>.json` and take a number listed under
+  `covers`. Then look at `https://covers.openlibrary.org/b/id/<number>-L.jpg` before using it: some editions
+  carry a small or poor scan, and another edition of the same book often has a better one.
+- Open Library says a courtesy link back is appreciated from sites that show its covers. The line under the
+  shelf is that link.
+- To drop the section from every theme, empty the `books` list.
+- The home page numbers its bands. With the Reading band it has eleven; `tests/interact.js` lists them.

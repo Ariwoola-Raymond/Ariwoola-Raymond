@@ -490,7 +490,8 @@ h2 { font-size: var(--step-3); }
   grid-template-columns: 3.2rem 1fr;
   align-items: baseline;
   row-gap: 4px;
-  padding: clamp(14px, 1.8vw, 22px) 0;
+  /* Six rows a column have to fit a laptop screen, so the row also follows the window's height */
+  padding: min(clamp(14px, 1.8vw, 22px), 2vh) 0;
   border-top: 1px solid var(--rule);
   transition: padding-left .4s var(--ease), border-color .3s;
 }
@@ -498,12 +499,15 @@ h2 { font-size: var(--step-3); }
 .idx__list .t {
   color: var(--fg);
   font: 300 clamp(1.7rem, 1.1rem + 2.4vw, 3.1rem)/1.02 var(--display);
+  font-size: min(clamp(1.7rem, 1.1rem + 2.4vw, 3.1rem), max(1.7rem, 4.8vh));
   letter-spacing: -.045em;
   transition: color .3s;
 }
 .idx__list .b { grid-column: 2; color: var(--fg-3); font-size: .92rem; line-height: 1.4; }
-.idx__list a:hover { padding-left: 12px; border-top-color: var(--sig); }
-.idx__list a:hover .t { color: var(--sig); }
+.idx__list a:hover,
+.idx__list li.is-typed a { padding-left: 12px; border-top-color: var(--sig); }
+.idx__list a:hover .t,
+.idx__list li.is-typed .t { color: var(--sig); }
 
 .idx__side {
   display: flex;
@@ -669,7 +673,7 @@ h2 { font-size: var(--step-3); }
 .hero__index { border-top: 1px solid var(--rule); }
 .hero__index ol {
   display: flex;
-  gap: clamp(16px, 1.9vw, 30px);
+  gap: clamp(12px, 1.3vw, 22px);
   padding-right: 56px;
   overflow-x: auto;
   scrollbar-width: none;
@@ -678,11 +682,11 @@ h2 { font-size: var(--step-3); }
 .hero__index a {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: 7px;
   padding: 18px 0;
   white-space: nowrap;
   color: var(--fg-3);
-  font-size: .88rem;
+  font-size: .82rem;
   transition: color .25s;
 }
 .hero__index .n { color: var(--sig); font: 500 .7rem/1 var(--mono); letter-spacing: .1em; }
@@ -1241,6 +1245,101 @@ html:not(.js) .sit__panel + .sit__panel { border-top: 1px solid var(--rule); }
 #people-experience .pce-status__item span { font: 500 .68rem/1.5 var(--mono); letter-spacing: .12em; }
 
 /* ===========================
+   READING — an annotated shelf
+   Each cover is drawn by /assets/reading.css in this theme's colours;
+   the real cover from Open Library is laid over it when it loads.
+   =========================== */
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(32px, 6vw, 88px);
+  border-bottom: 1px solid var(--rule);
+}
+.shelf__book {
+  display: grid;
+  grid-template-columns: clamp(88px, 9.4vw, 128px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(18px, 2.4vw, 32px);
+  padding: clamp(22px, 2.8vw, 36px) 0;
+  border-top: 1px solid var(--rule);
+}
+.shelf__book:nth-child(even) { --i: 1; }
+.shelf__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  color: var(--fg-3);
+  font: 500 .7rem/1.4 var(--mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.shelf__num { color: var(--sig); }
+.shelf__title { margin-top: 12px; font: 300 var(--step-2)/1.08 var(--display); letter-spacing: -.04em; text-wrap: balance; }
+.shelf__title a {
+  background: linear-gradient(var(--rule-2), var(--rule-2)) 0 100% / 100% 1px no-repeat;
+  transition: color .25s;
+}
+.shelf__title a:hover { color: var(--sig); background-image: linear-gradient(var(--sig), var(--sig)); }
+.shelf__author { margin-top: 8px; color: var(--fg); font-weight: 600; line-height: 1.35; }
+.shelf__line { max-width: 52ch; margin-top: 10px; color: var(--fg-3); line-height: 1.55; text-wrap: pretty; }
+.shelf__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 32px;
+  margin-top: clamp(22px, 3vw, 34px);
+}
+.shelf__foot .rd-credit { color: var(--fg-3); font-size: .86rem; }
+.shelf__foot .rd-credit a,
+.rd-all .rd-credit a { color: var(--fg); }
+
+/* Drawn covers: six colourways from the palette, repeating along the shelf */
+.shelf .bk,
+.rd-all .bk { --bk-bg: var(--ink-900); --bk-fg: var(--snow); --bk-mark: var(--signal); border-radius: 1px 3px 3px 1px; }
+.shelf__book:nth-child(6n+2) .bk,
+.rd-row:nth-child(6n+2) .bk { --bk-bg: var(--tint-1); --bk-fg: var(--ink-900); --bk-mark: var(--ink-600); }
+.shelf__book:nth-child(6n+3) .bk,
+.rd-row:nth-child(6n+3) .bk { --bk-bg: var(--signal); --bk-fg: var(--on-signal); --bk-mark: var(--on-signal); }
+.shelf__book:nth-child(6n+4) .bk,
+.rd-row:nth-child(6n+4) .bk { --bk-bg: var(--ink-600); --bk-fg: var(--snow); --bk-mark: var(--tint-2); }
+.shelf__book:nth-child(6n+5) .bk,
+.rd-row:nth-child(6n+5) .bk { --bk-bg: var(--paper-2); --bk-fg: var(--ink-900); --bk-mark: var(--signal-deep); }
+.shelf__book:nth-child(6n+6) .bk,
+.rd-row:nth-child(6n+6) .bk { --bk-bg: var(--tint-2); --bk-fg: var(--ink-950); --bk-mark: var(--ink-700); }
+.bk__title { font-family: var(--display); font-weight: 400; letter-spacing: -.035em; }
+.bk__author { font-family: var(--mono); font-weight: 500; }
+/* Black and white: the real covers go to greyscale, like the portrait */
+[data-theme="mono"] .bk__img { filter: grayscale(1) contrast(1.06); }
+
+/* The full collection (/assets/reading.css), dressed as an ink panel */
+.rd-all {
+  --bg: var(--ink-950);
+  --fg: var(--snow);
+  --fg-2: var(--fog);
+  --fg-3: var(--mist);
+  --rule: rgb(255 255 255 / .13);
+  --rule-2: rgb(255 255 255 / .32);
+  --sig: var(--signal);
+  --rd-bg: var(--ink-950);
+  --rd-fg: var(--snow);
+  --rd-dim: var(--mist);
+  --rd-line: rgb(255 255 255 / .13);
+  --rd-accent: var(--signal);
+  --rd-radius: 6px;
+  font-family: var(--body);
+}
+.rd-all__count { color: var(--signal); font: 500 .72rem/1.4 var(--mono); letter-spacing: .14em; }
+.rd-all__title { font: 300 var(--step-3)/1 var(--display); letter-spacing: -.045em; }
+.rd-all__close { border-color: var(--rule-2); border-radius: var(--radius); font: 500 .74rem/1.6 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+.rd-all__topic { font: 300 var(--step-2)/1.1 var(--display); letter-spacing: -.04em; }
+.rd-all__topic span { font: 500 .72rem/1 var(--mono); letter-spacing: .1em; }
+.rd-row__title { font-weight: 600; }
+.rd-row__title a { text-decoration-color: var(--rule-2); }
+.rd-row__title a:hover { color: var(--signal); }
+.rd-row__line { color: var(--fog); }
+
+/* ===========================
    CREDENTIALS
    =========================== */
 .creds { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 36px clamp(28px, 4vw, 64px); }
@@ -1460,6 +1559,7 @@ html:not(.js) .sit__panel + .sit__panel { border-top: 1px solid var(--rule); }
 
   .pillars { grid-template-columns: 1fr; }
   .voices { grid-template-columns: 1fr; }
+  .shelf { grid-template-columns: 1fr; }
 
   .idx__in { grid-template-columns: 1fr; grid-template-rows: auto; }
   .idx__list { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; }
@@ -1485,6 +1585,15 @@ html:not(.js) .sit__panel + .sit__panel { border-top: 1px solid var(--rule); }
   .creds__list li { grid-template-columns: 1fr; }
   .creds__list li > span:last-child { grid-column: 1; }
   .creds__list .chip { margin-bottom: 6px; }
+
+  /* Phones: the cover sits beside the title, and the note runs the full width underneath */
+  .shelf__book { grid-template-columns: 76px minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; gap: 0 16px; }
+  .shelf__text { display: contents; }
+  .shelf__book .bk { grid-row: 1 / span 3; align-self: start; }
+  .shelf__meta, .shelf__title, .shelf__author { grid-column: 2; }
+  .shelf__title { margin-top: 8px; }
+  .shelf__author { align-self: start; margin-top: 6px; }
+  .shelf__line { grid-column: 1 / -1; max-width: none; margin-top: 16px; }
 
   .role > summary { grid-template-columns: minmax(0, 1fr) 28px; }
   .role__date, .role__title, .role__co { grid-column: 1; }

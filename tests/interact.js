@@ -3,7 +3,7 @@
 const { BASE, OUT, launch, newPage, reporter } = require('./helpers');
 
 // The numbered bands on the home page, in order. Change this list when a band is added, removed or moved.
-const SECTIONS = ['results', 'solve', 'ai', 'approach', 'experience', 'builds', 'about', 'people-experience', 'education', 'contact'];
+const SECTIONS = ['results', 'solve', 'ai', 'approach', 'experience', 'builds', 'about', 'people-experience', 'reading', 'education', 'contact'];
 
 (async () => {
   const browser = await launch();
@@ -11,7 +11,8 @@ const SECTIONS = ['results', 'solve', 'ai', 'approach', 'experience', 'builds', 
   const { page } = await newPage(browser, { viewport: { width: 1440, height: 900 } });
   const errors = [];
   page.on('pageerror', (e) => errors.push('PAGEERROR ' + e.message));
-  page.on('console', (m) => { if (m.type() === 'error' && !/ERR_FAILED/.test(m.text())) errors.push(m.text()); });
+  // A blocked beacon and a book cover that fails to load (reading_test.js covers that) are not page errors.
+  page.on('console', (m) => { if (m.type() === 'error' && !/ERR_FAILED/.test(m.text()) && !/covers\.openlibrary\.org/.test(m.location().url || '')) errors.push(m.text()); });
   await page.goto(BASE + '/', { waitUntil: 'networkidle' });
   await page.waitForTimeout(1200);
   const total = String(SECTIONS.length).padStart(2, '0');
@@ -44,6 +45,21 @@ const SECTIONS = ['results', 'solve', 'ai', 'approach', 'experience', 'builds', 
   await page.keyboard.press('Escape'); await page.waitForTimeout(300);
   const esc = await page.evaluate(() => ({ open: document.getElementById('indexDialog').open, focus: document.activeElement.id, expanded: document.getElementById('indexBtn').getAttribute('aria-expanded') }));
   t.check(!esc.open && esc.focus === 'indexBtn' && esc.expanded === 'false', 'Esc closes the index and hands focus back to its button', esc);
+
+  // With ten or more bands a number can have two digits: "1" waits a moment in case another digit follows.
+  const last = SECTIONS.length;
+  const typedTo = async (keys, wait) => {
+    await page.click('#indexBtn'); await page.waitForTimeout(300);
+    for (const key of keys) { await page.keyboard.press(key); await page.waitForTimeout(120); }
+    const marked = await page.evaluate(() => [...document.querySelectorAll('#indexDialog .idx__list li')].findIndex((li) => li.classList.contains('is-typed')) + 1);
+    await page.waitForTimeout(wait);
+    return { marked, ...(await page.evaluate(() => ({ open: document.getElementById('indexDialog').open, hash: location.hash, readout: document.getElementById('indexNum').textContent }))) };
+  };
+  const two = await typedTo(String(last).split(''), 1300);
+  const ten = await typedTo(['1', '0'], 1300);
+  const one = await typedTo(['1'], 2100);
+  t.check(!two.open && two.hash === '#' + SECTIONS[last - 1] && two.readout === `${last}/${total}` && !ten.open && ten.hash === '#' + SECTIONS[9] && one.marked === 1 && !one.open && one.hash === '#' + SECTIONS[0],
+    `typing ${last} jumps to band ${last}, 10 to band 10, and a lone 1 to band 01 after a short wait`, { two, ten, one });
 
   await page.click('#indexBtn'); await page.waitForTimeout(300);
   await page.keyboard.press('Shift+P'); await page.waitForTimeout(300);

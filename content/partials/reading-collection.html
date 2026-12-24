@@ -1,0 +1,38 @@
+{{#if reading.more}}
+{{! The whole reading list, grouped by topic. /assets/reading.js opens it as a dialog. Without JavaScript the "full collection" link points at its id, and the stylesheet opens it in place. Its covers are only fetched once it is shown. }}
+<dialog class="rd-all" id="reading-all" aria-labelledby="reading-all-title">
+  <div class="rd-all__panel">
+    <header class="rd-all__head">
+      <div>
+        <p class="rd-all__count">{{reading.count}} books</p>
+        <h2 class="rd-all__title" id="reading-all-title">{{reading.collectionTitle}}</h2>
+      </div>
+      <a class="rd-all__close" href="#reading" data-reading-close>Close</a>
+    </header>
+    <div class="rd-all__body" role="group" aria-label="Books by topic" tabindex="0">
+{{#each reading.groups}}
+      <div class="rd-all__group">
+{{#if topic}}
+        <h3 class="rd-all__topic">{{topic}} <span>{{count}}</span></h3>
+{{/if}}
+        <ul class="rd-all__list">
+{{#each books}}
+          <li class="rd-row">
+{{> book-cover}}
+            <div class="rd-row__text">
+              <p class="rd-row__title">{{> book-title}}</p>
+              <p class="rd-row__author">{{author}}</p>
+{{#if line}}
+              <p class="rd-row__line">{{line}}</p>
+{{/if}}
+            </div>
+          </li>
+{{/each}}
+        </ul>
+      </div>
+{{/each}}
+{{> reading-credit}}
+    </div>
+  </div>
+</dialog>
+{{/if}}

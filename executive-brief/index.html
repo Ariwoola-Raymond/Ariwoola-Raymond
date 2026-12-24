@@ -85,7 +85,7 @@
             <button type="button" class="swatch swatch--mono" data-set-theme="mono" aria-pressed="false">Black &amp; white</button>
           </div>
         </div>
-        <p class="idx__hint">Press <kbd>1</kbd>–<kbd id="idxMax">9</kbd> to jump to a section.</p>
+        <p class="idx__hint">Type <kbd>1</kbd>–<kbd id="idxMax">{{#if reading.books}}11{{else}}10{{/if}}</kbd> to jump to a section.</p>
       </aside>
     </div>
   </dialog>
@@ -132,8 +132,14 @@
             <li><a href="#builds"><span class="n">06</span><span class="t">Builds</span></a></li>
             <li><a href="#about"><span class="n">07</span><span class="t">About</span></a></li>
             <li><a href="#people-experience"><span class="n">08</span><span class="t">People experience</span></a></li>
+{{#if reading.books}}
+            <li><a href="#reading"><span class="n">09</span><span class="t">{{reading.nav}}</span></a></li>
+            <li><a href="#education"><span class="n">10</span><span class="t">Credentials</span></a></li>
+            <li><a href="#contact"><span class="n">11</span><span class="t">Contact</span></a></li>
+{{else}}
             <li><a href="#education"><span class="n">09</span><span class="t">Credentials</span></a></li>
             <li><a href="#contact"><span class="n">10</span><span class="t">Contact</span></a></li>
+{{/if}}
           </ol>
         </div>
       </nav>
@@ -580,12 +586,51 @@
 
 {{> people-experience}}
 
-    <!-- CREDENTIALS -->
-    <section class="band tone-paper tone-paper--deep" id="education" data-num="09" data-nav="Credentials" data-blurb="Education, certifications and awards" aria-labelledby="edu-title">
+{{#if reading.books}}
+    <!-- READING: the shelf holds the featured books; the full list opens from the link under it -->
+    <section class="band tone-paper" id="reading" data-num="09" data-nav="{{reading.nav}}" data-blurb="The books behind the thinking" aria-labelledby="reading-title">
       <div class="wrap">
         <div class="split-head">
           <div>
-            <p class="eyebrow" data-reveal><span class="eyebrow__num" data-sec-num>09</span>Credentials</p>
+            <p class="eyebrow" data-reveal><span class="eyebrow__num" data-sec-num>09</span>{{reading.kicker}}</p>
+            <h2 id="reading-title" data-reveal>{{reading.title}}</h2>
+          </div>
+          <p class="split-head__note" data-reveal>{{reading.lead}}</p>
+        </div>
+
+        <ul class="shelf" data-reading-shelf>
+{{#each reading.shelf}}
+          <li class="shelf__book" data-reveal>
+{{> book-cover}}
+            <div class="shelf__text">
+              <p class="shelf__meta"><span class="shelf__num">{{@num2}}</span>{{#if topic}}<span>{{topic}}</span>{{/if}}</p>
+              <h3 class="shelf__title">{{> book-title}}</h3>
+              <p class="shelf__author">{{author}}</p>
+{{#if line}}
+              <p class="shelf__line">{{line}}</p>
+{{/if}}
+            </div>
+          </li>
+{{/each}}
+        </ul>
+
+        <div class="shelf__foot" data-reveal>
+{{#if reading.more}}
+          <a class="link" href="#reading-all" data-reading-open>{{reading.moreLabel}} ({{reading.count}}) <span aria-hidden="true">→</span></a>
+{{/if}}
+{{> reading-credit}}
+        </div>
+{{> reading-collection}}
+      </div>
+    </section>
+
+{{/if}}
+    <!-- CREDENTIALS (band 10 with the Reading band above it, 09 without) -->
+    <section class="band tone-paper tone-paper--deep" id="education" data-num="{{#if reading.books}}10{{else}}09{{/if}}" data-nav="Credentials" data-blurb="Education, certifications and awards" aria-labelledby="edu-title">
+      <div class="wrap">
+        <div class="split-head">
+          <div>
+            <p class="eyebrow" data-reveal><span class="eyebrow__num" data-sec-num>{{#if reading.books}}10{{else}}09{{/if}}</span>Credentials</p>
             <h2 id="edu-title" data-reveal>Academic background.</h2>
           </div>
         </div>
@@ -626,10 +671,10 @@
     </section>
 
     <!-- CONTACT -->
-    <section class="band band--contact tone-ink" id="contact" data-num="10" data-nav="Contact" data-blurb="Start a conversation" aria-labelledby="contact-title">
+    <section class="band band--contact tone-ink" id="contact" data-num="{{#if reading.books}}11{{else}}10{{/if}}" data-nav="Contact" data-blurb="Start a conversation" aria-labelledby="contact-title">
       <div class="wrap contact">
         <div class="contact__copy">
-          <p class="eyebrow" data-reveal><span class="eyebrow__num" data-sec-num>10</span>Contact</p>
+          <p class="eyebrow" data-reveal><span class="eyebrow__num" data-sec-num>{{#if reading.books}}11{{else}}10{{/if}}</span>Contact</p>
           <h2 class="contact__title" id="contact-title" data-reveal>Let's build something meaningful together.</h2>
           <p class="contact__lead" data-reveal>{{contact.lead}}</p>
           <div class="contact__cta" data-reveal>
@@ -675,8 +720,14 @@
           <li><a href="#builds"><span class="n">06</span><span class="t">Builds</span></a></li>
           <li><a href="#about"><span class="n">07</span><span class="t">About</span></a></li>
           <li><a href="#people-experience"><span class="n">08</span><span class="t">People experience</span></a></li>
+{{#if reading.books}}
+          <li><a href="#reading"><span class="n">09</span><span class="t">{{reading.nav}}</span></a></li>
+          <li><a href="#education"><span class="n">10</span><span class="t">Credentials</span></a></li>
+          <li><a href="#contact"><span class="n">11</span><span class="t">Contact</span></a></li>
+{{else}}
           <li><a href="#education"><span class="n">09</span><span class="t">Credentials</span></a></li>
           <li><a href="#contact"><span class="n">10</span><span class="t">Contact</span></a></li>
+{{/if}}
         </ol>
       </nav>
 

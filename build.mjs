@@ -13,22 +13,60 @@
      node build.mjs --serve    build, then preview at http://127.0.0.1:8765
      node build.mjs --resume   also write the printable CV to dist/resume-print.html
 
-   No dependencies. The script only ever writes inside ./dist and never
-   deletes anything: a rebuild writes over the previous output.
+   For trying things out without touching the real content or ./dist:
+     --content <file>          read this content file instead of content/site.json
+     --out <folder>            write the site here instead of ./dist. The folder must be
+                               outside the project, and new, empty or made by an earlier
+                               build with this option.
+
+   No dependencies. The script only ever writes inside the output folder
+   and never deletes anything: a rebuild writes over the previous output.
    ===================================================================== */
 
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, copyFileSync, existsSync } from 'node:fs';
-import { dirname, join, resolve, sep, extname } from 'node:path';
+import { dirname, join, resolve, sep, extname, relative, isAbsolute, parse as parsePath } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'node:http';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
-const OUT = join(ROOT, 'dist');
 
-/* ---------- Safe writing: everything stays inside ./dist ---------- */
+/* ---------- Command line ---------- */
+const ARGS = process.argv.slice(2);
+function option(name, example) {
+  const at = ARGS.indexOf(name);
+  if (at === -1) return null;
+  const value = ARGS[at + 1];
+  if (!value || value.startsWith('--')) throw new Error(`${name} needs a value, for example: ${name} ${example}`);
+  return value;
+}
+const DEFAULT_OUT = join(ROOT, 'dist');
+const CONTENT_FILE = resolve(option('--content', 'my-content.json') || join(ROOT, 'content', 'site.json'));
+const OUT = resolve(option('--out', '../site-preview') || DEFAULT_OUT);
+const CONTENT_NAME = relative(ROOT, CONTENT_FILE).split(sep).join('/');
+// Marks a folder as made by --out, so a later build may write over it but never over anything else.
+const OUT_MARKER = '.built-by-build-mjs';
+
+/* A custom output folder is only accepted where a build cannot overwrite work:
+   outside the project, and either new, empty or made by an earlier --out build. */
+function checkOut() {
+  if (OUT === DEFAULT_OUT) return;
+  const fromRoot = relative(ROOT, OUT);
+  const insideProject = fromRoot === '' || (!fromRoot.startsWith('..') && !isAbsolute(fromRoot));
+  if (insideProject) throw new Error(`--out must be a folder outside the project (leave it out to build into dist/). It was: ${OUT}`);
+  const toRoot = relative(OUT, ROOT);
+  const containsProject = !toRoot.startsWith('..') && !isAbsolute(toRoot);
+  if (containsProject || parsePath(OUT).root === OUT) throw new Error(`--out cannot be a drive or a folder that contains the project. It was: ${OUT}`);
+  if (existsSync(OUT)) {
+    if (!statSync(OUT).isDirectory()) throw new Error(`--out is a file, not a folder: ${OUT}`);
+    const entries = readdirSync(OUT);
+    if (entries.length && !entries.includes(OUT_MARKER)) throw new Error(`--out folder already holds other files: ${OUT}. Choose a new or empty folder.`);
+  }
+}
+
+/* ---------- Safe writing: everything stays inside the output folder ---------- */
 function insideOut(path) {
   const full = resolve(path);
-  if (full !== OUT && !full.startsWith(OUT + sep)) throw new Error(`Refusing to write outside dist: ${full}`);
+  if (full !== OUT && !full.startsWith(OUT + sep)) throw new Error(`Refusing to write outside the output folder: ${full}`);
   return full;
 }
 function write(path, text) {
@@ -151,7 +189,7 @@ function render(nodes, ctx, name) {
     if (n.type === 'partial') { out += render(partial(n.name).children, ctx, `partial ${n.name}`); continue; }
     const v = lookup(n.expr, ctx);
     if (n.type === 'var') {
-      if (v === undefined || v === null) throw new Error(`${name}: {{${n.expr}}} has no value in content/site.json`);
+      if (v === undefined || v === null) throw new Error(`${name}: {{${n.expr}}} has no value in ${CONTENT_NAME}`);
       out += n.raw ? String(v) : esc(v);
     } else if (n.type === 'each') {
       const list = Array.isArray(v) ? v : [];
@@ -167,7 +205,8 @@ function render(nodes, ctx, name) {
 }
 
 /* ---------- Content ---------- */
-const content = JSON.parse(readFileSync(join(ROOT, 'content', 'site.json'), 'utf8'));
+if (!existsSync(CONTENT_FILE)) throw new Error(`Content file not found: ${CONTENT_FILE}`);
+const content = JSON.parse(readFileSync(CONTENT_FILE, 'utf8'));
 const site = content.site;
 const current = content.roles.find((r) => r.current) || content.roles[0];
 
@@ -193,6 +232,70 @@ const jsonld = {
 
 const rootCtx = (data) => ({ data, root: data });
 
+/* ---------- Reading list ----------
+   content.reading.books is the whole collection, in the order the full list shows it.
+   From it the build works out:
+     shelf    the books marked "featured" (the first eight of them), shown in the page.
+              With none marked, the first eight books.
+     groups   every book under its "topic", topics in the order they first appear.
+     more     true when the collection holds more than the shelf, which adds the
+              "full collection" link and its dialog.
+   A book's "cover" is an Open Library cover number. The picture is fetched from
+   covers.openlibrary.org by the visitor's browser and laid over a cover drawn in CSS,
+   so a book with no number, or a picture that fails, still shows a cover. */
+const SHELF_SIZE = 8;
+function readingBlock() {
+  const r = content.reading;
+  if (!r || !Array.isArray(r.books) || !r.books.length) return { books: [] };
+  const books = r.books.map((b, i) => {
+    const where = `${CONTENT_NAME} reading.books[${i}]${b && b.title ? ` ("${b.title}")` : ''}`;
+    if (!b || !b.title || !b.author) throw new Error(`${where}: every book needs a "title" and an "author".`);
+    const book = { ...b };
+    if (b.cover !== undefined && b.cover !== null && b.cover !== '') {
+      // Digits only: the number goes into a web address inside a style attribute.
+      if (!/^[1-9]\d{0,11}$/.test(String(b.cover))) throw new Error(`${where}: "cover" must be an Open Library cover number such as 7889800. It was: ${b.cover}`);
+      book.coverUrl = `https://covers.openlibrary.org/b/id/${b.cover}-L.jpg?default=false`;
+      book.coverUrlSmall = `https://covers.openlibrary.org/b/id/${b.cover}-M.jpg?default=false`;
+    }
+    if (b.isbn !== undefined && b.isbn !== null && b.isbn !== '') {
+      const isbn = String(b.isbn).replace(/[\s-]/g, '').toUpperCase();
+      if (!/^(\d{9}[\dX]|\d{13})$/.test(isbn)) throw new Error(`${where}: "isbn" must have 10 or 13 digits. It was: ${b.isbn}`);
+      book.isbn = isbn;
+      book.bookUrl = `https://openlibrary.org/isbn/${isbn}`;
+    }
+    return book;
+  });
+
+  const featured = books.filter((b) => b.featured);
+  if (featured.length > SHELF_SIZE) console.warn(`Note: ${featured.length} books are marked "featured". The shelf shows the first ${SHELF_SIZE}; the rest stay in the full collection.`);
+  const shelf = (featured.length ? featured : books).slice(0, SHELF_SIZE);
+
+  const anyTopic = books.some((b) => b.topic);
+  const groups = [];
+  const loose = { topic: r.otherTopic || 'More', books: [] };
+  books.forEach((b) => {
+    if (anyTopic && !b.topic) { loose.books.push(b); return; }
+    const topic = anyTopic ? b.topic : '';
+    let group = groups.find((g) => g.topic === topic);
+    if (!group) { group = { topic, books: [] }; groups.push(group); }
+    group.books.push(b);
+  });
+  if (loose.books.length) groups.push(loose);
+  groups.forEach((g, i) => { g.count = g.books.length; g.id = `reading-topic-${i + 1}`; });
+
+  return {
+    ...r,
+    books,
+    shelf,
+    groups,
+    count: books.length,
+    more: books.length > shelf.length,
+    hasTopics: anyTopic,
+    hasCovers: books.some((b) => b.coverUrl),
+  };
+}
+const reading = readingBlock();
+
 /* ---------- Machine-readable copies of the profile ----------
    /llms.txt      a short guide for AI assistants, in the llmstxt.org format
    /index.md      the whole profile in Markdown: the page's plain-text twin
@@ -213,7 +316,7 @@ function jsonResume() {
   const degrees = content.education.filter((e) => !e.course);
   const courses = content.education.filter((e) => e.course);
   degrees.forEach((e) => {
-    if (!e.studyType || !e.area) throw new Error(`content/site.json education "${e.degree}": add "studyType" and "area", or mark it "course": true.`);
+    if (!e.studyType || !e.area) throw new Error(`${CONTENT_NAME} education "${e.degree}": add "studyType" and "area", or mark it "course": true.`);
   });
   return {
     $schema: 'https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json',
@@ -226,7 +329,7 @@ function jsonResume() {
       profiles: [{ network: 'LinkedIn', username: p.linkedin.url.replace(/\/+$/, '').split('/').pop(), url: p.linkedin.url }],
     },
     work: content.roles.map((r, i) => {
-      const where = `content/site.json roles[${i}] (${r.title})`;
+      const where = `${CONTENT_NAME} roles[${i}] (${r.title})`;
       const job = { name: r.org, position: r.title, location: r.place, startDate: isoMonth(r.start, where) };
       if (!isOpenEnded(r.end)) job.endDate = isoMonth(r.end, where);
       if (r.current) {
@@ -325,6 +428,15 @@ function profileMarkdown() {
   add('', `**${pe.practice.title}:** ${pe.practice.text}`, '');
   add(`Read and applied: ${pe.practice.applied.join(', ')}. Currently building on: ${pe.practice.building.join(', ')}.`, '');
 
+  if (reading.books.length) {
+    add(`## ${reading.kicker}`, '', `**${reading.title}**`, '', reading.lead, '');
+    reading.groups.forEach((g) => {
+      if (g.topic) add(`### ${g.topic}`, '');
+      g.books.forEach((b) => add(`- **${b.title}**, ${b.author}${b.line ? `: ${b.line}` : ''}`));
+      add('');
+    });
+  }
+
   add('## Career in numbers', '');
   c.metrics.forEach((m) => add(`- ${m.display} ${m.label}${m.context ? ` (${m.context})` : ''}`));
   add('');
@@ -345,6 +457,7 @@ function profileMarkdown() {
 function pageData(theme, isRoot) {
   return {
     ...content,
+    reading,
     current,
     canonical: site.url,
     jsonld: JSON.stringify(jsonld, null, 2).replace(/</g, '\\u003c'),
@@ -373,6 +486,7 @@ function copyDir(from, to, skip = []) {
 }
 
 function build() {
+  checkOut();
   const report = [];
   for (const theme of site.themes) {
     const dir = join(ROOT, theme.slug);
@@ -404,8 +518,10 @@ function build() {
 
   const assets = copyDir(join(ROOT, 'assets'), join(OUT, 'assets'), site.unpublishedAssets || []);
   if (existsSync(join(ROOT, 'CNAME'))) copy(join(ROOT, 'CNAME'), join(OUT, 'CNAME'));
+  if (OUT !== DEFAULT_OUT) write(join(OUT, OUT_MARKER), 'Made by build.mjs --out. A later build with the same --out may write over this folder.\n');
 
-  console.log('Built into dist/:');
+  console.log(OUT === DEFAULT_OUT ? 'Built into dist/:' : `Built into ${OUT}:`);
+  if (CONTENT_FILE !== join(ROOT, 'content', 'site.json')) console.log(`  (content read from ${CONTENT_FILE})`);
   report.forEach((r) => console.log('  ' + r));
   console.log(`Copied ${assets} asset file(s).`);
 }
@@ -433,8 +549,9 @@ build();
 if (process.argv.includes('--resume')) {
   const tree = parse(readFileSync(join(ROOT, 'content', 'resume.html'), 'utf8'), 'content/resume.html');
   write(join(OUT, 'resume-print.html'), render(tree.children, rootCtx(pageData(site.themes[0], false)), 'content/resume.html'));
-  console.log('Wrote dist/resume-print.html. To turn it into the PDF, run Chrome like this:');
-  console.log('  chrome --headless --no-pdf-header-footer --print-to-pdf=assets/Raymond-Ariwoola-Resume.pdf dist/resume-print.html');
+  const printable = OUT === DEFAULT_OUT ? 'dist/resume-print.html' : join(OUT, 'resume-print.html');
+  console.log(`Wrote ${printable}. To turn it into the PDF, run Chrome like this:`);
+  console.log(`  chrome --headless --no-pdf-header-footer --print-to-pdf=assets/Raymond-Ariwoola-Resume.pdf ${printable}`);
 }
 
 const serveAt = process.argv.indexOf('--serve');

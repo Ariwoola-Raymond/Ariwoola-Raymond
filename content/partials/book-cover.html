@@ -1,0 +1,7 @@
+{{! One book cover. The title and author are drawn in CSS; the real cover from Open Library is laid over them when it loads, so a missing picture still leaves a cover. Used inside a loop over books. }}
+<span class="bk" aria-hidden="true">
+  <span class="bk__face"><span class="bk__title">{{title}}</span><span class="bk__author">{{author}}</span></span>
+{{#if coverUrl}}
+  <span class="bk__img" style="--bk-img:url('{{coverUrl}}');--bk-img-s:url('{{coverUrlSmall}}')"></span>
+{{/if}}
+</span>

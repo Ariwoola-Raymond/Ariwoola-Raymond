@@ -5,6 +5,7 @@ const { BASE, launch, newPage, reporter, axeViolations } = require('./helpers');
 const RUNS = [
   ['desktop, petrol', { width: 1440, height: 900 }, 'petrol', false],
   ['phone, graphite', { width: 390, height: 844 }, 'graphite', false],
+  ['desktop, midnight', { width: 1440, height: 900 }, 'midnight', false],
   ['desktop, midnight, section index open', { width: 1440, height: 900 }, 'midnight', true],
   ['desktop, black and white', { width: 1440, height: 900 }, 'mono', false],
   ['phone, black and white', { width: 390, height: 844 }, 'mono', false],

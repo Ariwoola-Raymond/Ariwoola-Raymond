@@ -295,11 +295,48 @@
 
 {{> people-experience}}
 
-    <!-- CREDENTIALS -->
-    <section class="sec" id="education" data-nav="Credentials" data-path="credentials" aria-labelledby="edu-title">
+{{#if reading.books}}
+    <!-- READING: the shelf holds the featured books; the full list opens from the link under it -->
+    <section class="sec" id="reading" data-nav="{{reading.nav}}" data-path="reading" aria-labelledby="reading-title">
       <div class="wrap">
         <header class="sec__head" data-reveal>
           <p class="sec__id">N.07</p>
+          <h2 id="reading-title">{{reading.title}}</h2>
+          <p class="sec__note">{{reading.lead}}</p>
+        </header>
+
+        <ul class="shelf" data-reading-shelf>
+{{#each reading.shelf}}
+          <li class="node node--book" data-reveal>
+{{> book-cover}}
+            <div class="book">
+              <header class="node__head"><span class="node__type">Book {{@num2}}</span>{{#if topic}}<span class="node__meta">{{topic}}</span>{{/if}}</header>
+              <h3 class="node__title">{{> book-title}}</h3>
+              <p class="node__org">{{author}}</p>
+{{#if line}}
+              <p class="book__note">{{line}}</p>
+{{/if}}
+            </div>
+          </li>
+{{/each}}
+        </ul>
+
+        <div class="shelf__foot" data-reveal>
+{{#if reading.more}}
+          <a class="go" href="#reading-all" data-reading-open>{{reading.moreLabel}} ({{reading.count}}) <span aria-hidden="true">→</span></a>
+{{/if}}
+{{> reading-credit}}
+        </div>
+{{> reading-collection}}
+      </div>
+    </section>
+
+{{/if}}
+    <!-- CREDENTIALS (the section numbers below are one higher when the Reading section is shown) -->
+    <section class="sec" id="education" data-nav="Credentials" data-path="credentials" aria-labelledby="edu-title">
+      <div class="wrap">
+        <header class="sec__head" data-reveal>
+          <p class="sec__id">N.{{#if reading.books}}08{{else}}07{{/if}}</p>
           <h2 id="edu-title">Credentials.</h2>
         </header>
 
@@ -340,7 +377,7 @@
     <section class="sec sec--alt" id="testimonials" data-nav="Signals" data-path="signals" aria-labelledby="signals-title">
       <div class="wrap">
         <header class="sec__head" data-reveal>
-          <p class="sec__id">N.08</p>
+          <p class="sec__id">N.{{#if reading.books}}09{{else}}08{{/if}}</p>
           <h2 id="signals-title">Signals from colleagues.</h2>
         </header>
 
@@ -360,7 +397,7 @@
     <section class="sec" id="contact" data-nav="Contact" data-path="interfaces" aria-labelledby="contact-title">
       <div class="wrap contact">
         <header class="sec__head" data-reveal>
-          <p class="sec__id">N.09</p>
+          <p class="sec__id">N.{{#if reading.books}}10{{else}}09{{/if}}</p>
           <h2 id="contact-title">Get in touch.</h2>
           <p class="sec__note">{{contact.lead}}</p>
           <div class="contact__cta">

@@ -1,0 +1,435 @@
+/* ============================================================
+   Reading list
+   Shared by every theme. Pair with /assets/reading.js
+
+     .bk          one book cover, drawn in CSS. The real cover from
+                  Open Library is laid over it when it loads, so a
+                  missing picture still leaves a cover.
+     .rd-all      the full collection, opened as a dialog
+     .rd-credit   the line that credits Open Library
+     .rd-section  the whole section as the older themes show it
+                  (content/partials/reading.html)
+
+   Executive Brief and Systems View write their own section and
+   restyle the shared parts through the --bk-* and --rd-* variables.
+   ============================================================ */
+
+/* ----- Colours for the older themes, read from whatever each theme calls its own ----- */
+.rd-section {
+  --rd-accent: var(--accent, var(--accent-1, #7c6aef));
+  --rd-bg: var(--bg-primary, var(--bg, #ffffff));
+  --rd-bg-2: var(--bg-secondary, var(--bg-alt, rgba(127, 127, 127, .12)));
+  --rd-card: var(--bg-card, var(--surface, rgba(127, 127, 127, .08)));
+  --rd-fg: var(--text-primary, var(--text, var(--heading, #111111)));
+  --rd-dim: var(--rd-fg);
+  --rd-line: var(--border-color, var(--border, var(--line, rgba(127, 127, 127, .2))));
+  --rd-radius: 18px;
+}
+/* Softer text is the theme's own text colour thinned out, and the small label is the accent pulled
+   towards the text colour, so both keep enough contrast in every palette of every theme. */
+.rd-section { --rd-label: var(--rd-fg); }
+@supports (color: color-mix(in srgb, red 50%, transparent)) {
+  .rd-section {
+    --rd-dim: color-mix(in srgb, var(--rd-fg) 80%, transparent);
+    --rd-label: color-mix(in srgb, var(--rd-accent) 70%, var(--rd-fg));
+  }
+}
+
+/* ===========================
+   Book cover
+   =========================== */
+.bk {
+  --bk-bg: #1f2937;
+  --bk-fg: #f8fafc;
+  --bk-mark: currentColor;
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  container-type: inline-size;
+  border-radius: 2px 4px 4px 2px;
+  background: var(--bk-bg);
+  color: var(--bk-fg);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .2), 0 12px 24px -14px rgba(0, 0, 0, .55);
+  text-align: left;
+  /* The title and author are also written beside the cover, so a copied selection should not repeat them */
+  -webkit-user-select: none;
+  user-select: none;
+}
+/* The drawn cover: title at the top, author at the foot. Sizes follow the cover's own width. */
+.bk__face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6cqw;
+  padding: 12cqw 9cqw 10cqw 14cqw;
+}
+.bk__title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+  overflow: hidden;
+  font-size: clamp(.5rem, 12cqw, 1.7rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  overflow-wrap: anywhere;
+}
+.bk__author {
+  padding-top: 5cqw;
+  border-top: max(1px, 1.2cqw) solid var(--bk-mark);
+  font-size: clamp(.42rem, 6.2cqw, .82rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+/* On a small cover only the title is drawn */
+@container (max-width: 84px) {
+  .bk__author { display: none; }
+}
+/* The real cover. If it never arrives, nothing is painted and the drawn cover stays in view. */
+.bk__img {
+  position: absolute;
+  inset: 0;
+  background: var(--bk-img) center / cover no-repeat;
+}
+.rd-all .bk__img { background-image: var(--bk-img-s); }
+/* With JavaScript running, the shelf's pictures wait until the shelf is near the screen
+   (reading.js adds .is-near), so nothing is fetched from Open Library before then. */
+@media (scripting: enabled) {
+  [data-reading-shelf]:not(.is-near) .bk__img { background-image: none; }
+}
+/* Spine shading and a fine edge, over both kinds of cover */
+.bk::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgba(0, 0, 0, .24) 0, rgba(0, 0, 0, 0) 3.5%, rgba(255, 255, 255, .18) 5%, rgba(255, 255, 255, 0) 9.5%);
+  box-shadow: inset 0 0 0 1px rgba(127, 127, 127, .28);
+  pointer-events: none;
+}
+
+/* ===========================
+   The section, as the older themes show it
+   =========================== */
+.rd-section {
+  position: relative;
+  z-index: 3;
+  padding: clamp(5rem, 8vw, 8rem) 1.5rem;
+  background: var(--rd-bg);
+  color: var(--rd-fg);
+}
+.rd-wrap {
+  width: min(1160px, 100%);
+  margin: 0 auto;
+}
+.rd-header {
+  max-width: 830px;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+.rd-kicker {
+  margin: 0 0 .85rem;
+  color: var(--rd-label);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.rd-title {
+  margin: 0;
+  color: var(--rd-fg);
+  font: inherit;
+  font-size: clamp(2rem, 4.8vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -.035em;
+  line-height: 1.08;
+}
+.rd-lead {
+  max-width: 760px;
+  margin: 1.25rem 0 0;
+  color: var(--rd-dim);
+  font-size: clamp(1rem, 1.4vw, 1.12rem);
+  line-height: 1.8;
+}
+.rd-shelf {
+  display: grid;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.rd-book {
+  display: grid;
+  grid-template-columns: clamp(84px, 11vw, 116px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1rem, 2.4vw, 1.6rem);
+  padding: clamp(1.25rem, 2.6vw, 1.75rem);
+  border: 1px solid var(--rd-line);
+  border-radius: var(--rd-radius);
+  background: var(--rd-card);
+}
+.rd-book .bk,
+.rd-section .rd-row .bk {
+  --bk-bg: var(--rd-fg);
+  --bk-fg: var(--rd-bg);
+  --bk-mark: var(--rd-accent);
+}
+.rd-book:nth-child(even) .bk,
+.rd-section .rd-row:nth-child(even) .bk {
+  --bk-bg: var(--rd-bg-2);
+  --bk-fg: var(--rd-fg);
+}
+.rd-book__topic {
+  margin: 0 0 .5rem;
+  color: var(--rd-dim);
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.rd-book__title {
+  margin: 0;
+  color: var(--rd-fg);
+  font: inherit;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.rd-book__author {
+  margin: .3rem 0 0;
+  color: var(--rd-fg);
+  font-size: .92rem;
+  line-height: 1.4;
+}
+.rd-book__line {
+  margin: .8rem 0 0;
+  color: var(--rd-dim);
+  font-size: .94rem;
+  line-height: 1.7;
+}
+.rd-book__title a,
+.rd-row__title a,
+.rd-credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.rd-book__title a:hover,
+.rd-row__title a:hover,
+.rd-credit a:hover { text-decoration-thickness: 2px; }
+.rd-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .9rem 1.5rem;
+  margin-top: 1.5rem;
+}
+.rd-more {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .4em;
+  padding: .7rem 1.25rem;
+  border: 1px solid var(--rd-accent);
+  border-radius: 999px;
+  color: var(--rd-fg);
+  font-size: .95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+.rd-more:hover { background: var(--rd-card); }
+.rd-more:focus-visible,
+.rd-all__close:focus-visible,
+.rd-all__body:focus-visible {
+  outline: 2px solid var(--rd-accent);
+  outline-offset: 2px;
+}
+.rd-credit {
+  margin: 0;
+  color: var(--rd-dim);
+  font-size: .8rem;
+  line-height: 1.5;
+}
+
+/* ===========================
+   The full collection (dialog)
+   =========================== */
+.rd-all {
+  width: min(1040px, calc(100% - 28px));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--rd-line);
+  border-radius: var(--rd-radius, 18px);
+  background: var(--rd-bg);
+  color: var(--rd-fg);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
+  overflow: hidden;
+  text-align: left;
+}
+/* The panel itself never needs a focus ring: focus goes to the Close button inside it. */
+.rd-all:focus-visible { outline: none; }
+.rd-all::backdrop {
+  background: rgba(6, 8, 12, .62);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+.rd-all__panel {
+  display: flex;
+  flex-direction: column;
+  max-height: min(86vh, 920px);
+}
+@supports (height: 1dvh) {
+  .rd-all__panel { max-height: min(86dvh, 920px); }
+}
+.rd-all__head {
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(1.1rem, 2.4vw, 1.75rem) clamp(1.1rem, 3vw, 2rem);
+  border-bottom: 1px solid var(--rd-line);
+}
+.rd-all__count {
+  margin: 0 0 .35rem;
+  color: var(--rd-dim);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.rd-all__title {
+  margin: 0;
+  color: var(--rd-fg);
+  font: inherit;
+  font-size: clamp(1.5rem, 3.2vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -.03em;
+  line-height: 1.1;
+}
+.rd-all__close {
+  flex: none;
+  padding: .55rem .95rem;
+  border: 1px solid var(--rd-line);
+  border-radius: 999px;
+  color: var(--rd-fg);
+  font-size: .85rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+.rd-all__close:hover { border-color: var(--rd-accent); }
+.rd-all__body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 clamp(1.1rem, 3vw, 2rem) clamp(1.25rem, 3vw, 2rem);
+}
+.rd-all__topic {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: baseline;
+  gap: .6rem;
+  margin: 0;
+  padding: 1.1rem 0 .7rem;
+  border-bottom: 1px solid var(--rd-line);
+  background: var(--rd-bg);
+  color: var(--rd-fg);
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.rd-all__topic span {
+  color: var(--rd-dim);
+  font-size: .78rem;
+  font-weight: 600;
+}
+.rd-all__list {
+  display: grid;
+  list-style: none;
+  margin: 0;
+  padding: 1rem 0 .5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem clamp(1.25rem, 3vw, 2.25rem);
+}
+.rd-row {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  align-items: start;
+  gap: .95rem;
+}
+.rd-row__title {
+  margin: 0;
+  color: var(--rd-fg);
+  font-weight: 700;
+  line-height: 1.3;
+}
+.rd-row__author {
+  margin: .15rem 0 0;
+  color: var(--rd-dim);
+  font-size: .88rem;
+  line-height: 1.4;
+}
+.rd-row__line {
+  margin: .4rem 0 0;
+  color: var(--rd-dim);
+  font-size: .9rem;
+  line-height: 1.55;
+}
+.rd-all .rd-credit { padding-top: 1.1rem; border-top: 1px solid var(--rd-line); margin-top: .6rem; }
+
+/* Without JavaScript the "full collection" link points at #reading-all, and the list opens in place.
+   With it, reading.js marks the page (.rd-js) and the list is only ever shown as a dialog. */
+.rd-all:target:not([open]) {
+  display: block;
+  position: static;
+  width: auto;
+  margin: 2rem 0 0;
+  box-shadow: none;
+}
+.rd-all:target:not([open]) .rd-all__panel { max-height: none; }
+.rd-all:target:not([open]) .rd-all__body { overflow: visible; }
+.rd-all:target:not([open]) .rd-all__topic { position: static; }
+.rd-js .rd-all:target:not([open]) { display: none; }
+
+@media (max-width: 760px) {
+  .rd-section { padding-inline: 1.1rem; }
+  .rd-shelf { grid-template-columns: 1fr; }
+  .rd-all__list { grid-template-columns: 1fr; }
+  .rd-all__panel { max-height: 92vh; }
+}
+/* Phones: the cover sits beside the title, and the note runs the full width underneath */
+@media (max-width: 560px) {
+  .rd-book { grid-template-columns: 72px minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; gap: 0 1rem; }
+  .rd-book__text { display: contents; }
+  .rd-book .bk { grid-row: 1 / span 3; align-self: start; }
+  .rd-book__topic, .rd-book__title, .rd-book__author { grid-column: 2; }
+  .rd-book__author { align-self: start; }
+  .rd-book__line { grid-column: 1 / -1; margin-top: 1rem; }
+}
+@supports (height: 1dvh) {
+  @media (max-width: 760px) {
+    .rd-all__panel { max-height: 92dvh; }
+  }
+}
+@media print {
+  .rd-more { display: none; }
+}

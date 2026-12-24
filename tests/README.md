@@ -20,7 +20,7 @@ npm test
 ```
 
 That builds the site, serves it on a spare port for the length of the run, runs every test and prints a
-summary. It ends with `all 8 test files pass`, or names the files that failed. A full run takes about four
+summary. It ends with `all 10 test runs pass`, or names the ones that failed. A full run takes about ten
 minutes.
 
 | To do this | Run this (inside `tests/`) |
@@ -28,6 +28,7 @@ minutes.
 | Run only some tests | `node run-all.js site_test axe` |
 | Test a preview that is already running | `BASE=http://127.0.0.1:8765 npm test` (in PowerShell: `$env:BASE = 'http://127.0.0.1:8765'; npm test`) |
 | Use Edge instead of Chrome | set `BROWSER_CHANNEL=msedge` the same way |
+| Run everything with every book cover failing to load | set `COVERS=missing` the same way |
 
 Screenshots taken during a run go to `tests/output/`, which git ignores.
 
@@ -43,15 +44,26 @@ Screenshots taken during a run go to `tests/output/`, which git ignores.
 | `axe.js` | Accessibility scan (axe-core, WCAG 2.1 A and AA) of the home page in each palette |
 | `sv_checks.js` | The Systems View theme: accessibility in light and dark, nine widths, its controls, JavaScript off |
 | `palette_test.js` | The quick-jump palette on every theme |
+| `reading_test.js` | The Reading section on all seven pages at two sizes: the shelf matches the content file, covers are asked for only when the shelf is near, the drawn cover shows when a picture is missing. On a long test list: featured books, the full-collection dialog, topic groups, keyboard and JavaScript off |
+
+`npm test` runs `reading_test.js` twice, once with every cover loading and once with every cover failing
+(`reading_test_no_covers` in the summary).
 
 ## Rules the tests keep
 
 - The analytics beacon is blocked in every run, so tests never count as visits. `helpers.js` does this for
   every page a test opens: open pages through its `newPage()`.
-- Tests only read the site. They write nothing outside `tests/output/` and delete nothing.
+- Open Library is never called. `helpers.js` answers every book-cover request itself: with a magenta stand-in
+  picture, or with "not found" when `COVERS=missing`.
+- Tests only read the site and delete nothing. They write screenshots and a long test reading list to
+  `tests/output/`. `run-all.js` also builds a copy of the site from that test list into the system temp folder
+  (`site-tests-reading-many`), because the full-collection dialog needs more books than the shelf holds. The real
+  content file and `dist/` are not changed by it.
 
 ## When the site changes
 
 - A band added to or removed from the home page: update the `SECTIONS` list at the top of `interact.js`.
+- Books added, removed or featured: nothing to update. The reading test works out what the shelf should show
+  from `content/site.json`.
 - A theme added or retired: update `PAGES` in `helpers.js`.
 - A new Executive Brief colour pair: add it to the list in `contrast.js`.

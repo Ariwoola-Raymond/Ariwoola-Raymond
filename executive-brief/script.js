@@ -181,7 +181,7 @@
       var kicker = $('.pce-kicker', section);
       if (kicker) kicker.setAttribute('data-num', num);
     });
-    if (idxMax) idxMax.textContent = String(Math.min(sections.length, 9));
+    if (idxMax) idxMax.textContent = String(sections.length);
 
     /* ----- Build every index list from that one source ----- */
     function makeItem(section, i, withBlurb) {
@@ -238,9 +238,33 @@
         indexBtn.setAttribute('aria-expanded', 'false');
       };
 
+      /* Typing a section's number jumps to it. With ten or more sections a "1"
+         may be the start of "10" or "11", so it waits a moment for a second digit. */
+      var fullList = $('[data-index-list="full"]', dialog);
+      var typed = '';
+      var typedTimer = null;
+      var markTyped = function (n) {
+        if (!fullList) return;
+        $$('li', fullList).forEach(function (li, i) { li.classList.toggle('is-typed', i === n - 1); });
+      };
+      var clearTyped = function () {
+        window.clearTimeout(typedTimer);
+        typedTimer = null;
+        typed = '';
+        markTyped(0);
+      };
+      var jumpTyped = function () {
+        var n = parseInt(typed, 10);
+        clearTyped();
+        if (n >= 1 && n <= sections.length) {
+          closeIndex();
+          goTo(sections[n - 1]);
+        }
+      };
+
       indexBtn.addEventListener('click', openIndex);
       if (indexClose) indexClose.addEventListener('click', closeIndex);
-      dialog.addEventListener('close', function () { indexBtn.setAttribute('aria-expanded', 'false'); });
+      dialog.addEventListener('close', function () { indexBtn.setAttribute('aria-expanded', 'false'); clearTyped(); });
 
       dialog.addEventListener('click', function (e) {
         var link = e.target.closest ? e.target.closest('a[href^="#"]') : null;
@@ -256,11 +280,17 @@
         // Keep the projects launcher shortcut from opening underneath the dialog.
         if (e.shiftKey && (e.key === 'P' || e.key === 'p')) { e.stopPropagation(); return; }
         if (e.ctrlKey || e.metaKey || e.altKey) return;
-        var n = parseInt(e.key, 10);
-        if (n >= 1 && n <= sections.length) {
-          e.preventDefault();
-          closeIndex();
-          goTo(sections[n - 1]);
+        if (!/^[0-9]$/.test(e.key)) return;
+        e.preventDefault();
+        window.clearTimeout(typedTimer);
+        typed += e.key;
+        var n = parseInt(typed, 10);
+        var mayGrow = typed.length < String(sections.length).length && n >= 1 && n * 10 <= sections.length;
+        if (mayGrow) {
+          markTyped(n);
+          typedTimer = window.setTimeout(jumpTyped, 700);
+        } else {
+          jumpTyped();
         }
       });
     }

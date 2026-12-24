@@ -1,19 +1,29 @@
 /* =====================================================================
    Shared set-up for the site's browser tests.
 
-   Every test opens its pages through newPage(), so one rule holds in
-   every run: the analytics beacon is never sent.
+   Every test opens its pages through newPage(), so two rules hold in
+   every run:
+     - the analytics beacon is never sent;
+     - book covers are never fetched from Open Library. Each cover
+       request is answered here instead: with a small magenta picture
+       (COVERS=ok, the default) or with "404 not found", which is what
+       Open Library sends for a cover it does not have (COVERS=missing).
 
    Settings (environment variables):
      BASE             where the built site is served   default http://127.0.0.1:8765
+     BASE_MANY        where the long-list test build is served (run-all.js sets it)
+     COVERS           ok or missing                    default ok
      OUT              folder for screenshots           default tests/output
      BROWSER_CHANNEL  installed browser to drive       default chrome (msedge also works)
    ===================================================================== */
 const fs = require('fs');
 const path = require('path');
+const zlib = require('zlib');
 const { chromium } = require('playwright-core');
 
 const BASE = (process.env.BASE || 'http://127.0.0.1:8765').replace(/\/+$/, '');
+const BASE_MANY = (process.env.BASE_MANY || '').replace(/\/+$/, '');
+const COVERS = process.env.COVERS === 'missing' ? 'missing' : 'ok';
 const OUT = path.resolve(process.env.OUT || path.join(__dirname, 'output'));
 const ROOT = path.resolve(__dirname, '..');
 fs.mkdirSync(OUT, { recursive: true });
@@ -35,10 +45,54 @@ const axeSource = () => fs.readFileSync(require.resolve('axe-core/axe.min.js'), 
 
 const launch = () => chromium.launch({ channel: process.env.BROWSER_CHANNEL || 'chrome', headless: true });
 
-/* Requests a test must never let through. */
-async function guard(page) {
-  await page.route(/cloudflareinsights\.com/, (route) => route.abort());
+/* ----- A tiny PNG of one flat colour, made here so no picture file is kept in the repo ----- */
+const CRC_TABLE = Array.from({ length: 256 }, (_, n) => {
+  let c = n;
+  for (let k = 0; k < 8; k += 1) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+  return c >>> 0;
+});
+function crc32(buf) {
+  let c = 0xffffffff;
+  for (const byte of buf) c = CRC_TABLE[(c ^ byte) & 0xff] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
 }
+function pngChunk(type, data) {
+  const head = Buffer.alloc(8);
+  head.writeUInt32BE(data.length, 0);
+  head.write(type, 4, 'latin1');
+  const tail = Buffer.alloc(4);
+  tail.writeUInt32BE(crc32(Buffer.concat([head.subarray(4), data])), 0);
+  return Buffer.concat([head, data, tail]);
+}
+function flatPng([r, g, b], width = 4, height = 6) {
+  const header = Buffer.alloc(13);
+  header.writeUInt32BE(width, 0);
+  header.writeUInt32BE(height, 4);
+  header.set([8, 2, 0, 0, 0], 8);   // 8 bits a channel, RGB, no interlace
+  const row = Buffer.concat([Buffer.from([0]), Buffer.from(Array.from({ length: width }, () => [r, g, b]).flat())]);
+  const pixels = Buffer.concat(Array.from({ length: height }, () => row));
+  return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), pngChunk('IHDR', header), pngChunk('IDAT', zlib.deflateSync(pixels)), pngChunk('IEND', Buffer.alloc(0))]);
+}
+
+// The stand-in cover: a colour no theme uses, so a test can tell a loaded cover from a drawn one.
+const COVER_COLOUR = [255, 0, 255];
+const COVER_PNG = flatPng(COVER_COLOUR);
+const COVER_HOST = /^https:\/\/covers\.openlibrary\.org\//;
+
+/* Requests a test must never let through. Cover requests are recorded on the page: see coverRequests(). */
+async function guard(page) {
+  const seen = [];
+  page.__covers = seen;
+  await page.route(/cloudflareinsights\.com/, (route) => route.abort());
+  await page.route(COVER_HOST, (route) => {
+    seen.push(route.request().url());
+    return COVERS === 'missing'
+      ? route.fulfill({ status: 404, contentType: 'text/plain', body: 'not found' })
+      : route.fulfill({ status: 200, contentType: 'image/png', body: COVER_PNG });
+  });
+}
+/* The cover addresses this page has asked for so far. */
+const coverRequests = (page) => page.__covers.slice();
 
 /* A new browser context with one guarded page in it. */
 async function newPage(browser, options = {}) {
@@ -47,6 +101,25 @@ async function newPage(browser, options = {}) {
   await guard(page);
   return { context, page };
 }
+
+/* The colour of one pixel on screen, as [r, g, b]. x and y are measured from the top left of the window. */
+async function pixelAt(page, x, y) {
+  const png = await page.screenshot({ clip: { x: Math.round(x), y: Math.round(y), width: 1, height: 1 } });
+  let at = 8;
+  let colourType = 2;
+  const data = [];
+  while (at < png.length) {
+    const length = png.readUInt32BE(at);
+    const type = png.toString('latin1', at + 4, at + 8);
+    if (type === 'IHDR') colourType = png[at + 8 + 9];
+    if (type === 'IDAT') data.push(png.subarray(at + 8, at + 8 + length));
+    at += 12 + length;
+  }
+  if (colourType !== 2 && colourType !== 6) throw new Error('pixelAt: unexpected screenshot format ' + colourType);
+  const raw = zlib.inflateSync(Buffer.concat(data));   // one filter byte, then the pixel
+  return [raw[1], raw[2], raw[3]];
+}
+const sameColour = (a, b) => a[0] === b[0] && a[1] === b[1] && a[2] === b[2];
 
 /* Collects pass/fail lines and sets the exit code, so a failing run fails the command. */
 function reporter(name) {
@@ -81,4 +154,7 @@ async function axeViolations(page, selector) {
   });
 }
 
-module.exports = { BASE, OUT, ROOT, PAGES, AXE_TAGS, launch, guard, newPage, reporter, axeViolations };
+module.exports = {
+  BASE, BASE_MANY, COVERS, OUT, ROOT, PAGES, AXE_TAGS, COVER_COLOUR, COVER_HOST,
+  launch, guard, newPage, coverRequests, pixelAt, sameColour, reporter, axeViolations,
+};
