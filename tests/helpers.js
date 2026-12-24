@@ -15,11 +15,18 @@
      COVERS           ok or missing                    default ok
      OUT              folder for screenshots           default tests/output
      BROWSER_CHANNEL  installed browser to drive       default chrome (msedge also works)
+     BROWSER_ENGINE   chromium, firefox or webkit      default chromium. webkit is the engine
+                      behind Safari. firefox and webkit use Playwright's own builds, which
+                      must already be installed for the Playwright version in use.
+     PLAYWRIGHT_PKG   folder of another playwright-core package to use instead of the one
+                      installed here, for when its firefox and webkit builds are the ones
+                      on this machine.
    ===================================================================== */
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
-const { chromium } = require('playwright-core');
+const playwright = require(process.env.PLAYWRIGHT_PKG || 'playwright-core');
+const ENGINE = ['firefox', 'webkit'].includes(process.env.BROWSER_ENGINE) ? process.env.BROWSER_ENGINE : 'chromium';
 
 const BASE = (process.env.BASE || 'http://127.0.0.1:8765').replace(/\/+$/, '');
 const BASE_MANY = (process.env.BASE_MANY || '').replace(/\/+$/, '');
@@ -43,7 +50,9 @@ const PAGES = [
 const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'];
 const axeSource = () => fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 
-const launch = () => chromium.launch({ channel: process.env.BROWSER_CHANNEL || 'chrome', headless: true });
+const launch = () => (ENGINE === 'chromium'
+  ? playwright.chromium.launch({ channel: process.env.BROWSER_CHANNEL || 'chrome', headless: true })
+  : playwright[ENGINE].launch({ headless: true }));
 
 /* ----- A tiny PNG of one flat colour, made here so no picture file is kept in the repo ----- */
 const CRC_TABLE = Array.from({ length: 256 }, (_, n) => {
@@ -83,6 +92,13 @@ const COVER_HOST = /^https:\/\/covers\.openlibrary\.org\//;
 async function guard(page) {
   const seen = [];
   page.__covers = seen;
+  // Anything the page's Content Security Policy refuses is recorded, so a test can report it.
+  await page.addInitScript(() => {
+    window.__blockedByPolicy = [];
+    document.addEventListener('securitypolicyviolation', (e) => {
+      window.__blockedByPolicy.push(`${e.effectiveDirective || e.violatedDirective}: ${e.blockedURI || 'inline'}`);
+    });
+  });
   await page.route(/cloudflareinsights\.com/, (route) => route.abort());
   await page.route(COVER_HOST, (route) => {
     seen.push(route.request().url());
@@ -96,6 +112,8 @@ const coverRequests = (page) => page.__covers.slice();
 
 /* A new browser context with one guarded page in it. */
 async function newPage(browser, options = {}) {
+  // Firefox has no phone emulation switch; it still gets the phone-sized window and touch.
+  if (ENGINE === 'firefox' && 'isMobile' in options) { options = { ...options }; delete options.isMobile; }
   const context = await browser.newContext(options);
   const page = await context.newPage();
   await guard(page);
@@ -119,7 +137,9 @@ async function pixelAt(page, x, y) {
   const raw = zlib.inflateSync(Buffer.concat(data));   // one filter byte, then the pixel
   return [raw[1], raw[2], raw[3]];
 }
-const sameColour = (a, b) => a[0] === b[0] && a[1] === b[1] && a[2] === b[2];
+// Browsers differ by a few levels in how they paint the same picture, and a fade may be a frame from done,
+// so "the same colour" allows a little slack. The stand-in cover is pure magenta, far from any drawn cover.
+const sameColour = (a, b, slack = 12) => Math.abs(a[0] - b[0]) <= slack && Math.abs(a[1] - b[1]) <= slack && Math.abs(a[2] - b[2]) <= slack;
 
 /* Collects pass/fail lines and sets the exit code, so a failing run fails the command. */
 function reporter(name) {

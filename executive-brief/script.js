@@ -232,9 +232,18 @@
         if (canModal) dialog.showModal(); else dialog.setAttribute('open', '');
         indexBtn.setAttribute('aria-expanded', 'true');
       };
+      /* True while the index is closing because a section was chosen. Any other close
+         hands focus back to the button: Safari does not focus a button that was
+         clicked, so the browser on its own has nowhere to return focus to. */
+      var jumping = false;
+      var afterClose = function () {
+        indexBtn.setAttribute('aria-expanded', 'false');
+        if (!jumping) indexBtn.focus();
+        jumping = false;
+      };
       var closeIndex = function () {
         if (!dialog.open) return;
-        if (canModal) dialog.close(); else dialog.removeAttribute('open');
+        if (canModal) dialog.close(); else { dialog.removeAttribute('open'); afterClose(); }
         indexBtn.setAttribute('aria-expanded', 'false');
       };
 
@@ -257,6 +266,7 @@
         var n = parseInt(typed, 10);
         clearTyped();
         if (n >= 1 && n <= sections.length) {
+          jumping = true;
           closeIndex();
           goTo(sections[n - 1]);
         }
@@ -264,7 +274,7 @@
 
       indexBtn.addEventListener('click', openIndex);
       if (indexClose) indexClose.addEventListener('click', closeIndex);
-      dialog.addEventListener('close', function () { indexBtn.setAttribute('aria-expanded', 'false'); clearTyped(); });
+      dialog.addEventListener('close', function () { clearTyped(); afterClose(); });
 
       dialog.addEventListener('click', function (e) {
         var link = e.target.closest ? e.target.closest('a[href^="#"]') : null;
@@ -272,6 +282,7 @@
         var target = doc.getElementById(link.getAttribute('href').slice(1));
         if (!target) return;
         e.preventDefault();
+        jumping = true;
         closeIndex();
         goTo(target);
       });

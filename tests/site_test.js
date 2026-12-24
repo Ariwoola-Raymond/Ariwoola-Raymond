@@ -48,6 +48,8 @@ const books = readingPlan(JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 
           books: qa('#reading [data-reading-shelf] > li').length,
           contactHref: (q('#contact a[href*="linkedin"]') || {}).href || null,
           hiddenText,
+          policy: (q('meta[http-equiv="Content-Security-Policy"]') || {}).content || '',
+          blocked: (window.__blockedByPolicy || []).slice(0, 6),
         };
       });
       await page.evaluate(() => { const e = document.getElementById('experience'); window.scrollTo(0, e.getBoundingClientRect().top + window.scrollY - 70); });
@@ -71,6 +73,8 @@ const books = readingPlan(JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 
       if (info.books !== books) problems.push(`Reading shelf shows ${info.books} book(s), expected ${books}`);
       if (!info.contactHref) problems.push('no LinkedIn contact link');
       if (info.hiddenText) problems.push('still-hidden text blocks: ' + info.hiddenText);
+      if (!/script-src 'self' 'sha256-/.test(info.policy) || !/object-src 'none'/.test(info.policy)) problems.push('the page carries no Content Security Policy');
+      if (info.blocked.length) problems.push('the security policy blocked something the page needs: ' + JSON.stringify(info.blocked));
       // The four older themes count their headline figures up on screen; the final values must match the content file.
       if (!['home', 'executive-brief', 'systems-view'].includes(name) && info.counters.join('|') !== '10+|10,000+|100+|240') problems.push('counters ' + info.counters.join('|'));
       t.check(!problems.length, `${name.padEnd(19)} ${tag}  themes:${info.themeLinks.join(' ')}  img:${info.img.join(',')}`, problems.join('\n       '));

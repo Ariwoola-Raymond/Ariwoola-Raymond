@@ -24,6 +24,7 @@
    ===================================================================== */
 
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, copyFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname, join, resolve, sep, extname, relative, isAbsolute, parse as parsePath } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'node:http';
@@ -490,6 +491,44 @@ function copyDir(from, to, skip = []) {
   return n;
 }
 
+/* ---------- Content Security Policy ----------
+   Every page carries a policy that tells the browser what it may load and run:
+   the site's own files, the web fonts, book covers from Open Library (which hands
+   them on from the Internet Archive) and the Cloudflare analytics script. A page's
+   own inline script is allowed by its fingerprint, worked out here from the built
+   page, so a script that was not written into the page cannot run.
+   GitHub Pages cannot send the policy as a header, so it goes in a meta tag right
+   after the charset: a policy only governs what comes after it.
+   To let pages load something from a new place, add its address to the right line. */
+function securityPolicy(html) {
+  const prints = new Set();
+  for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+    const [, attrs, body] = m;
+    if (/\bsrc\s*=/i.test(attrs) || /type\s*=\s*["']?application\/(ld\+)?json/i.test(attrs) || !body.trim()) continue;
+    // A browser reads every line end as a plain line feed before it checks a fingerprint.
+    prints.add(`'sha256-${createHash('sha256').update(body.replace(/\r\n?/g, '\n'), 'utf8').digest('base64')}'`);
+  }
+  return [
+    "default-src 'self'",
+    ["script-src 'self'", ...prints, 'https://static.cloudflareinsights.com'].join(' '),
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src 'self' https://fonts.gstatic.com",
+    "img-src 'self' data: https://covers.openlibrary.org https://archive.org https://*.archive.org",
+    "connect-src 'self' https://cloudflareinsights.com https://*.cloudflareinsights.com",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'none'",
+  ].join('; ');
+}
+function withSecurityPolicy(html, name) {
+  const found = /<meta\s+charset=[^>]*>/i.exec(html);
+  if (!found) throw new Error(`${name}: no <meta charset> tag to put the security policy after.`);
+  const end = found.index + found[0].length;
+  const indent = (/[ \t]*$/.exec(html.slice(0, found.index)) || [''])[0];
+  const newline = html.includes('\r\n') ? '\r\n' : '\n';
+  return `${html.slice(0, end)}${newline}${indent}<meta http-equiv="Content-Security-Policy" content="${securityPolicy(html)}">${html.slice(end)}`;
+}
+
 function build() {
   checkOut();
   const report = [];
@@ -497,13 +536,13 @@ function build() {
     const dir = join(ROOT, theme.slug);
     const file = join(dir, 'index.html');
     const tree = parse(readFileSync(file, 'utf8'), `${theme.slug}/index.html`);
-    write(join(OUT, theme.slug, 'index.html'), render(tree.children, rootCtx(pageData(theme, false)), `${theme.slug}/index.html`));
+    write(join(OUT, theme.slug, 'index.html'), withSecurityPolicy(render(tree.children, rootCtx(pageData(theme, false)), `${theme.slug}/index.html`), `${theme.slug}/index.html`));
     copyDir(dir, join(OUT, theme.slug), ['index.html']);
     report.push(`/${theme.slug}/`);
 
     // The default theme is also the home page, served straight from the site root.
     if (theme.slug === site.defaultTheme) {
-      write(join(OUT, 'index.html'), render(tree.children, rootCtx(pageData(theme, true)), `${theme.slug}/index.html (home)`));
+      write(join(OUT, 'index.html'), withSecurityPolicy(render(tree.children, rootCtx(pageData(theme, true)), `${theme.slug}/index.html (home)`), 'index.html (home)'));
       report.unshift('/ (home: ' + theme.name + ')');
     }
   }
@@ -511,7 +550,7 @@ function build() {
   for (const extra of site.pages || []) {
     const file = join(ROOT, extra.slug, 'index.html');
     const tree = parse(readFileSync(file, 'utf8'), `${extra.slug}/index.html`);
-    write(join(OUT, extra.slug, 'index.html'), render(tree.children, rootCtx(pageData({ slug: extra.slug, name: extra.name }, false)), `${extra.slug}/index.html`));
+    write(join(OUT, extra.slug, 'index.html'), withSecurityPolicy(render(tree.children, rootCtx(pageData({ slug: extra.slug, name: extra.name }, false)), `${extra.slug}/index.html`), `${extra.slug}/index.html`));
     copyDir(join(ROOT, extra.slug), join(OUT, extra.slug), ['index.html']);
     report.push(`/${extra.slug}/`);
   }

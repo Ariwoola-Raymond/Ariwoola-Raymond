@@ -28,9 +28,18 @@ minutes.
 | Run only some tests | `node run-all.js site_test axe` |
 | Test a preview that is already running | `BASE=http://127.0.0.1:8765 npm test` (in PowerShell: `$env:BASE = 'http://127.0.0.1:8765'; npm test`) |
 | Use Edge instead of Chrome | set `BROWSER_CHANNEL=msedge` the same way |
+| Test in Safari's engine or in Firefox | set `BROWSER_ENGINE=webkit` or `BROWSER_ENGINE=firefox` the same way (see below) |
 | Run everything with every book cover failing to load | set `COVERS=missing` the same way |
 
 Screenshots taken during a run go to `tests/output/`, which git ignores.
+
+### Safari's engine and Firefox
+
+Chrome is driven as installed. For the other two, Playwright uses its own browser builds, and they must match
+the Playwright version in use. Either install them once with `npx playwright install webkit firefox`, or set
+`PLAYWRIGHT_PKG` to the folder of another `playwright-core` package on this machine whose builds are already
+installed. WebKit is the engine behind Safari; it is a close stand-in, not Safari itself, so check the site on
+a real iPhone before relying on it.
 
 ## What each test covers
 

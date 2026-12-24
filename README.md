@@ -33,6 +33,19 @@ Notes:
 - `--out` only accepts a folder outside the project that is new, empty or was made by an earlier `--out` build,
   so a build can never write over other work. The build never deletes anything.
 
+## The security policy
+
+Every built page carries a Content Security Policy: a list, in a `<meta>` tag at the top of the page, of the
+places the browser may load things from. Anything else is refused, so a script that was not written into the
+page cannot run. `securityPolicy()` in `build.mjs` writes it.
+
+- Allowed today: the site's own files, Google Fonts, book covers from Open Library (which passes them on from
+  the Internet Archive) and the Cloudflare analytics script.
+- To load something from a new place, such as another font or an embed, add its address to the matching line
+  in `securityPolicy()`. Until you do, the browser will block it and `tests/site_test.js` will say so.
+- A page's own inline `<script>` is allowed by a fingerprint the build works out, so editing one needs no
+  other change. An inline handler such as `onclick="..."` will not run: attach handlers in a script file.
+
 ## The reading list
 
 `reading.books` in `content/site.json` is the whole collection, in the order the full list shows it.
