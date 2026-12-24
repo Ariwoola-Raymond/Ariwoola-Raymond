@@ -402,6 +402,9 @@
           <p class="sec__note">{{contact.lead}}</p>
           <div class="contact__cta">
             <a class="btn btn--solid" href="{{person.linkedin.url}}" target="_blank" rel="noopener noreferrer">Message me on LinkedIn <span aria-hidden="true">↗</span></a>
+{{#if contact.cv}}
+            <a class="btn btn--line" href="{{contact.cv.href}}" download data-cv-link>{{contact.cv.label}} <span aria-hidden="true">↓</span></a>
+{{/if}}
           </div>
         </header>
 

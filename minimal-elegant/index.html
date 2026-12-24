@@ -268,7 +268,12 @@
           {{contact.lead}}
         </p>
 
-        <a href="{{person.linkedin.url}}" target="_blank" rel="noopener noreferrer" class="btn btn--pill reveal d4">Message me on LinkedIn</a>
+        <div class="contact__actions reveal d4">
+          <a href="{{person.linkedin.url}}" target="_blank" rel="noopener noreferrer" class="btn btn--pill">Message me on LinkedIn</a>
+{{#if contact.cv}}
+          <a href="{{contact.cv.href}}" download data-cv-link class="btn btn--text">{{contact.cv.label}}</a>
+{{/if}}
+        </div>
       </div>
     </div>
   </section>

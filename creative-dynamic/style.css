@@ -1292,6 +1292,10 @@ section { overflow-x: clip; }
   margin-top: 8px;
   width: min(100%, 32rem);
   text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 14px;
 }
 
 /* ===========================

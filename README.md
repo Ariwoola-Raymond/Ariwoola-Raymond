@@ -18,6 +18,7 @@ from the content file, so change a figure in both places.
 | Preview the site | `node build.mjs --serve` then open <http://127.0.0.1:8765> |
 | Add or retire a theme, or pick the home page theme | Edit `site.themes` and `site.defaultTheme` in `content/site.json` |
 | Update the CV PDF | `node build.mjs --resume`, then run the Chrome command it prints |
+| Rename or remove the CV download button | Edit or delete `contact.cv` in `content/site.json` |
 | Check the site still works | `cd tests`, `npm install` (first time only), `npm test`. Details in `tests/README.md` |
 | Add, remove or feature a book | Edit `reading.books` in `content/site.json`. See "The reading list" below |
 | Try out content without touching the real file or `dist/` | `node build.mjs --content my-test.json --out ../site-preview --serve` |

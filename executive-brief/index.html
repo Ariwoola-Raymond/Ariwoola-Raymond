@@ -679,6 +679,9 @@
           <p class="contact__lead" data-reveal>{{contact.lead}}</p>
           <div class="contact__cta" data-reveal>
             <a class="btn btn--signal" href="{{person.linkedin.url}}" target="_blank" rel="noopener noreferrer">Message me on LinkedIn <span aria-hidden="true">↗</span></a>
+{{#if contact.cv}}
+            <a class="btn btn--ghost" href="{{contact.cv.href}}" download data-cv-link>{{contact.cv.label}} <span aria-hidden="true">↓</span></a>
+{{/if}}
           </div>
         </div>
 

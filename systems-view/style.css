@@ -471,7 +471,7 @@ h1, h2, h3 { color: var(--ink); font-family: var(--display); }
 
 .contact { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: end; gap: 32px clamp(28px, 6vw, 88px); }
 .contact .sec__head { margin-bottom: 0; }
-.contact__cta { margin-top: 12px; }
+.contact__cta { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 10px 12px; }
 .contact__cta p { color: var(--muted); }
 .endpoints { border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); overflow: hidden; }
 .endpoints li + li { border-top: 1px solid var(--line); }

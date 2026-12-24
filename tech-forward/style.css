@@ -397,6 +397,11 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   color: var(--accent);
 }
 
+/* The two actions in the Contact section. The second one uses the body text colour, which is readable in every palette. */
+.contact__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+.contact__actions .btn--ghost { color: var(--text); }
+.contact__actions .btn--ghost:hover { color: var(--accent); }
+
 .btn--ghost:hover::after {
   transform: translateX(4px);
 }

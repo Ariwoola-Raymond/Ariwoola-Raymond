@@ -11,7 +11,7 @@
       { "slug": "systems-view", "name": "Systems View" }
     ],
     "pages": [],
-    "unpublishedAssets": []
+    "unpublishedAssets": ["resume-fab.js"]
   },
 
   "person": {
@@ -791,7 +791,8 @@
   },
 
   "contact": {
-    "lead": "I'm always open to collaborations and meaningful conversations about customer experience, digital transformation and AI."
+    "lead": "I'm always open to collaborations and meaningful conversations about customer experience, digital transformation and AI.",
+    "cv": { "label": "Download CV", "href": "/assets/Raymond-Ariwoola-Resume.pdf" }
   },
 
   "llms": {
@@ -805,8 +806,9 @@
   },
 
   "resume": {
-    "summary": "Strategic Technology & People Transformation Leader with 10+ years of experience driving enterprise-wide transformation across people enablement, knowledge management, learning & development, and purpose-led engagement. Proven track record in designing and executing frameworks that unify leadership, enhance organizational health, and translate strategy into meaningful employee experiences. Expert in learning strategy, digital transformation, and cultural innovation, leveraging analytics, technology, and human-centered design to foster inclusion, wellbeing, and performance. Recognized for building ecosystems that empower employees to connect, learn, and thrive while aligning talent strategies with organizational goals.",
+    "summary": "Technology & People Transformation Leader with 10+ years of experience across customer experience, digital transformation, knowledge management and learning. Currently leading customer experience, digital transformation and marketing technology at American Hospital Dubai, following 11 years at Emirates NBD delivering omni-channel transformation, knowledge platforms and adoption programs for 10,000+ employees. Focused on the practical side of enterprise AI: choosing the use cases worth funding, getting the knowledge and data underneath them right, and carrying teams through adoption. Experienced in bringing generative AI tools to front-line staff, and a hands-on builder of AI agents and local language models. Recognized for human-centered design, sound governance and measurable adoption.",
     "skills": [
+      {"lead": "Enterprise AI Strategy & Adoption", "text": "Shapes AI and digital roadmaps around customer and employee journeys, matches cloud and local models to the task, the data and the cost, and plans the change, training and measurement that turn a pilot into everyday use, with consent, privacy and human oversight designed in from the start."},
       {"lead": "Cross-Functional Collaboration & Stakeholder Engagement", "text": "Lead multi-disciplinary partnerships to proactively identify emerging business needs, ensuring user requirements are strategically integrated with organizational objectives."},
       {"lead": "Content Strategy & Digital Transformation", "text": "Champions digital transformation initiatives that align technology investments with long-term business goals, driving sustainable efficiency and cultural evolution."},
       {"lead": "Learning & Knowledge Management Leadership", "text": "Leads enterprise-wide learning and knowledge management initiatives, designing scalable blended learning programs that not only meet current regulatory and strategic imperatives but also anticipate future organizational needs."},
@@ -816,12 +818,15 @@
       {"lead": "Customer Experience & Service Excellence", "text": "Designs and implements strategic training programs that elevate customer service standards and accelerate system adoption across all channels. Leverages real-time feedback and performance metrics to inform continuous improvement cycles, ensuring a consistently superior customer experience aligned with business strategy."}
     ],
     "coreSkills": [
+      "Enterprise AI Strategy | Generative AI Adoption | AI Agents & Automation | RAG & Knowledge Systems | AI Governance & Responsible AI",
+      "Digital Transformation | MarTech Strategy | SEO & GEO | Customer Experience Design | Journey Mapping",
       "Knowledge Management Systems | Digital Learning Solutions | Blended Learning Programs",
       "Learning & Development Strategy | Instructional Design | Curriculum Development",
       "Program & Project Management (Agile, Waterfall) | Change Management | Stakeholder Engagement",
       "Training Facilitation | Learning Needs Analysis | KPI Tracking & Reporting",
       "Digital Platforms: SharePoint, ServiceNow, Sitecore CMS, Oracle Cloud (OCI)",
-      "Technical Skills: Python, JavaScript, Data Analysis, ITIL Practices"
+      "Technical Skills: Python, JavaScript, Data Analysis, LLMs (Cloud & Local), ITIL Practices",
+      "Hands-on Builds: self-hosted AI agents with a shared memory, local language models, small web apps"
     ],
     "competencies": [
       "Results-Oriented Leadership | Innovative Learning Design | Knowledge Sharing & Collaboration",

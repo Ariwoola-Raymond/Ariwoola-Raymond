@@ -107,6 +107,8 @@
     if (launcher) out.push({ group: 'More', label: 'Side projects', keywords: 'games builds launcher apps', run() { launcher.click(); } });
     const linkedin = document.querySelector('a[href*="linkedin.com/in/"]');
     if (linkedin) out.push({ group: 'More', label: 'Message me on LinkedIn', keywords: 'contact connect reach email', run() { window.open(linkedin.href, '_blank', 'noopener'); } });
+    const cv = document.querySelector('a[data-cv-link]');
+    if (cv) out.push({ group: 'More', label: 'Download CV (PDF)', keywords: 'resume curriculum vitae download pdf', run() { cv.click(); } });
     out.push({ group: 'More', label: 'This profile for AI assistants (llms.txt)', keywords: 'llm geo machine readable agents', run() { window.location.href = '/llms.txt'; } });
     out.push({ group: 'More', label: 'This profile in Markdown', keywords: 'md text plain', run() { window.location.href = '/index.md'; } });
     out.push({ group: 'More', label: 'This profile as data (JSON Resume)', keywords: 'json structured resume cv', run() { window.location.href = '/profile.json'; } });

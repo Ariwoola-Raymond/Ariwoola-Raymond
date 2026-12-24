@@ -427,6 +427,9 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
 .btn--text:hover { color: var(--text); }
 
+/* The two actions in the Contact section, side by side and centred; they stack when there is no room. */
+.contact__actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 24px; }
+
 .btn--text::after {
   content: '→';
   transition: transform 0.3s;

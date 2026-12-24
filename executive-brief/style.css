@@ -1382,7 +1382,7 @@ html:not(.js) .sit__panel + .sit__panel { border-top: 1px solid var(--rule); }
 .contact { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; gap: 48px clamp(36px, 7vw, 104px); }
 .contact__title { font-size: clamp(2.5rem, 1.5rem + 4.6vw, 5.6rem); line-height: .96; }
 .contact__lead { max-width: 50ch; margin-top: clamp(20px, 3vw, 32px); font-size: var(--step-1); line-height: 1.45; text-wrap: pretty; }
-.contact__cta { margin-top: clamp(24px, 3vw, 38px); }
+.contact__cta { margin-top: clamp(24px, 3vw, 38px); display: flex; flex-wrap: wrap; gap: 12px 14px; }
 .contact__cta p { color: var(--fg-3); }
 
 .channels { border-bottom: 1px solid var(--rule); }

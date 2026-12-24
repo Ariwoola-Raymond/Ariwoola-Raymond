@@ -307,6 +307,9 @@
         <div class="contact__cta-area reveal reveal--right">
           <p>Let's build something <em>meaningful</em> together.</p>
           <a href="{{person.linkedin.url}}" target="_blank" rel="noopener noreferrer" class="btn btn--primary">Connect on LinkedIn</a>
+{{#if contact.cv}}
+          <a href="{{contact.cv.href}}" download data-cv-link class="btn btn--outline">{{contact.cv.label}}</a>
+{{/if}}
         </div>
       </div>
     </div>
