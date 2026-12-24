@@ -1621,3 +1621,39 @@ html:not(.js) .sit__panel + .sit__panel { border-top: 1px solid var(--rule); }
   .sit__panel, .sit__panel[hidden] { display: flex !important; break-inside: avoid; }
   [data-reveal] { opacity: 1 !important; transform: none !important; }
 }
+
+/* ===========================
+   WINDOWS CONTRAST THEMES
+   A contrast theme replaces every colour on the page with the visitor's
+   own. Decoration that only works in the site's colours is left out, and
+   anything drawn with a background gets a colour the theme supplies.
+   =========================== */
+@media (forced-colors: active) {
+  /* The outline numerals would turn into solid blocks. */
+  .band[data-num]::before,
+  #people-experience::before { content: none; }
+
+  /* Changing the palette changes nothing while a contrast theme is on. */
+  .pal,
+  .idx__block--palette { display: none; }
+
+  /* Lines and bars that are drawn with a background colour. */
+  .idx-btn__bars i,
+  .ba__row i { background: CanvasText; forced-color-adjust: none; }
+  .ba__row--after i,
+  .hdr__bar i { background: Highlight; forced-color-adjust: none; }
+
+  /* The selected problem is marked by a tint and a thin bar, and both are gone. It takes the system's
+     selection colours instead, as a selected item does everywhere else in Windows. */
+  .sit__tab[aria-selected="true"] { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+  .sit__tab[aria-selected="true"] * { color: HighlightText; }
+  .sit__tab[aria-selected="true"]::before { background: HighlightText; }
+  .sit__tab[aria-selected="true"]:focus-visible { outline-color: HighlightText; }
+
+  /* The plus and minus on each role, drawn as borders so they take the same colour as the ring around them. */
+  .role__tog::before,
+  .role__tog::after { height: 0; border-top: 1.5px solid; background: none; }
+
+  /* The current theme in the index is marked by colour alone. */
+  .idx__block a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+}

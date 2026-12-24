@@ -433,3 +433,8 @@
 @media print {
   .rd-more { display: none; }
 }
+
+/* In a Windows contrast theme a drawn cover has no colour of its own: give it an edge. */
+@media (forced-colors: active) {
+  .bk { outline: 1px solid CanvasText; outline-offset: -1px; }
+}

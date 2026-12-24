@@ -1514,3 +1514,10 @@ section { overflow-x: clip; }
     padding: 20px;
   }
 }
+
+/* A Windows contrast theme replaces the page's colours with the visitor's own. The colour picker would be an
+   empty button that changes nothing, so it is left out. */
+@media (forced-colors: active) {
+  #themeToggle,
+  #themePalette { display: none; }
+}

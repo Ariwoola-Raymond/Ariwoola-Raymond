@@ -49,7 +49,7 @@ a real iPhone before relying on it.
 | `contrast.js` | Colour contrast of the four Executive Brief palettes, worked out from the stylesheet |
 | `site_test.js` | All seven pages at two sizes: no script errors, no failed requests, no sideways scrolling, six roles with the current one first, the shared sections, no email or phone links |
 | `interact.js` | The home page in use: section index, situation tabs, colour palettes, contact button, projects launcher |
-| `modes.js` | The home page with JavaScript off, with reduced motion, and at nine screen widths |
+| `modes.js` | The home page with JavaScript off, with reduced motion, and at nine screen widths. Then every theme in a Windows contrast theme, dark and light |
 | `axe.js` | Accessibility scan (axe-core, WCAG 2.1 A and AA) of the home page in each palette |
 | `sv_checks.js` | The Systems View theme: accessibility in light and dark, nine widths, its controls, JavaScript off |
 | `palette_test.js` | The quick-jump palette on every theme |

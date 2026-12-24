@@ -971,3 +971,10 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     align-items: center;
   }
 }
+
+/* A Windows contrast theme replaces the page's colours with the visitor's own. The colour picker would be an
+   empty button that changes nothing, so it is left out. */
+@media (forced-colors: active) {
+  #themeToggle,
+  #palette { display: none; }
+}

@@ -74,6 +74,21 @@ a design that was retired. The build writes it to `dist/404.html`, which GitHub 
 missing address; the local preview does the same. Its links are absolute because it can appear at any
 depth, and it lists the current themes from `content/site.json`.
 
+## Windows contrast themes
+
+Some visitors turn on a contrast theme in Windows, which replaces every colour on a page with a small set of
+their own. Each stylesheet ends with a block of rules for that case, under `@media (forced-colors: active)`:
+
+- The controls that change the site's colours are left out, and Quick jump stops offering them, because they
+  would change nothing the visitor could see.
+- Anything drawn with a background colour, such as a bar, a line or a plus sign, is given one of the system's
+  colours or drawn as a border. Background colours are the first thing a contrast theme removes.
+- Whatever is marked as chosen by a tint, such as the selected tab or the active row in Quick jump, takes the
+  system's selection colours.
+
+A new part that shows its shape or its state through a background colour alone needs a rule there too.
+`tests/modes.js` checks every theme in a dark and a light contrast theme.
+
 ## The reading list
 
 `reading.books` in `content/site.json` is the whole collection, in the order the full list shows it.

@@ -175,6 +175,6 @@ async function axeViolations(page, selector) {
 }
 
 module.exports = {
-  BASE, BASE_MANY, COVERS, OUT, ROOT, PAGES, AXE_TAGS, COVER_COLOUR, COVER_HOST,
+  BASE, BASE_MANY, COVERS, ENGINE, OUT, ROOT, PAGES, AXE_TAGS, COVER_COLOUR, COVER_HOST,
   launch, guard, newPage, coverRequests, pixelAt, sameColour, reporter, axeViolations,
 };

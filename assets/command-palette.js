@@ -10,6 +10,7 @@
                page's own nav link, else the section heading.
      Theme     the links in the footer theme row (.ts a)
      Colours   elements with data-set-theme or data-command
+               (left out while a Windows contrast theme is on)
      More      side projects, LinkedIn and the profile files
 
    The single-key "/" shortcut can be switched off from the
@@ -86,9 +87,12 @@
       out.push({ group: 'Theme', label: clean(a.textContent), keywords: 'theme design look switch', run() { window.location.href = a.href; } });
     });
 
+    // A Windows contrast theme replaces the page's colours, so a command that changes them would do nothing
+    // the visitor could see. The list is rebuilt each time the palette opens, so this follows the system.
+    const ownColours = !(window.matchMedia && window.matchMedia('(forced-colors: active)').matches);
     const colours = new Set();
     const currentColour = document.documentElement.getAttribute('data-theme');
-    document.querySelectorAll('[data-set-theme]').forEach((el) => {
+    (ownColours ? document.querySelectorAll('[data-set-theme]') : []).forEach((el) => {
       const value = el.getAttribute('data-set-theme');
       if (colours.has(value)) return;
       colours.add(value);
@@ -99,7 +103,7 @@
         note: value === currentColour ? 'Current' : '', run() { el.click(); },
       });
     });
-    document.querySelectorAll('[data-command]').forEach((el) => {
+    (ownColours ? document.querySelectorAll('[data-command]') : []).forEach((el) => {
       out.push({ group: 'Colours', label: clean(el.getAttribute('data-command')), keywords: 'colour color mode dark light', run() { el.click(); } });
     });
 

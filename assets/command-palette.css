@@ -188,3 +188,15 @@ section[tabindex="-1"]:focus { outline: none; }
   .cp__foot { display: none; }
   .cp__close kbd { display: none; }
 }
+
+/* A Windows contrast theme replaces the page's colours, and with them the tint that marks the active row.
+   The system's own selection colours take its place. */
+@media (forced-colors: active) {
+  .cp__opt[aria-selected="true"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    box-shadow: none;
+    color: HighlightText;
+  }
+  .cp__opt[aria-selected="true"] * { color: HighlightText; }
+}

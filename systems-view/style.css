@@ -586,3 +586,19 @@ h1, h2, h3 { color: var(--ink); font-family: var(--display); }
   .sec, #people-experience { padding-block: 22px; background: #fff; }
   [data-reveal] { opacity: 1 !important; transform: none !important; }
 }
+
+/* ---------- Windows contrast themes ----------
+   A contrast theme replaces the page's colours with the visitor's own.
+   Drawings keep theirs unless told otherwise, so the map's lines take
+   the theme's text colour here, and the light and dark switch, which
+   changes nothing while such a theme is on, is left out. So are the
+   two coloured marks that would only leave a gap. */
+@media (forced-colors: active) {
+  .tog,
+  .bar__mark,
+  .tag__dot { display: none; }
+  .map__ring,
+  .map__spokes path { stroke: CanvasText; opacity: 1; }
+  .map__pulses circle { fill: Highlight; }
+  .map__hub { border: 1px solid CanvasText; }
+}
