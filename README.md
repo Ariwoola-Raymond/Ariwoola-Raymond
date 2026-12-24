@@ -13,11 +13,12 @@ the results wall, the six "What I solve" tabs and the approach section. The resu
 from the content file, so change a figure in both places.
 
 | To do this | Do this |
-|---|---|
+| --- | --- |
 | Change shared facts (new job, new project, new skill) | Edit `content/site.json` |
-| Preview the site | `node build.mjs --serve` then open http://127.0.0.1:8765 |
+| Preview the site | `node build.mjs --serve` then open <http://127.0.0.1:8765> |
 | Add or retire a theme, or pick the home page theme | Edit `site.themes` and `site.defaultTheme` in `content/site.json` |
 | Update the CV PDF | `node build.mjs --resume`, then run the Chrome command it prints |
+| Check the site still works | `cd tests`, `npm install` (first time only), `npm test`. Details in `tests/README.md` |
 | Publish | Push to `main`. GitHub Actions runs the build and publishes `dist/` |
 
 Notes:

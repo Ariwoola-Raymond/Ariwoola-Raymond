@@ -9,3 +9,7 @@ CLOUDFLARE_WEB_ANALYTICS_SETUP.md
 
 # Built site (made by: node build.mjs)
 dist/
+
+# Test tooling and its screenshots (see tests/README.md)
+node_modules/
+tests/output/

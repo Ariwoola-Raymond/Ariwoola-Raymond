@@ -1,0 +1,16 @@
+{
+  "name": "site-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser, accessibility and data checks for the built site. Never published with it.",
+  "scripts": {
+    "test": "node run-all.js"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0",
+    "ajv-draft-04": "^1.0.0",
+    "ajv-formats": "^3.0.1",
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.66.1"
+  }
+}
