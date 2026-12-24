@@ -40,7 +40,7 @@
       </a>
       <p class="bar__path" aria-hidden="true"><span>systems-view</span><i>/</i><span id="pathNow">overview</span></p>
       <div class="bar__act">
-        <button class="tog" id="modeBtn" type="button" aria-label="Switch between light and dark">
+        <button class="tog" id="modeBtn" type="button" data-command="Switch between light and dark" aria-label="Switch between light and dark">
           <span class="tog__knob" aria-hidden="true"></span>
         </button>
         <a class="btn btn--line btn--sm" href="#contact">Contact</a>
@@ -103,7 +103,7 @@
     </section>
 
     <!-- README + TELEMETRY -->
-    <section class="sec sec--tight" id="about" data-path="readme" aria-labelledby="about-title">
+    <section class="sec sec--tight" id="about" data-nav="About" data-path="readme" aria-labelledby="about-title">
       <div class="wrap about">
         <article class="node node--wide" data-reveal>
           <header class="node__head"><span class="node__type">README</span><span class="node__meta">{{person.location}}</span></header>
@@ -131,7 +131,7 @@
     </section>
 
     <!-- 01 JOURNEY -->
-    <section class="sec" id="experience" data-path="journey" aria-labelledby="journey-title">
+    <section class="sec" id="experience" data-nav="Journey" data-path="journey" aria-labelledby="journey-title">
       <div class="wrap">
         <header class="sec__head" data-reveal>
           <p class="sec__id">N.01</p>
@@ -173,7 +173,7 @@
     </section>
 
     <!-- 02 AI & DIGITAL -->
-    <section class="sec sec--alt" id="ai" data-path="ai" aria-labelledby="ai-title">
+    <section class="sec sec--alt" id="ai" data-nav="AI &amp; digital" data-path="ai" aria-labelledby="ai-title">
       <div class="wrap">
         <header class="sec__head" data-reveal>
           <p class="sec__id">N.02</p>
@@ -211,7 +211,7 @@
     </section>
 
     <!-- 03 SYSTEMS -->
-    <section class="sec" id="systems" data-path="systems" aria-labelledby="systems-title">
+    <section class="sec" id="systems" data-nav="Systems" data-path="systems" aria-labelledby="systems-title">
       <div class="wrap">
         <header class="sec__head" data-reveal>
           <p class="sec__id">N.03</p>
@@ -237,7 +237,7 @@
     </section>
 
     <!-- 03 CAPABILITIES -->
-    <section class="sec sec--alt" id="skills" data-path="capabilities" aria-labelledby="skills-title">
+    <section class="sec sec--alt" id="skills" data-nav="Capabilities" data-path="capabilities" aria-labelledby="skills-title">
       <div class="wrap">
         <header class="sec__head" data-reveal>
           <p class="sec__id">N.04</p>
@@ -261,7 +261,7 @@
     </section>
 
     <!-- 04 LAB -->
-    <section class="sec" id="builds" data-path="lab" aria-labelledby="builds-title">
+    <section class="sec" id="builds" data-nav="Lab" data-path="lab" aria-labelledby="builds-title">
       <div class="wrap">
         <header class="sec__head" data-reveal>
           <p class="sec__id">N.05</p>
@@ -296,7 +296,7 @@
 {{> people-experience}}
 
     <!-- CREDENTIALS -->
-    <section class="sec" id="education" data-path="credentials" aria-labelledby="edu-title">
+    <section class="sec" id="education" data-nav="Credentials" data-path="credentials" aria-labelledby="edu-title">
       <div class="wrap">
         <header class="sec__head" data-reveal>
           <p class="sec__id">N.07</p>
@@ -337,7 +337,7 @@
     </section>
 
     <!-- SIGNALS -->
-    <section class="sec sec--alt" id="testimonials" data-path="signals" aria-labelledby="signals-title">
+    <section class="sec sec--alt" id="testimonials" data-nav="Signals" data-path="signals" aria-labelledby="signals-title">
       <div class="wrap">
         <header class="sec__head" data-reveal>
           <p class="sec__id">N.08</p>
@@ -357,7 +357,7 @@
     </section>
 
     <!-- INTERFACES -->
-    <section class="sec" id="contact" data-path="interfaces" aria-labelledby="contact-title">
+    <section class="sec" id="contact" data-nav="Contact" data-path="interfaces" aria-labelledby="contact-title">
       <div class="wrap contact">
         <header class="sec__head" data-reveal>
           <p class="sec__id">N.09</p>
@@ -390,9 +390,6 @@
   </footer>
 
   <script src="{{theme.path}}script.js"></script>
-  <script src="/assets/resume-fab.js" defer></script>
-  <link rel="stylesheet" href="/assets/projects-launcher.css">
-  <script src="/assets/projects-launcher.js" defer></script>
-  <script src="/assets/cloudflare-web-analytics.js" defer></script>
+{{> shared-scripts}}
 </body>
 </html>

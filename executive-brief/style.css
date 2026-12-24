@@ -555,6 +555,16 @@ h2 { font-size: var(--step-3); }
 .swatch:hover { border-color: var(--rule-2); color: var(--fg); }
 .swatch[aria-pressed="true"] { border-color: var(--sig); color: var(--fg); background: var(--surface); }
 
+/* Shared quick-jump palette (/assets/command-palette.*), dressed for this theme */
+.cp {
+  --cp-accent: var(--signal);
+  --cp-bg: var(--ink-950);
+  --cp-fg: var(--snow);
+  --cp-dim: var(--mist);
+  --cp-radius: 6px;
+}
+.cp__group-name, .cp__note, .cp kbd, .ts-jump kbd { font-family: var(--mono); }
+
 /* ===========================
    HERO
    =========================== */

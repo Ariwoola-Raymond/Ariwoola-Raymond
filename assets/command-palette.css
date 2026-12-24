@@ -1,0 +1,190 @@
+/* ============================================================
+   Command palette — shared "quick jump" styles
+   Paired with /assets/command-palette.js
+   A theme can restyle it by setting the --cp-* variables on .cp
+   ============================================================ */
+.cp {
+  --cp-accent: var(--pl-accent, #8ab4ff);
+  --cp-bg: #0f1115;
+  --cp-fg: #f3f4f6;
+  --cp-dim: #a2a9b4;
+  --cp-line: rgba(255, 255, 255, .12);
+  --cp-hi: rgba(255, 255, 255, .08);
+  --cp-radius: 14px;
+  width: min(600px, calc(100% - 28px));
+  max-width: none;
+  max-height: none;
+  margin: 12vh auto auto;
+  padding: 0;
+  border: 1px solid var(--cp-line);
+  border-radius: var(--cp-radius);
+  background: var(--cp-bg);
+  color: var(--cp-fg);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .5);
+  overflow: hidden;
+  text-align: left;
+}
+.cp::backdrop {
+  background: rgba(6, 8, 12, .6);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+.cp__panel {
+  display: flex;
+  flex-direction: column;
+  max-height: min(72vh, 600px);
+}
+.cp__field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--cp-line);
+}
+.cp__icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--cp-dim);
+}
+.cp__input {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--cp-fg);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.cp__input::placeholder { color: var(--cp-dim); opacity: 1; }
+.cp__field:focus-within { box-shadow: inset 0 -2px 0 var(--cp-accent); }
+.cp__close {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--cp-dim);
+  font: inherit;
+  font-size: .78rem;
+  cursor: pointer;
+}
+.cp__close:hover { color: var(--cp-fg); }
+.cp__close:focus-visible { outline: 2px solid var(--cp-accent); outline-offset: 2px; }
+.cp__list {
+  flex: 1;
+  min-height: 0;
+  padding: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.cp__group + .cp__group { margin-top: 6px; }
+.cp__group-name {
+  padding: 8px 10px 4px;
+  color: var(--cp-dim);
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.cp__opt {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  box-shadow: inset 3px 0 0 transparent;
+  font-size: .95rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.cp__opt[aria-selected="true"] {
+  background: var(--cp-hi);
+  box-shadow: inset 3px 0 0 var(--cp-accent);
+}
+.cp__label { min-width: 0; overflow-wrap: anywhere; }
+.cp__note {
+  flex: none;
+  color: var(--cp-dim);
+  font-size: .72rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.cp__empty {
+  margin: 0;
+  padding: 22px 18px;
+  color: var(--cp-dim);
+  font-size: .92rem;
+  line-height: 1.5;
+}
+.cp__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--cp-line);
+  color: var(--cp-dim);
+  font-size: .74rem;
+  line-height: 1.6;
+}
+.cp__foot span { display: inline-flex; align-items: center; gap: 5px; }
+.cp__status {
+  padding: 0 16px;
+  color: var(--cp-dim);
+  font-size: .74rem;
+  line-height: 1.5;
+}
+.cp__status:not(:empty) { padding-bottom: 10px; }
+.cp kbd,
+.ts-jump kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 1px 5px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font: inherit;
+  font-size: .72rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* Trigger placed under the footer theme row by content/partials/theme-switcher.html */
+.ts-jump { margin: .7rem 0 0; }
+.ts-jump[hidden] { display: none; }
+.ts-jump__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .32rem .75rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.ts-jump__btn:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* A section focused by the palette does not need a focus ring around the whole band */
+section[tabindex="-1"]:focus { outline: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cp[open] { animation: cp-in .18s ease-out both; }
+  @keyframes cp-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+}
+@media (max-width: 640px) {
+  .cp { margin-top: 8vh; }
+  .cp__input { font-size: 16px; }
+  .cp__foot { display: none; }
+  .cp__close kbd { display: none; }
+}

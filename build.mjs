@@ -183,7 +183,7 @@ const jsonld = {
     jobTitle: current.title,
     worksFor: { '@type': 'Organization', name: current.org },
     description: content.positioning.metaDescription,
-    address: { '@type': 'PostalAddress', addressLocality: 'Dubai', addressCountry: 'AE' },
+    address: { '@type': 'PostalAddress', addressLocality: content.person.city, addressCountry: content.person.countryCode },
     knowsLanguage: content.person.languages.map((l) => l.name),
     sameAs: content.person.sameAs,
     alumniOf: content.education.filter((e) => e.completedDegree).map((e) => ({ '@type': 'EducationalOrganization', name: e.school })),
@@ -192,6 +192,155 @@ const jsonld = {
 };
 
 const rootCtx = (data) => ({ data, root: data });
+
+/* ---------- Machine-readable copies of the profile ----------
+   /llms.txt      a short guide for AI assistants, in the llmstxt.org format
+   /index.md      the whole profile in Markdown: the page's plain-text twin
+   /profile.json  the same facts as JSON Resume (jsonresume.org)
+   All three are written from content/site.json, so they cannot drift from the pages. */
+const MONTHS = { Jan: '01', Feb: '02', Mar: '03', Apr: '04', May: '05', Jun: '06', Jul: '07', Aug: '08', Sep: '09', Oct: '10', Nov: '11', Dec: '12' };
+function isoMonth(text, where) {
+  const m = /^([A-Z][a-z]{2}) (\d{4})$/.exec(String(text).trim());
+  if (!m || !MONTHS[m[1]]) throw new Error(`${where}: cannot read the date "${text}". Write it like "Nov 2026".`);
+  return `${m[2]}-${MONTHS[m[1]]}`;
+}
+const isOpenEnded = (end) => /^present$/i.test(String(end).trim());
+const period = (r) => `${r.start} to ${isOpenEnded(r.end) ? 'present' : r.end}`;
+const summaryLine = () => `${content.positioning.metaDescription} Based in ${content.person.location}.`;
+
+function jsonResume() {
+  const p = content.person;
+  const degrees = content.education.filter((e) => !e.course);
+  const courses = content.education.filter((e) => e.course);
+  degrees.forEach((e) => {
+    if (!e.studyType || !e.area) throw new Error(`content/site.json education "${e.degree}": add "studyType" and "area", or mark it "course": true.`);
+  });
+  return {
+    $schema: 'https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json',
+    basics: {
+      name: p.name,
+      label: content.positioning.title,
+      url: site.url,
+      summary: `${content.about.lead} ${content.about.focus}`,
+      location: { city: p.city, countryCode: p.countryCode },
+      profiles: [{ network: 'LinkedIn', username: p.linkedin.url.replace(/\/+$/, '').split('/').pop(), url: p.linkedin.url }],
+    },
+    work: content.roles.map((r, i) => {
+      const where = `content/site.json roles[${i}] (${r.title})`;
+      const job = { name: r.org, position: r.title, location: r.place, startDate: isoMonth(r.start, where) };
+      if (!isOpenEnded(r.end)) job.endDate = isoMonth(r.end, where);
+      if (r.current) {
+        // A role that has only just begun lists areas of responsibility. Readers treat
+        // "highlights" as achievements, so the focus areas stay inside the summary.
+        job.summary = `${r.summary} Focus areas: ${r.highlights.join('; ')}.`;
+      } else {
+        job.summary = (r.concurrent ? 'Concurrent role. ' : '') + r.summary;
+        job.highlights = r.highlights;
+      }
+      return job;
+    }),
+    education: degrees.map((e) => ({ institution: e.school, area: e.area, studyType: e.active ? `${e.studyType} (in progress)` : e.studyType })),
+    certificates: [...courses.map((e) => ({ name: e.degree, issuer: e.school })), ...content.certifications.map((name) => ({ name }))],
+    awards: content.awards.map((title) => ({ title })),
+    skills: content.skills.map((g) => ({ name: g.title, keywords: g.items.map((i) => i.name) })),
+    languages: p.languages.map((l) => ({ language: l.name, fluency: l.level })),
+    projects: [
+      ...content.initiatives.map((i) => ({ name: i.title, description: i.desc, keywords: i.tags, type: 'Work programme' })),
+      ...content.builds.map((b) => ({ name: b.title, description: b.desc, keywords: b.tags, type: 'Personal project', ...(b.url ? { url: b.url } : {}) })),
+    ],
+    meta: { canonical: `${site.url}profile.json`, version: 'v1.0.0', lastModified: new Date().toISOString().slice(0, 19) },
+  };
+}
+
+function llmsTxt() {
+  const l = content.llms;
+  return [
+    `# ${content.person.name}`,
+    '',
+    `> ${summaryLine()}`,
+    '',
+    `Base URL: ${site.url}`,
+    '',
+    l.intro,
+    '',
+    'Important notes:',
+    '',
+    ...l.notes.map((n) => `- ${n}`),
+    '',
+    '## Profile',
+    '',
+    '- [Full profile](index.md): Career history, AI and digital leadership principles, skills, selected work, personal builds and education, in Markdown.',
+    '- [Structured profile](profile.json): The same facts in JSON Resume format.',
+    '',
+    '## Contact',
+    '',
+    `- [LinkedIn](${content.person.linkedin.url}): The way to get in touch.`,
+    '',
+  ].join('\n');
+}
+
+function profileMarkdown() {
+  const c = content;
+  const p = c.person;
+  const out = [];
+  const add = (...lines) => out.push(...lines);
+
+  add(`# ${p.name}`, '', `> ${summaryLine()}`, '');
+  add(`- **Now:** ${current.title}, ${current.org} (${period(current)})`);
+  add(`- **Based in:** ${p.location}`);
+  add(`- **Contact:** [LinkedIn](${p.linkedin.url})`, '');
+
+  add('## About', '', c.about.lead, '', c.about.focus, '', c.about.builder, '');
+
+  add('## Career', '', c.careerIntro, '');
+  c.roles.forEach((r) => {
+    add(`### ${r.title}, ${r.org}`, '', `${period(r)} · ${r.place}${r.concurrent ? ' · concurrent role' : ''}`, '', r.summary, '');
+    add(r.current ? 'Focus areas (the role is recent, so these are areas of responsibility, not results):' : 'Highlights:', '');
+    r.highlights.forEach((h) => add(`- ${h}`));
+    add('');
+  });
+
+  add(`## ${c.ai.kicker}`, '', `**${c.ai.title}**`, '', c.ai.lead, '');
+  add(`### ${c.ai.principlesTitle}`, '');
+  c.ai.principles.forEach((x, i) => add(`${i + 1}. **${x.title}** ${x.text}`));
+  add('', `### ${c.ai.stackTitle}`, '', c.ai.stackNote, '');
+  c.ai.stack.forEach((x) => add(`- **${x.layer}:** ${x.items.join('; ')}`));
+  add('');
+
+  add('## Skills', '');
+  c.skills.forEach((g) => add(`- **${g.title}:** ${g.items.map((i) => i.name).join(', ')}`));
+  add('');
+
+  add('## Selected work', '');
+  c.initiatives.forEach((i) => add(`- **${i.title}:** ${i.desc} Areas: ${i.tags.join(', ')}.`));
+  add('');
+
+  add('## Personal builds', '');
+  c.builds.forEach((b) => add(`- **${b.title}:** ${b.desc}${b.url ? ` [${b.linkLabel}](${b.url})` : ''}`));
+  add('');
+
+  const pe = c.peopleExperience;
+  add(`## ${pe.kicker}`, '', `**${pe.title}**`, '', pe.lead, '');
+  pe.cards.forEach((x) => add(`- **${x.title}:** ${x.text}`));
+  add('', `**${pe.practice.title}:** ${pe.practice.text}`, '');
+  add(`Read and applied: ${pe.practice.applied.join(', ')}. Currently building on: ${pe.practice.building.join(', ')}.`, '');
+
+  add('## Career in numbers', '');
+  c.metrics.forEach((m) => add(`- ${m.display} ${m.label}${m.context ? ` (${m.context})` : ''}`));
+  add('');
+
+  add('## Education and credentials', '');
+  c.education.forEach((e) => add(`- ${e.degree}, ${e.school} (${e.status.toLowerCase()})`));
+  add('', `Certifications: ${c.certifications.join('; ')}.`, '', `Honors and awards: ${c.awards.join('; ')}.`, '');
+
+  add('## What colleagues say', '');
+  c.testimonials.forEach((t) => add(`> ${t.quote}`, `> (${t.author}, ${t.org})`, ''));
+
+  add('## Languages', '');
+  p.languages.forEach((l) => add(`- ${l.name}: ${l.level}`));
+  add('', '---', '', `This is the Markdown copy of ${site.url}`, '');
+  return out.join('\n');
+}
 
 function pageData(theme, isRoot) {
   return {
@@ -248,16 +397,21 @@ function build() {
     report.push(`/${extra.slug}/`);
   }
 
+  write(join(OUT, 'llms.txt'), llmsTxt());
+  write(join(OUT, 'index.md'), profileMarkdown());
+  write(join(OUT, 'profile.json'), JSON.stringify(jsonResume(), null, 2) + '\n');
+  report.push('/llms.txt, /index.md and /profile.json (the profile for AI assistants)');
+
   const assets = copyDir(join(ROOT, 'assets'), join(OUT, 'assets'), site.unpublishedAssets || []);
   if (existsSync(join(ROOT, 'CNAME'))) copy(join(ROOT, 'CNAME'), join(OUT, 'CNAME'));
 
-  console.log(`Built ${report.length} page(s) into dist/:`);
+  console.log('Built into dist/:');
   report.forEach((r) => console.log('  ' + r));
   console.log(`Copied ${assets} asset file(s).`);
 }
 
 /* ---------- Local preview ---------- */
-const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.pdf': 'application/pdf', '.ico': 'image/x-icon' };
+const TYPES = { '.txt': 'text/plain; charset=utf-8', '.md': 'text/markdown; charset=utf-8', '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.pdf': 'application/pdf', '.ico': 'image/x-icon' };
 function serve(port) {
   createServer((req, res) => {
     let path = decodeURIComponent(new URL(req.url, 'http://x').pathname);

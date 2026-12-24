@@ -183,6 +183,18 @@ h1, h2, h3 { color: var(--ink); font-family: var(--display); }
 }
 [data-theme="dark"] .tog__knob { transform: translateX(20px); }
 
+/* Shared quick-jump palette (/assets/command-palette.*), dressed for this theme */
+.cp {
+  --cp-accent: var(--signal);
+  --cp-bg: var(--surface);
+  --cp-fg: var(--ink);
+  --cp-dim: var(--muted);
+  --cp-line: var(--line-2);
+  --cp-hi: var(--bg-2);
+  --cp-radius: 12px;
+}
+.cp__group-name, .cp__note, .cp kbd, .ts-jump kbd { font-family: var(--mono); }
+
 /* ===========================
    OVERVIEW (hero + system map)
    =========================== */

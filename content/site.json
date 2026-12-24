@@ -19,6 +19,8 @@
     "firstName": "Raymond",
     "lastName": "Ariwoola",
     "location": "Dubai, UAE",
+    "city": "Dubai",
+    "countryCode": "AE",
     "linkedin": { "url": "https://www.linkedin.com/in/raym0ndy", "label": "linkedin.com/in/raym0ndy" },
     "sameAs": ["https://www.linkedin.com/in/raym0ndy"],
     "languages": [
@@ -87,9 +89,9 @@
 
   "metrics": [
     { "value": 10, "suffix": "+", "display": "10+", "label": "Years of Experience" },
-    { "value": 10000, "suffix": "+", "display": "10,000+", "label": "Employees Impacted" },
-    { "value": 100, "suffix": "+", "display": "100+", "label": "Customer Journeys" },
-    { "value": 240, "suffix": "", "display": "240", "label": "Self-Service Solutions" }
+    { "value": 10000, "suffix": "+", "display": "10,000+", "label": "Employees Impacted", "context": "Emirates NBD" },
+    { "value": 100, "suffix": "+", "display": "100+", "label": "Customer Journeys", "context": "Emirates NBD" },
+    { "value": 240, "suffix": "", "display": "240", "label": "Self-Service Solutions", "context": "Emirates NBD" }
   ],
 
   "careerIntro": "Eleven years of driving transformation at Emirates NBD, now leading customer experience and digital transformation at American Hospital Dubai.",
@@ -324,10 +326,10 @@
   ],
 
   "education": [
-    { "degree": "MSc in Computer Science", "school": "IU International University of Applied Sciences", "status": "Completed", "completedDegree": true, "hideOnCv": true },
-    { "degree": "BSc in Computer Science", "school": "Olabisi Onabanjo University", "status": "Completed", "completedDegree": true },
-    { "degree": "CS50: Introduction to Computer Science", "school": "Harvard University (via EDX)", "status": "Completed" },
-    { "degree": "Associate's Degree in Computer Science", "school": "Lagos City Computer College", "status": "Completed", "completedDegree": true }
+    { "degree": "MSc in Computer Science", "school": "IU International University of Applied Sciences", "status": "Completed", "completedDegree": true, "hideOnCv": true, "studyType": "Master of Science", "area": "Computer Science" },
+    { "degree": "BSc in Computer Science", "school": "Olabisi Onabanjo University", "status": "Completed", "completedDegree": true, "studyType": "Bachelor of Science", "area": "Computer Science" },
+    { "degree": "CS50: Introduction to Computer Science", "school": "Harvard University (via EDX)", "status": "Completed", "course": true },
+    { "degree": "Associate's Degree in Computer Science", "school": "Lagos City Computer College", "status": "Completed", "completedDegree": true, "studyType": "Associate's Degree", "area": "Computer Science" }
   ],
 
   "certifications": [
@@ -448,6 +450,16 @@
 
   "contact": {
     "lead": "I'm always open to collaborations and meaningful conversations about customer experience, digital transformation and AI."
+  },
+
+  "llms": {
+    "intro": "This file guides AI assistants and agents to the content of raymondariwoola.com. The site is one profile page shown in several visual themes, and every theme carries the same text. The files below hold that text in Markdown and JSON, written from the same source as the page.",
+    "notes": [
+      "The current role at American Hospital Dubai is described by its focus areas. No results or metrics are claimed for it.",
+      "Figures on the site, such as 10,000+ employees, describe work at Emirates NBD between 2015 and 2026.",
+      "Contact is through LinkedIn. No email address or phone number is published.",
+      "This is a personal profile. It is not a statement by American Hospital Dubai or Emirates NBD."
+    ]
   },
 
   "resume": {
