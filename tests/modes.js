@@ -240,13 +240,24 @@ const URL = BASE + '/';
     }
     await pg.waitForTimeout(1100);
   };
+  // Waits until every animation that ends has ended. It asks from here, over and over, because with scripts
+  // off a promise inside the page is never settled in Firefox.
+  const entrancesOver = async (pg) => {
+    for (let i = 0; i < 50; i += 1) {
+      const running = await pg.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && a.effect && a.effect.getComputedTiming().iterations !== Infinity).length);
+      if (!running) return;
+      await pg.waitForTimeout(100);
+    }
+  };
   const olderThemes = contrastPages.slice(2).map(([name]) => name);
   for (const [name, path] of contrastPages) {
     const own = (name === 'home' ? '/executive-brief' : '/' + name) + '/script.js';
 
-    // Scripts off: nothing can be faded in, so nothing may start out hidden.
+    // Scripts off: nothing can be faded in, so nothing may start out hidden. Parts that the stylesheet alone
+    // brings in, such as the strip at the foot of the home page's first screen, are given time to arrive.
     ({ context, page } = await newPage(browser, { viewport: { width: 1280, height: 800 }, javaScriptEnabled: false }));
     await page.goto(BASE + path, { waitUntil: 'load' }); await page.waitForTimeout(500);
+    await entrancesOver(page);
     const off = await page.evaluate(unseenWords);
     await context.close();
 
@@ -267,6 +278,7 @@ const URL = BASE + '/';
     ({ context, page } = await newPage(browser, { viewport: { width: 1280, height: 800 } }));
     await page.route((url) => url.pathname.endsWith(own), (route) => route.abort());
     await page.goto(BASE + path, { waitUntil: 'load' }); await page.waitForTimeout(700);
+    await entrancesOver(page);
     const missing = await page.evaluate(unseenWords);
     await context.close();
 
