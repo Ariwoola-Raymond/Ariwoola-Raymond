@@ -1,7 +1,7 @@
 // The quick-jump palette ("/" or Ctrl+K) on every theme: opens, filters, jumps, changes colours, switches theme,
 // and its single-key shortcut can be turned off.
 // Usage: node palette_test.js
-const { BASE, OUT, PAGES, launch, newPage, reporter, axeViolations } = require('./helpers');
+const { BASE, OUT, PAGES, launch, newPage, settled, reporter, axeViolations } = require('./helpers');
 
 // The home page and /executive-brief/ are the same template, so one of them is enough here.
 const pages = PAGES.filter(([name]) => name !== 'executive-brief');
@@ -27,7 +27,7 @@ const pages = PAGES.filter(([name]) => name !== 'executive-brief');
 
     await page.keyboard.type('contact'); await page.waitForTimeout(150);
     R.filterTop = await page.evaluate(() => (document.querySelector('.cp__opt[aria-selected="true"] .cp__label') || {}).textContent);
-    await page.keyboard.press('Enter'); await page.waitForTimeout(1400);
+    await page.keyboard.press('Enter'); await settled(page);
     R.jump = await page.evaluate(() => ({ open: document.querySelector('dialog.cp').open, hash: location.hash, top: Math.round(document.getElementById('contact').getBoundingClientRect().top), focus: document.activeElement.id }));
 
     await page.keyboard.press('Control+k'); await page.waitForTimeout(200); R.ctrlK = await isOpen();

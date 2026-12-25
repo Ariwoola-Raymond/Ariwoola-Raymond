@@ -1,6 +1,6 @@
 // The Systems View theme: accessibility in light and dark, nine screen widths, its controls, and JavaScript off.
 // Usage: node sv_checks.js
-const { BASE, launch, newPage, reporter, axeViolations } = require('./helpers');
+const { BASE, launch, newPage, settled, reporter, axeViolations } = require('./helpers');
 
 const URL = BASE + '/systems-view/';
 
@@ -38,7 +38,7 @@ const URL = BASE + '/systems-view/';
   await page.click('#modeBtn'); await page.waitForTimeout(300);
   const mode = await page.evaluate(() => ({ theme: document.documentElement.dataset.theme, stored: localStorage.getItem('ra-theme-systems'), pressed: document.getElementById('modeBtn').getAttribute('aria-pressed'), meta: document.querySelector('meta[name=theme-color]').content }));
   t.check(mode.theme === 'dark' && mode.stored === 'dark' && mode.pressed === 'true' && mode.meta === '#0b1019', 'the switch turns dark mode on and saves it', mode);
-  await page.click('.map a[href="#skills"]'); await page.waitForTimeout(1400);
+  await page.click('.map a[href="#skills"]'); await settled(page);
   const jump = await page.evaluate(() => ({ hash: location.hash, top: Math.round(document.getElementById('skills').getBoundingClientRect().top), path: document.getElementById('pathNow').textContent }));
   t.check(jump.hash === '#skills' && jump.top >= -5 && jump.top <= 120 && jump.path === 'capabilities', 'a node on the map jumps to its section and the path readout follows', jump);
   await page.evaluate(() => document.querySelector('[data-open-projects]').scrollIntoView({ block: 'center' })); await page.waitForTimeout(700);

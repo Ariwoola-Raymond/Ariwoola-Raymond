@@ -1,6 +1,6 @@
 // The home page (Executive Brief) in use: the section index, the situation tabs, the colour palettes and the shared buttons.
 // Usage: node interact.js
-const { BASE, OUT, launch, newPage, reporter } = require('./helpers');
+const { BASE, OUT, launch, newPage, settled, reporter } = require('./helpers');
 
 // The numbered bands on the home page, in order. Change this list when a band is added, removed or moved.
 const SECTIONS = ['results', 'solve', 'ai', 'approach', 'experience', 'builds', 'about', 'people-experience', 'reading', 'education', 'contact'];
@@ -37,7 +37,7 @@ const SECTIONS = ['results', 'solve', 'ai', 'approach', 'experience', 'builds', 
   await page.screenshot({ path: `${OUT}/home-index.png` });
 
   await page.keyboard.press('3');
-  await page.waitForTimeout(1300);
+  await settled(page);
   const key3 = await page.evaluate(() => ({ open: document.getElementById('indexDialog').open, hash: location.hash, top: Math.round(document.getElementById('ai').getBoundingClientRect().top), active: document.activeElement.id, readout: document.getElementById('indexNum').textContent + ' ' + document.getElementById('indexLabel').textContent }));
   t.check(!key3.open && key3.hash === '#ai' && nearTop(key3.top) && key3.active === 'ai' && key3.readout === `03/${total} AI & digital`, 'key 3 closes the index and jumps to band 03', key3);
 
@@ -48,16 +48,17 @@ const SECTIONS = ['results', 'solve', 'ai', 'approach', 'experience', 'builds', 
 
   // With ten or more bands a number can have two digits: "1" waits a moment in case another digit follows.
   const last = SECTIONS.length;
-  const typedTo = async (keys, wait) => {
+  const typedTo = async (keys, pause) => {
     await page.click('#indexBtn'); await page.waitForTimeout(300);
     for (const key of keys) { await page.keyboard.press(key); await page.waitForTimeout(120); }
     const marked = await page.evaluate(() => [...document.querySelectorAll('#indexDialog .idx__list li')].findIndex((li) => li.classList.contains('is-typed')) + 1);
-    await page.waitForTimeout(wait);
+    await page.waitForTimeout(pause);   // how long the page itself waits before it jumps
+    await settled(page);
     return { marked, ...(await page.evaluate(() => ({ open: document.getElementById('indexDialog').open, hash: location.hash, readout: document.getElementById('indexNum').textContent }))) };
   };
-  const two = await typedTo(String(last).split(''), 1300);
-  const ten = await typedTo(['1', '0'], 1300);
-  const one = await typedTo(['1'], 2100);
+  const two = await typedTo(String(last).split(''), 0);
+  const ten = await typedTo(['1', '0'], 0);
+  const one = await typedTo(['1'], 800);
   t.check(!two.open && two.hash === '#' + SECTIONS[last - 1] && two.readout === `${last}/${total}` && !ten.open && ten.hash === '#' + SECTIONS[9] && one.marked === 1 && !one.open && one.hash === '#' + SECTIONS[0],
     `typing ${last} jumps to band ${last}, 10 to band 10, and a lone 1 to band 01 after a short wait`, { two, ten, one });
 
@@ -65,7 +66,7 @@ const SECTIONS = ['results', 'solve', 'ai', 'approach', 'experience', 'builds', 
   await page.keyboard.press('Shift+P'); await page.waitForTimeout(300);
   const under = await page.evaluate(() => document.querySelector('.pl-modal').classList.contains('is-open'));
   t.check(!under, 'Shift+P does not open the projects launcher underneath the index');
-  await page.click('#indexDialog a[href="#contact"]'); await page.waitForTimeout(1300);
+  await page.click('#indexDialog a[href="#contact"]'); await settled(page);
   const link = await page.evaluate(() => ({ open: document.getElementById('indexDialog').open, hash: location.hash, top: Math.round(document.getElementById('contact').getBoundingClientRect().top) }));
   t.check(!link.open && link.hash === '#contact' && nearTop(link.top), 'a link in the index closes it and jumps', link);
 
