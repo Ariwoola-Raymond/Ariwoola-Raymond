@@ -375,6 +375,13 @@
 
   "builds": [
     {
+      "title": "RAG Lab",
+      "desc": "Four short experiments show how weak content sends an AI assistant to the wrong page. Then try a text of your own, which never leaves your browser.",
+      "tags": ["AI search", "Content quality", "Runs in your browser"],
+      "url": "https://rag.raymondariwoola.com/",
+      "linkLabel": "Open the lab"
+    },
+    {
       "title": "The Brain",
       "desc": "A shared memory that my AI agents read from and write to, with access levels that decide what each one can see.",
       "tags": ["AI agents", "Shared memory"]

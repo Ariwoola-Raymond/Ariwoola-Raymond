@@ -17,6 +17,12 @@
     /* ── Edit this list to manage launcher entries ── */
     const PROJECTS = [
         {
+            title: 'RAG Lab',
+            desc: 'Four short experiments show how weak content sends an AI assistant to the wrong page. Then try a text of your own, which never leaves your browser.',
+            url: 'https://rag.raymondariwoola.com/',
+            icon: '🔎'
+        },
+        {
             title: 'Chronos Strike',
             desc: 'A reflex-based timing challenge — stop the clock at the right moment.',
             url: 'https://raymondariwoola.github.io/TheClockGame/GameMode/index.html',
