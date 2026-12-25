@@ -254,8 +254,10 @@
     anchor.addEventListener('click', function (e) {
       var targetId = this.getAttribute('href');
       if (targetId === '#') return;
+      // A link that opens or closes a panel belongs to the script that owns the panel, such as the reading list.
+      if (this.closest('dialog') || this.hasAttribute('data-reading-open')) return;
       var target = document.querySelector(targetId);
-      if (target) {
+      if (target && target.tagName !== 'DIALOG') {
         e.preventDefault();
         goTo(target, targetId);
       }
