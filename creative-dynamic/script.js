@@ -129,51 +129,25 @@
     });
   });
 
-  /* ----- Typing Effect ----- */
-  var titles = [
-    'Technology & People Transformation Leader',
-    'Digital Transformation Expert',
-    'Knowledge Management Strategist',
-    'Learning & Development Innovator',
-    'Customer Experience Architect'
-  ];
+  /* ----- Typing Effect -----
+     The title is the one from the content file, which the page already shows. It is typed out once and then
+     stands still: words that keep changing for ever give a reader no way to stop them. A reader who has asked
+     for less motion simply sees it. */
   var typingEl = document.getElementById('typingText');
-  var titleIndex = 0;
-  var charIndex = 0;
-  var isDeleting = false;
-  var typingSpeed = 70;
-  var deletingSpeed = 35;
-  var pauseTime = 2200;
-
-  function typeEffect() {
-    var currentTitle = titles[titleIndex];
-
-    if (isDeleting) {
-      charIndex--;
-      typingEl.textContent = currentTitle.substring(0, charIndex);
-    } else {
-      charIndex++;
-      typingEl.textContent = currentTitle.substring(0, charIndex);
-    }
-
-    if (!isDeleting && charIndex === currentTitle.length) {
-      setTimeout(function () {
-        isDeleting = true;
-        typeEffect();
-      }, pauseTime);
-      return;
-    }
-
-    if (isDeleting && charIndex === 0) {
-      isDeleting = false;
-      titleIndex = (titleIndex + 1) % titles.length;
-    }
-
-    setTimeout(typeEffect, isDeleting ? deletingSpeed : typingSpeed);
+  var typedLine = typingEl ? typingEl.parentNode : null;
+  if (typingEl && !reduceMotion) {
+    var title = typingEl.textContent;
+    var typed = 0;
+    typingEl.textContent = '';
+    (function typeNext() {
+      typed += 1;
+      typingEl.textContent = title.substring(0, typed);
+      if (typed < title.length) setTimeout(typeNext, 55);
+      else typedLine.classList.add('is-typed');
+    }());
+  } else if (typedLine) {
+    typedLine.classList.add('is-typed');
   }
-
-  // The page already shows the first title. It is only typed out and swapped for a visitor who has not asked for less motion.
-  if (!reduceMotion) typeEffect();
 
   /* ----- Scroll Reveal ----- */
   var revealElements = document.querySelectorAll('.reveal, .reveal--left, .reveal--right, .reveal--scale');

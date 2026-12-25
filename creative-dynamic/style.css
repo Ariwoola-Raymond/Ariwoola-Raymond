@@ -1592,3 +1592,14 @@ html:not(.js) #menuBtn { display: none; }
   transform: translateY(-260%);
 }
 .skip:focus { transform: none; }
+
+/* ---------- The typed title ----------
+   Screen readers get the title once, whole, from a copy that is on the page but out of sight. The copy that is
+   typed out letter by letter is for the eye only. When the typing is done the cursor stops blinking and goes. */
+.hero__title-read {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.hero__title-typed.is-typed .hero__cursor { animation: none; opacity: 0; }
+/* Without scripts nothing is typed, so there is no cursor to show. */
+html:not(.js) .hero__cursor { display: none; }
