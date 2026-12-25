@@ -27,6 +27,7 @@ const ALL = [
   ['axe', 'axe.js', {}],
   ['sv_checks', 'sv_checks.js', {}],
   ['palette_test', 'palette_test.js', {}],
+  ['keyboard', 'keyboard.js', {}],
   ['reading_test', 'reading_test.js', { COVERS: process.env.COVERS || 'ok' }],
   ['reading_test_no_covers', 'reading_test.js', { COVERS: 'missing' }],
 ];

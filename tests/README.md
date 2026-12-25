@@ -20,7 +20,7 @@ npm test
 ```
 
 That builds the site, serves it on a spare port for the length of the run, runs every test and prints a
-summary. It ends with `all 10 test runs pass`, or names the ones that failed. A full run takes about ten
+summary. It ends with `all 11 test runs pass`, or names the ones that failed. A full run takes about ten
 minutes.
 
 | To do this | Run this (inside `tests/`) |
@@ -53,6 +53,7 @@ a real iPhone before relying on it.
 | `axe.js` | Accessibility scan (axe-core, WCAG 2.1 A and AA) of the home page in each palette |
 | `sv_checks.js` | The Systems View theme: accessibility in light and dark, nine widths, its controls, JavaScript off |
 | `palette_test.js` | The quick-jump palette on every theme |
+| `keyboard.js` | Every theme with the keyboard alone: one main landmark, one first heading, a skip link that works, and a walk through every stop of the Tab key on a computer and a phone-sized window, with no stop that cannot be seen |
 | `reading_test.js` | The Reading section on all seven pages at two sizes: the shelf matches the content file, covers are asked for only when the shelf is near, the drawn cover shows when a picture is missing. On a long test list: featured books, the full-collection dialog, topic groups, keyboard and JavaScript off |
 
 `npm test` runs `reading_test.js` twice, once with every cover loading and once with every cover failing

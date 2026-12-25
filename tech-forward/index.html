@@ -32,6 +32,7 @@
   <link rel="stylesheet" href="{{theme.path}}style.css">
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
   <!-- NAV -->
   <nav class="nav" id="nav">
@@ -71,6 +72,7 @@
     <a href="#contact">contact</a>
   </div>
 
+  <main id="main">
   <!-- HERO -->
   <section class="hero section" id="hero">
     <div class="wrap">
@@ -86,7 +88,7 @@
             <span class="hero__prompt">$</span>
             <span class="hero__cmd"> whoami</span>
           </div>
-          <div class="hero__name-line" id="heroName">Raymond Ariwoola</div>
+          <h1 class="hero__name-line" id="heroName">{{person.name}}</h1>
           <div class="hero__output">
             <span class="hero__output-line"><span class="accent">role:</span> {{current.shortTitle}}</span>
             <span class="hero__output-line"><span class="accent">org:</span>&nbsp; {{current.org}} · {{current.place}}</span>
@@ -316,6 +318,8 @@
       </div>
     </div>
   </section>
+
+  </main>
 
   <!-- FOOTER -->
   <footer class="footer">

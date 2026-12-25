@@ -1163,3 +1163,15 @@ html:not(.js) #menuBtn { display: none; }
   *::before,
   *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Skip link ----------
+   The first stop for the Tab key: it jumps past the menu to the page itself. Out of sight until it has focus.
+   Its colours are fixed, so that it reads the same in every colour scheme. */
+.skip {
+  position: fixed; top: 10px; left: 10px; z-index: 2000;
+  padding: 10px 16px; border-radius: 8px;
+  background: #0b0b0c; color: #ffffff; font-weight: 600;
+  outline: 2px solid #ffffff; outline-offset: 2px;
+  transform: translateY(-260%);
+}
+.skip:focus { transform: none; }
