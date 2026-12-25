@@ -244,10 +244,12 @@ async function bringShelfIntoView(page) {
     const { context, page } = await newPage(browser, { ...DESKTOP, javaScriptEnabled: false });
     await page.goto(BASE_MANY + route, { waitUntil: 'load' });
     const closed = await page.evaluate(() => document.getElementById('reading-all').getClientRects().length);
+    // The link is followed with the keyboard here. A press with the pointer is aimed at a spot on the screen, and
+    // without scripts nothing stops a late typeface from moving the link away from that spot in the meantime.
     await bring(page, '[data-reading-open]');
-    await page.click('[data-reading-open]'); await page.waitForTimeout(500);
+    await page.focus('[data-reading-open]'); await page.keyboard.press('Enter'); await page.waitForTimeout(700);
     const inPlace = await page.evaluate(() => { const d = document.getElementById('reading-all'); return { shown: d.getClientRects().length > 0, open: d.open, position: getComputedStyle(d).position, rows: d.querySelectorAll('.rd-row').length, hash: location.hash, close: d.querySelector('[data-reading-close]').getAttribute('href') }; });
-    await page.click('[data-reading-close]'); await page.waitForTimeout(300);
+    await page.focus('[data-reading-close]'); await page.keyboard.press('Enter'); await page.waitForTimeout(500);
     const after = await page.evaluate(() => ({ shown: document.getElementById('reading-all').getClientRects().length > 0, hash: location.hash }));
     t.check(closed === 0 && inPlace.shown && !inPlace.open && inPlace.position === 'static' && inPlace.rows === planMany.books.length && inPlace.hash === '#reading-all' && inPlace.close === '#reading' && !after.shown && after.hash === '#reading',
       `${(route === '/' ? 'home' : route.replace(/\//g, '')).padEnd(19)} without JavaScript: the link opens all ${planMany.books.length} books in place, and Close folds them away`, { closed, inPlace, after });

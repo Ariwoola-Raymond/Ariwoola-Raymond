@@ -159,14 +159,28 @@ async function arrived(page, selector, { max = 120, limit = 12000 } = {}) {
   }
 }
 
+/* Waits until no typeface is still on its way. It asks again and again from here, and never waits on a promise
+   inside the page: with scripts switched off, Firefox never settles one, and the test would hang for good. */
+async function typefacesIn(page, limit = 6000) {
+  const started = Date.now();
+  while (Date.now() - started < limit) {
+    if (await page.evaluate(() => !document.fonts || document.fonts.status === 'loaded')) return;
+    await page.waitForTimeout(100);
+  }
+}
+
 /* Puts an element in the middle of the window at once, before a test presses it. The pages scroll smoothly,
    and a press that has to wait for a long glide to end is at the mercy of how busy the computer is. It waits
-   for the page's typefaces first: one that arrives late moves everything below it by a few hundred pixels,
-   and a press aimed a moment earlier then lands beside its target. */
+   for the page's typefaces before and after: one that arrives late moves everything below it by a few
+   hundred pixels, and a browser may only fetch a typeface once the words that need it come into view. */
 async function bring(page, selector) {
-  await page.evaluate(() => (document.fonts ? document.fonts.ready.then(() => true) : true));
-  await page.evaluate((sel) => { const el = document.querySelector(sel); if (el) el.scrollIntoView({ block: 'center', behavior: 'instant' }); }, selector);
+  const centre = () => page.evaluate((sel) => { const el = document.querySelector(sel); if (el) el.scrollIntoView({ block: 'center', behavior: 'instant' }); }, selector);
+  await typefacesIn(page);
+  await centre();
   await page.waitForTimeout(150);
+  await typefacesIn(page);
+  await centre();
+  await page.waitForTimeout(100);
 }
 
 /* The colour of one pixel on screen, as [r, g, b]. x and y are measured from the top left of the window. */
@@ -225,5 +239,5 @@ async function axeViolations(page, selector) {
 
 module.exports = {
   BASE, BASE_MANY, COVERS, ENGINE, OUT, ROOT, PAGES, AXE_TAGS, COVER_COLOUR, COVER_HOST,
-  launch, launchWithOwnContrastTheme, guard, newPage, arrived, bring, coverRequests, pixelAt, sameColour, reporter, axeViolations,
+  launch, launchWithOwnContrastTheme, guard, newPage, arrived, bring, typefacesIn, coverRequests, pixelAt, sameColour, reporter, axeViolations,
 };
