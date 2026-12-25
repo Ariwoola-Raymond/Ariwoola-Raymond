@@ -19,9 +19,9 @@
   --bg-card: rgba(30, 41, 59, 0.7);
   --bg-card-hover: rgba(30, 41, 59, 0.95);
   --text-primary: #f1f5f9;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-  --accent-1: #3b82f6;
+  --text-secondary: #9aa8bc;
+  --text-muted: #8492a6;
+  --accent-1: #498bf7;
   --accent-2: #06b6d4;
   --accent-gradient: linear-gradient(135deg, #3b82f6, #06b6d4);
   --hero-glow-1: rgba(59, 130, 246, 0.18);
@@ -43,7 +43,7 @@
   --bg-card-hover: rgba(24, 24, 27, 0.95);
   --text-primary: #fafafa;
   --text-secondary: #a1a1aa;
-  --text-muted: #71717a;
+  --text-muted: #82828b;
   --accent-1: #f43f5e;
   --accent-2: #f97316;
   --accent-gradient: linear-gradient(135deg, #f43f5e, #f97316);
@@ -66,8 +66,8 @@
   --bg-card-hover: rgba(255, 255, 255, 1);
   --text-primary: #0f172a;
   --text-secondary: #475569;
-  --text-muted: #94a3b8;
-  --accent-1: #6366f1;
+  --text-muted: #5e728e;
+  --accent-1: #5659f0;
   --accent-2: #a855f7;
   --accent-gradient: linear-gradient(135deg, #6366f1, #a855f7);
   --hero-glow-1: rgba(99, 102, 241, 0.1);
@@ -78,7 +78,7 @@
   --nav-bg: rgba(255, 255, 255, 0.85);
   --timeline-line: rgba(99, 102, 241, 0.25);
   --badge-bg: rgba(99, 102, 241, 0.08);
-  --badge-text: #6366f1;
+  --badge-text: #5659f0;
 }
 
 /* Vibrant */
@@ -89,7 +89,7 @@
   --bg-card-hover: rgba(21, 15, 45, 0.95);
   --text-primary: #f0eeff;
   --text-secondary: #b0a8d0;
-  --text-muted: #7b6fa8;
+  --text-muted: #877cb0;
   --accent-1: #ff6b35;
   --accent-2: #22d3ee;
   --accent-gradient: linear-gradient(135deg, #ff6b35, #fbbf24, #22d3ee);
@@ -763,7 +763,7 @@ section { overflow-x: clip; }
 }
 
 .about__lang small {
-  color: var(--text-muted);
+  color: inherit;   /* the badge is tinted, and the muted colour was too faint on it */
   font-size: 0.75rem;
 }
 

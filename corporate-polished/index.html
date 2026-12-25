@@ -187,7 +187,7 @@
       <div class="skills__grid">
 {{#each skills}}
         <div class="skills__cell reveal reveal-delay-{{@number}}">
-          <div class="skills__cell-number">{{@num2}}</div>
+          <div class="skills__cell-number" data-num="{{@num2}}" aria-hidden="true"></div>
           <h3 class="skills__cell-title">{{title}}</h3>
           <div class="skills__cell-tags">
 {{#each items}}
@@ -265,7 +265,7 @@
       <div class="portfolio__grid">
 {{#each initiatives}}
         <div class="portfolio__card reveal reveal-delay-{{@number}}">
-          <div class="portfolio__card-number">{{@num2}}</div>
+          <div class="portfolio__card-number" data-num="{{@num2}}" aria-hidden="true"></div>
           <h3 class="portfolio__card-title">{{title}}</h3>
           <p class="portfolio__card-desc">{{desc}}</p>
           <div class="portfolio__card-tags">

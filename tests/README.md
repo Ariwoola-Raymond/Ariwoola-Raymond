@@ -50,7 +50,7 @@ a real iPhone before relying on it.
 | `site_test.js` | All seven pages at two sizes: no script errors, no failed requests, no sideways scrolling, six roles with the current one first, the shared sections, no email or phone links, and no floating button on top of another |
 | `interact.js` | The home page in use: section index, situation tabs, colour palettes, contact button, projects launcher |
 | `modes.js` | The home page with JavaScript off, with reduced motion, and at nine screen widths. Then every theme in a Windows contrast theme, dark and light, at a computer's width and a narrow one. In Firefox it also uses a contrast theme of its own with yellow buttons, which shows faults the built-in ones hide |
-| `axe.js` | Accessibility scan (axe-core, WCAG 2.1 A and AA) of the home page in each palette |
+| `axe.js` | Accessibility scan (axe-core, WCAG 2.1 A and AA) of the home page in each palette and of the four older themes in each of their four colour schemes, on a computer and a phone; and the structure of every page |
 | `sv_checks.js` | The Systems View theme: accessibility in light and dark, nine widths, its controls, JavaScript off |
 | `palette_test.js` | The quick-jump palette on every theme |
 | `keyboard.js` | Every theme with the keyboard alone: one main landmark, one first heading, a skip link that works, and a walk through every stop of the Tab key on a computer and a phone-sized window, with no stop that cannot be seen |

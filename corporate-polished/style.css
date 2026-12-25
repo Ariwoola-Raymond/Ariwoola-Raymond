@@ -14,8 +14,8 @@
   --bg-card: rgba(15, 29, 51, 0.65);
   --bg-card-hover: rgba(15, 29, 51, 0.92);
   --text-primary: #e8ecf2;
-  --text-secondary: #8b99b0;
-  --text-muted: #5a6a82;
+  --text-secondary: #8f9cb2;
+  --text-muted: #7787a1;
   --accent-1: #c9a84c;
   --accent-2: #e8d48b;
   --accent-gradient: linear-gradient(135deg, #c9a84c, #e8d48b);
@@ -36,7 +36,7 @@
   --bg-card-hover: rgba(26, 26, 26, 0.95);
   --text-primary: #f0f0f0;
   --text-secondary: #999;
-  --text-muted: #666;
+  --text-muted: #848484;
   --accent-1: #b8977e;
   --accent-2: #d4b896;
   --accent-gradient: linear-gradient(135deg, #b8977e, #d4b896);
@@ -56,8 +56,8 @@
   --bg-card: rgba(255, 255, 255, 0.8);
   --bg-card-hover: rgba(255, 255, 255, 1);
   --text-primary: #1a1a1a;
-  --text-secondary: #5a5a5a;
-  --text-muted: #999;
+  --text-secondary: #585858;
+  --text-muted: #6a6a6a;
   --accent-1: #1a3a5c;
   --accent-2: #2c5f8a;
   --accent-gradient: linear-gradient(135deg, #1a3a5c, #2c5f8a);
@@ -78,8 +78,8 @@
   --bg-card-hover: rgba(19, 19, 43, 0.95);
   --text-primary: #ececff;
   --text-secondary: #9898c8;
-  --text-muted: #6a6a99;
-  --accent-1: #7c6aef;
+  --text-muted: #7d7da6;
+  --accent-1: #8170f0;
   --accent-2: #a78bfa;
   --accent-gradient: linear-gradient(135deg, #7c6aef, #a78bfa);
   --hero-glow-1: rgba(124, 106, 239, 0.08);
@@ -1376,3 +1376,9 @@ html:not(.js) #menuBtn { display: none; }
   transform: translateY(-260%);
 }
 .skip:focus { transform: none; }
+
+/* ---------- The faint numerals on the skill and portfolio cards ----------
+   They are ornament: 01, 02 and so on, drawn faintly on purpose. They are written by the stylesheet from an
+   attribute and hidden from screen readers, so that nothing treats them as text to be read. */
+.skills__cell-number::before,
+.portfolio__card-number::before { content: attr(data-num); }

@@ -10,7 +10,7 @@
   --surface:    #1d3461;
   --border:     #233554;
   --text:       #ccd6f6;
-  --text-muted: #8892b0;
+  --text-muted: #979fba;
   --heading:    #e6f1ff;
   --accent:     #64ffda;
   --accent-dim: rgba(100, 255, 218, .1);
@@ -26,7 +26,7 @@
   --surface:    #1a1a1a;
   --border:     #262626;
   --text:       #b0b0b0;
-  --text-muted: #666666;
+  --text-muted: #848484;
   --heading:    #e0e0e0;
   --accent:     #00ff41;
   --accent-dim: rgba(0, 255, 65, .08);
@@ -42,14 +42,14 @@
   --surface:    #eaeaea;
   --border:     #d4d4d4;
   --text:       #3c3c3c;
-  --text-muted: #767676;
+  --text-muted: #686868;
   --heading:    #1a1a1a;
-  --accent:     #0066ff;
+  --accent:     #005be2;
   --accent-dim: rgba(0, 102, 255, .07);
   --glow:       rgba(0, 102, 255, .1);
   --code-bg:    #f0f0f0;
   --line-num:   #b0b0b0;
-  --cursor:     #0066ff;
+  --cursor:     #005be2;
 }
 
 [data-theme="vibrant"] {
@@ -58,14 +58,14 @@
   --surface:    #2d1450;
   --border:     #3d1a6e;
   --text:       #d4bfff;
-  --text-muted: #9370db;
+  --text-muted: #9a7add;
   --heading:    #f0e6ff;
-  --accent:     #ff006e;
+  --accent:     #ff358c;
   --accent-dim: rgba(255, 0, 110, .1);
   --glow:       rgba(255, 0, 110, .15);
   --code-bg:    #0f0318;
   --line-num:   #4a2080;
-  --cursor:     #ff006e;
+  --cursor:     #ff358c;
 }
 
 /* --- RESET --------------------------------------------------------- */
@@ -594,8 +594,8 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
 .about__code-block .prop { color: var(--heading); }
 .about__code-block .num { color: #ff7eb6; }
 
-[data-theme="light"] .about__code-block .str { color: #d14; }
-[data-theme="light"] .about__code-block .num { color: #0086b3; }
+[data-theme="light"] .about__code-block .str { color: #d41041; }
+[data-theme="light"] .about__code-block .num { color: #00749b; }
 
 /* --- EXPERIENCE ---------------------------------------------------- */
 .timeline {
@@ -925,7 +925,6 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   font-size: .7rem;
   color: var(--accent);
   margin-bottom: 12px;
-  opacity: .7;
 }
 
 .quote-block__text {
