@@ -382,31 +382,21 @@
       "linkLabel": "Open the lab"
     },
     {
-      "title": "The Brain",
-      "desc": "A shared memory that my AI agents read from and write to, with access levels that decide what each one can see.",
-      "tags": ["AI agents", "Shared memory"]
-    },
-    {
       "title": "Personal AI agents",
-      "desc": "Assistants I run on my own hardware.",
-      "tags": ["AI agents", "Self-hosted"]
-    },
-    {
-      "title": "Local LLMs",
-      "desc": "Language models running on my own RTX 4090 PC.",
-      "tags": ["LLMs", "Local"]
+      "desc": "Assistants and language models that run on my own hardware. The agents share one memory, with access levels that decide what each one can see.",
+      "tags": ["Local LLMs", "Shared memory"]
     },
     {
       "title": "StackFall",
-      "desc": "A mobile-first browser game in a single HTML, Canvas and JavaScript file, with a leaderboard on a Cloudflare Worker.",
-      "tags": ["Game", "Canvas", "Cloudflare Worker"],
+      "desc": "A one-tap stacking game. Drop each floor as fast and clean as you can: miss the edge and the tower falls.",
+      "tags": ["Game", "Leaderboard"],
       "url": "https://raymondariwoola.github.io/StackFall/",
       "linkLabel": "Play it"
     },
     {
       "title": "Thai phrase flashcards",
-      "desc": "A four-file flashcard web app for learning Thai phrases.",
-      "tags": ["Web app", "Learning"],
+      "desc": "Practical phrases for frequent visitors to Thailand. Look one up, or tap it to practice.",
+      "tags": ["Language", "Learning"],
       "url": "https://raymondariwoola.github.io/thai-phrases-flashcards/",
       "linkLabel": "Open it"
     }

@@ -1091,7 +1091,7 @@ html:not(.js) .sit__panel + .sit__panel { border-top: 1px solid var(--rule); }
    =========================== */
 .builds { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
 .build {
-  grid-column: span 2;
+  grid-column: span var(--span, 2);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -1102,7 +1102,13 @@ html:not(.js) .sit__panel + .sit__panel { border-top: 1px solid var(--rule); }
   box-shadow: inset 0 0 0 1px var(--rule);
   transition: transform .4s var(--ease), box-shadow .4s var(--ease);
 }
-.build:nth-child(n+4) { grid-column: span 3; }
+/* Rows of three. When the count leaves one or two over, the last four or two cards go two to a row, so no
+   card is stranded beside a gap, whatever the number of builds. */
+.build:nth-last-child(2):nth-child(3n+1),
+.build:nth-last-child(2):nth-child(3n+1) ~ .build,
+.build:nth-last-child(4):nth-child(3n+1),
+.build:nth-last-child(4):nth-child(3n+1) ~ .build { --span: 3; }
+.build:only-child { --span: 6; }
 .build:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px var(--rule-2), 0 20px 40px -24px rgb(var(--ink-rgb) / .45); }
 .build__num { color: var(--sig); font: 500 .7rem/1 var(--mono); letter-spacing: .14em; }
 .build h3 { margin-top: 6px; font: 300 var(--step-2)/1.05 var(--display); letter-spacing: -.04em; }
@@ -1505,7 +1511,7 @@ html:not(.js) .sit__panel + .sit__panel { border-top: 1px solid var(--rule); }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tenets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .builds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .build, .build:nth-child(n+4) { grid-column: auto; }
+  .build { grid-column: auto; }
   .build:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .creds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .creds__col--wide { grid-column: 1 / -1; }
