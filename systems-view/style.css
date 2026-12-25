@@ -597,6 +597,13 @@ h1, h2, h3 { color: var(--ink); font-family: var(--display); }
   .tog,
   .bar__mark,
   .tag__dot { display: none; }
+  /* The reset near the top takes the background off every button and gives it the page's text colour. In a
+     contrast theme the visitor has chosen a colour for buttons and one for the words on them, and a page
+     that keeps only one of the two can end up with words nobody can read. So every button takes both from
+     the system, and so do the parts inside it. Nothing less than !important reaches every button here. */
+  button { background-color: ButtonFace !important; color: ButtonText !important; }
+  button * { color: ButtonText !important; }
+  button kbd { border-color: ButtonText !important; }
   .map__ring,
   .map__spokes path { stroke: CanvasText; opacity: 1; }
   .map__pulses circle { fill: Highlight; }

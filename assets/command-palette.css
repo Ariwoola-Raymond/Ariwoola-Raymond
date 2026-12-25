@@ -199,4 +199,10 @@ section[tabindex="-1"]:focus { outline: none; }
     color: HighlightText;
   }
   .cp__opt[aria-selected="true"] * { color: HighlightText; }
+
+  /* The box has no background of its own and shows focus with a shadow. It takes the system's colours for a
+     text box, and an outline, because a contrast theme removes shadows. Each theme's stylesheet does the
+     same for buttons, these ones included. */
+  .cp__input { padding-inline: 8px; background-color: Field; color: FieldText; }
+  .cp__input:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
 }

@@ -47,9 +47,9 @@ a real iPhone before relying on it.
 | --- | --- |
 | `validate_profile.js` | `profile.json` against the JSON Resume schema, the layout of `llms.txt`, and that no email or phone number appears in either or in `index.md` |
 | `contrast.js` | Colour contrast of the four Executive Brief palettes, worked out from the stylesheet |
-| `site_test.js` | All seven pages at two sizes: no script errors, no failed requests, no sideways scrolling, six roles with the current one first, the shared sections, no email or phone links |
+| `site_test.js` | All seven pages at two sizes: no script errors, no failed requests, no sideways scrolling, six roles with the current one first, the shared sections, no email or phone links, and no floating button on top of another |
 | `interact.js` | The home page in use: section index, situation tabs, colour palettes, contact button, projects launcher |
-| `modes.js` | The home page with JavaScript off, with reduced motion, and at nine screen widths. Then every theme in a Windows contrast theme, dark and light |
+| `modes.js` | The home page with JavaScript off, with reduced motion, and at nine screen widths. Then every theme in a Windows contrast theme, dark and light, at a computer's width and a narrow one. In Firefox it also uses a contrast theme of its own with yellow buttons, which shows faults the built-in ones hide |
 | `axe.js` | Accessibility scan (axe-core, WCAG 2.1 A and AA) of the home page in each palette |
 | `sv_checks.js` | The Systems View theme: accessibility in light and dark, nine widths, its controls, JavaScript off |
 | `palette_test.js` | The quick-jump palette on every theme |
@@ -76,3 +76,5 @@ a real iPhone before relying on it.
   from `content/site.json`.
 - A theme added or retired: update `PAGES` in `helpers.js`.
 - A new Executive Brief colour pair: add it to the list in `contrast.js`.
+- A check that measures where the page lands after a jump: wait with `settled(page)` from `helpers.js`, never for
+  a fixed time. A smooth scroll down a long page takes over a second, and how long changes with the browser's version.

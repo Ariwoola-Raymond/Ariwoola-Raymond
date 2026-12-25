@@ -1,7 +1,7 @@
 // The home page with JavaScript off, with reduced motion and at nine screen widths, then every theme in a Windows
 // contrast theme.
 // Usage: node modes.js
-const { BASE, OUT, ENGINE, launch, newPage, reporter } = require('./helpers');
+const { BASE, OUT, ENGINE, launch, launchWithOwnContrastTheme, newPage, reporter } = require('./helpers');
 
 const URL = BASE + '/';
 
@@ -50,8 +50,15 @@ const URL = BASE + '/';
   // 4) A Windows contrast theme, dark and light, in every theme. It replaces the page's colours with the visitor's
   //    own. So decoration that depends on the site's colours must be gone, the controls that change colours must
   //    be left out, drawn parts must take the theme's colours, and whatever is marked as chosen by a tint must
-  //    be marked with the system's selection colour instead.
+  //    be marked with the system's selection colour instead. A button or a text box must keep the system's own
+  //    background, because its words are in a colour chosen to be read on that and not on the page.
   //    Safari has no contrast themes: its engine can be told to say one is on, but it never recolours the page.
+  // Runs in the page: the buttons and text boxes on screen whose background is see-through.
+  const seeThrough = () => [...document.querySelectorAll('button, input, textarea, select')].filter((el) => {
+    if (!el.getClientRects().length || getComputedStyle(el).visibility === 'hidden') return false;
+    const parts = (getComputedStyle(el).backgroundColor.match(/[\d.]+/g) || []).map(Number);
+    return parts.length > 3 && parts[3] <= 0.05;
+  }).map((el) => el.tagName.toLowerCase() + '.' + (String(el.className).split(' ')[0] || el.id));
   const contrastPages = [
     ['home', '/'], ['systems-view', '/systems-view/'], ['corporate-polished', '/corporate-polished/'],
     ['creative-dynamic', '/creative-dynamic/'], ['minimal-elegant', '/minimal-elegant/'], ['tech-forward', '/tech-forward/'],
@@ -71,6 +78,7 @@ const URL = BASE + '/';
           text: getComputedStyle(document.body).color,
           themeText: system('CanvasText'),
           themeChosen: system('Highlight'),
+          buttonText: system('ButtonText'),
           colourControls: {
             'palette button': shown(document.getElementById('paletteBtn')),
             'palette in the index': shown(swatches && swatches.closest('.idx__block')),
@@ -86,8 +94,10 @@ const URL = BASE + '/';
           mapLine: style('.map__spokes path').stroke,
         };
       });
+      const bare = await page.evaluate(seeThrough);
       await page.screenshot({ path: `${OUT}/${name}-contrast-${scheme}.png` });
       await page.keyboard.press('/'); await page.waitForTimeout(350);
+      const bareInJump = await page.evaluate(seeThrough);
       const jump = await page.evaluate(() => {
         const dialog = document.querySelector('dialog.cp'), row = document.querySelector('.cp__opt[aria-selected="true"]');
         return { open: !!(dialog && dialog.open), colourCommands: document.querySelectorAll('.cp__group[aria-label="Colours"] .cp__opt').length, chosenRow: row ? getComputedStyle(row).backgroundColor : 'no row is marked' };
@@ -101,11 +111,12 @@ const URL = BASE + '/';
       must(controls.length > 0, 'the page has a colour control to leave out');
       must(controls.every(([, state]) => state === false), 'still shown: ' + controls.filter(([, state]) => state).map(([part]) => part).join(', '));
       must(facts.coverEdge === 'solid', 'a drawn book cover has an edge');
+      must(bare.length === 0 && bareInJump.length === 0, 'see-through buttons or text boxes: ' + [...new Set([...bare, ...bareInJump])].join(', '));
       must(jump.open && jump.colourCommands === 0, 'Quick jump opens and offers no colour commands');
       must(jump.chosenRow === facts.themeChosen, 'the active Quick jump row has the selection colour');
       if (name === 'home') {
         must(facts.numeral === 'none', 'no outline numerals');
-        must(facts.indexLines === facts.themeText, 'the lines on the index button have the text colour');
+        must(facts.indexLines === facts.buttonText, "the lines on the index button have the button's text colour");
         must(facts.chosenTab === facts.themeChosen, 'the chosen tab has the selection colour');
         must(facts.roleToggle === 'solid', 'the plus and minus on each role are drawn');
       }
@@ -113,6 +124,82 @@ const URL = BASE + '/';
       const extra = name === 'home' ? ' and the chosen tab' : name === 'systems-view' ? ' and the map' : '';
       t.check(notMet.length === 0, `${name}, ${scheme} contrast theme: no colour controls, nothing drawn is lost, Quick jump${extra} ${extra ? 'use' : 'uses'} the system's colours`, { notMet, facts, jump });
     }
+
+    // The same on a narrow window, which is also what a visitor gets after zooming far in. The four older themes
+    // then fold their links behind a menu button, whose three bars are drawn with a background colour.
+    for (const [name, path] of contrastPages.slice(2)) {
+      if (ENGINE === 'webkit') continue;
+      ({ context, page } = await newPage(browser, { viewport: { width: 390, height: 800 }, forcedColors: 'active', colorScheme: scheme, reducedMotion: 'reduce' }));
+      await page.goto(BASE + path, { waitUntil: 'load' }); await page.waitForTimeout(600);
+      const menu = await page.evaluate(() => {
+        const p = document.body.appendChild(document.createElement('span')); p.style.cssText = 'forced-color-adjust:none;color:ButtonText'; const buttonText = getComputedStyle(p).color; p.remove();
+        const button = document.getElementById('menuBtn'), bar = button && button.querySelector('span');
+        return { shown: !!button && button.getClientRects().length > 0, bar: bar ? getComputedStyle(bar).backgroundColor : 'no bars', buttonText };
+      });
+      const bare = await page.evaluate(seeThrough);
+      await context.close();
+      t.check(menu.shown && menu.bar === menu.buttonText && bare.length === 0, `${name}, ${scheme} contrast theme, narrow window: the menu button is drawn and no button is see-through`, { menu, bare });
+    }
+  }
+
+  // 5) A contrast theme of our own, which only Firefox can be given: yellow buttons with black words, on a black
+  //    page with white words. Every button must have the button's background, every word in it must be readable
+  //    on what is really behind it, and nothing may be dimmed. See OWN_CONTRAST_THEME in helpers.js for why the
+  //    built-in themes of step 4 cannot show this.
+  if (ENGINE !== 'firefox') {
+    t.check(true, 'a contrast theme with button colours of its own: only Firefox can be given one, so not checked in this browser');
+  } else {
+    // Runs in the page: what is wrong with the buttons and text boxes on screen, as short lines.
+    const unreadable = () => {
+      const system = (keyword) => { const p = document.body.appendChild(document.createElement('span')); p.style.cssText = 'forced-color-adjust:none;color:' + keyword; const v = getComputedStyle(p).color; p.remove(); return v; };
+      const colours = { face: system('ButtonFace'), chosen: system('Highlight'), field: system('Field'), page: system('Canvas') };
+      const light = (c) => { const m = (c.match(/[\d.]+/g) || []).map(Number); const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(m[0]) + 0.7152 * f(m[1]) + 0.0722 * f(m[2]); };
+      const ratio = (a, b) => (Math.max(light(a), light(b)) + 0.05) / (Math.min(light(a), light(b)) + 0.05);
+      const label = (el) => el.tagName.toLowerCase() + '.' + (String(el.className.baseVal !== undefined ? el.className.baseVal : el.className).trim().split(/\s+/)[0] || el.id || '-');
+      const found = new Set();
+      if (colours.face === colours.page) found.add('this browser gave buttons the colour of the page, so the theme of our own is not in force');
+      for (const el of document.querySelectorAll('button, input, textarea, select')) {
+        if (!el.getClientRects().length) continue;
+        const style = getComputedStyle(el);
+        if (style.visibility === 'hidden' || parseFloat(style.opacity) < 0.05) continue;
+        const wanted = el.tagName === 'BUTTON' ? [colours.face, colours.chosen] : [colours.field];
+        if (!wanted.includes(style.backgroundColor)) found.add(`${label(el)} has the background ${style.backgroundColor}`);
+        if (parseFloat(style.opacity) < 0.99) found.add(`${label(el)} is dimmed to ${style.opacity}`);
+        for (const part of [el, ...el.querySelectorAll('*')]) {
+          const drawn = part instanceof SVGElement;
+          if (!part.getClientRects().length || !(drawn || [...part.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()))) continue;
+          const partStyle = getComputedStyle(part);
+          const colour = drawn ? (partStyle.stroke !== 'none' ? partStyle.stroke : partStyle.fill) : partStyle.color;
+          if (!colour || colour === 'none') continue;
+          let behind = null;
+          for (let e = drawn ? part.parentElement : part; e && !behind; e = e.parentElement) { const b = getComputedStyle(e).backgroundColor; const a = (b.match(/[\d.]+/g) || []).map(Number); if (a.length < 4 || a[3] > 0.5) behind = b; }
+          const r = ratio(colour, behind || colours.page);
+          if (r < 4.5) found.add(`${label(el)}: ${label(part)} is ${colour} on ${behind || colours.page}, ${r.toFixed(1)} to 1`);
+        }
+      }
+      return [...found];
+    };
+    const strict = await launchWithOwnContrastTheme();
+    for (const width of [1280, 390]) {
+      for (const [name, path] of contrastPages) {
+        ({ context, page } = await newPage(strict, { viewport: { width, height: 800 }, reducedMotion: 'reduce' }));
+        await page.goto(BASE + path, { waitUntil: 'load' }); await page.waitForTimeout(600);
+        const problems = [];
+        const look = async (state) => { for (const line of await page.evaluate(unreadable)) problems.push(`${state}: ${line}`); };
+        const during = async (state, open, close) => { try { await open(); } catch (e) { return; } await page.waitForTimeout(600); await look(state); if (close) { await close(); await page.waitForTimeout(300); } };
+        await look('at rest');
+        await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight * 0.4, behavior: 'instant' })); await page.waitForTimeout(700);
+        await look('scrolled down');
+        await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' })); await page.waitForTimeout(300);
+        if (await page.locator('#indexBtn').count()) await during('with the index open', () => page.click('#indexBtn', { timeout: 2000 }), () => page.keyboard.press('Escape'));
+        if (width === 390 && await page.locator('#menuBtn').count()) await during('with the menu open', () => page.click('#menuBtn', { timeout: 2000 }), () => page.click('#menuBtn', { timeout: 2000 }));
+        await during('with Quick jump open', () => page.keyboard.press('/'), () => page.keyboard.press('Escape'));
+        await during('with the side projects open', () => page.click('.pl-fab', { timeout: 2000 }), () => page.keyboard.press('Escape'));
+        await context.close();
+        t.check(problems.length === 0, `${name}, ${width}px wide, a contrast theme with yellow buttons: every button and text box is readable`, [...new Set(problems)].slice(0, 12));
+      }
+    }
+    await strict.close();
   }
 
   t.done();

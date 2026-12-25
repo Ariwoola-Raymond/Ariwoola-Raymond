@@ -54,6 +54,24 @@ const launch = () => (ENGINE === 'chromium'
   ? playwright.chromium.launch({ channel: process.env.BROWSER_CHANNEL || 'chrome', headless: true })
   : playwright[ENGINE].launch({ headless: true }));
 
+/* Firefox, started with a contrast theme of our own making: a black page with white words, and yellow buttons
+   with black words. The contrast themes that Chrome and Firefox imitate by themselves give buttons the page's
+   own colours, so they cannot show a button that kept the page's text colour on its own background, or its
+   own text colour on the page's. Used only when BROWSER_ENGINE is firefox. */
+const OWN_CONTRAST_THEME = {
+  'browser.display.document_color_use': 2,
+  'browser.display.use_system_colors': false,
+  'ui.use_standins_for_native_colors': false,
+  'browser.display.background_color': '#000000', 'browser.display.background_color.dark': '#000000',
+  'browser.display.foreground_color': '#ffffff', 'browser.display.foreground_color.dark': '#ffffff',
+  'browser.anchor_color': '#66ccff', 'browser.anchor_color.dark': '#66ccff',
+  'browser.visited_color': '#66ccff', 'browser.visited_color.dark': '#66ccff',
+  'browser.active_color': '#66ccff', 'browser.active_color.dark': '#66ccff',
+  'ui.buttonface': '#ffd400', 'ui.buttontext': '#000000',
+  'ui.highlight': '#ff66cc', 'ui.highlighttext': '#000000',
+};
+const launchWithOwnContrastTheme = () => playwright.firefox.launch({ headless: true, firefoxUserPrefs: OWN_CONTRAST_THEME });
+
 /* ----- A tiny PNG of one flat colour, made here so no picture file is kept in the repo ----- */
 const CRC_TABLE = Array.from({ length: 256 }, (_, n) => {
   let c = n;
@@ -120,6 +138,23 @@ async function newPage(browser, options = {}) {
   return { context, page };
 }
 
+/* Waits for a jump down the page to finish. A smooth scroll over a long page takes more than a second, and how
+   long depends on the browser and its version, so no fixed wait is safe. This gives the scroll a moment to
+   begin, because the page closes its dialog first, then waits until the page has stopped moving. */
+async function settled(page, { begin = 500, limit = 6000 } = {}) {
+  await page.waitForTimeout(begin);
+  const started = Date.now();
+  let last = null;
+  let still = 0;
+  while (Date.now() - started < limit) {
+    const y = await page.evaluate(() => Math.round(window.scrollY));
+    still = y === last ? still + 1 : 0;
+    if (still >= 3) return;
+    last = y;
+    await page.waitForTimeout(100);
+  }
+}
+
 /* The colour of one pixel on screen, as [r, g, b]. x and y are measured from the top left of the window. */
 async function pixelAt(page, x, y) {
   const png = await page.screenshot({ clip: { x: Math.round(x), y: Math.round(y), width: 1, height: 1 } });
@@ -176,5 +211,5 @@ async function axeViolations(page, selector) {
 
 module.exports = {
   BASE, BASE_MANY, COVERS, ENGINE, OUT, ROOT, PAGES, AXE_TAGS, COVER_COLOUR, COVER_HOST,
-  launch, guard, newPage, coverRequests, pixelAt, sameColour, reporter, axeViolations,
+  launch, launchWithOwnContrastTheme, guard, newPage, settled, coverRequests, pixelAt, sameColour, reporter, axeViolations,
 };

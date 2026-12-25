@@ -58,6 +58,20 @@ const books = readingPlan(JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 
       await page.evaluate(() => { const e = document.getElementById('experience'); window.scrollTo(0, e.getBoundingClientRect().top + window.scrollY - 70); });
       await page.waitForTimeout(900);
       await page.screenshot({ path: `${OUT}/${name}-${tag}-career.png` });
+      // The small buttons that float over the page, such as back to top and side projects, must not sit on one another.
+      const stacked = await page.evaluate(() => {
+        const floating = [...document.querySelectorAll('body *')].filter((e) => {
+          const c = getComputedStyle(e), b = e.getBoundingClientRect();
+          return c.position === 'fixed' && c.visibility !== 'hidden' && parseFloat(c.opacity) > 0.05 && b.width > 0 && b.width < 120 && b.height < 120 && b.top > innerHeight / 2;
+        });
+        const pairs = [];
+        floating.forEach((a, i) => floating.slice(i + 1).forEach((b) => {
+          if (a.contains(b) || b.contains(a)) return;
+          const p = a.getBoundingClientRect(), q = b.getBoundingClientRect();
+          if (Math.min(p.right, q.right) > Math.max(p.left, q.left) && Math.min(p.bottom, q.bottom) > Math.max(p.top, q.top)) pairs.push(`${String(a.className).split(' ')[0] || a.id} and ${String(b.className).split(' ')[0] || b.id}`);
+        }));
+        return pairs;
+      });
 
       const problems = [];
       if (errors.length) problems.push('JS errors ' + JSON.stringify(errors));
@@ -71,6 +85,7 @@ const books = readingPlan(JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 
       if (info.themeLinks.length < 5) problems.push('theme links ' + info.themeLinks.length);
       if (info.img.some((i) => /BROKEN|profile\.jpg/.test(i))) problems.push('images ' + info.img);
       if (!info.fab) problems.push('no projects launcher');
+      if (stacked.length) problems.push('floating buttons sit on one another: ' + stacked.join('; '));
       if (info.mail) problems.push('email still present: ' + info.mail);
       if (!info.ai || info.aiItems < 11) problems.push('AI section missing or short: ' + info.aiItems);
       if (info.books !== books) problems.push(`Reading shelf shows ${info.books} book(s), expected ${books}`);

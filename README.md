@@ -85,9 +85,19 @@ their own. Each stylesheet ends with a block of rules for that case, under `@med
   colours or drawn as a border. Background colours are the first thing a contrast theme removes.
 - Whatever is marked as chosen by a tint, such as the selected tab or the active row in Quick jump, takes the
   system's selection colours.
+- Buttons and text boxes keep the system's own background. Each theme's reset removes it, and without it
+  their words would sit on the page's colour, which a visitor's theme did not choose them to be read on.
+  Small parts drawn inside a button, such as the three bars of a menu button, take the button's text colour.
 
 A new part that shows its shape or its state through a background colour alone needs a rule there too.
-`tests/modes.js` checks every theme in a dark and a light contrast theme.
+`tests/modes.js` checks every theme in a dark and a light contrast theme, at a computer's width and at a
+narrow one, which is also what a visitor gets after zooming far in.
+
+## Buttons that float over the page
+
+The side-projects button sits in the bottom right corner of every theme (`assets/projects-launcher.css`).
+The four older themes also have a back-to-top button, which goes directly above it. Anything else that
+floats must keep clear of both: `tests/site_test.js` fails when two floating buttons sit on one another.
 
 ## The reading list
 

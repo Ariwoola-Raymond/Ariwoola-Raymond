@@ -390,3 +390,18 @@
 @media (prefers-reduced-motion: reduce) {
   .pl-view, .pl-ring__bar, .pl-btn { transition: none; }
 }
+
+/* A Windows contrast theme replaces the launcher's colours with the visitor's own. Its panel is partly
+   see-through, which would let the page show behind its words, so it takes the system's solid background,
+   and the button is no longer dimmed. The hint beside the button is part of the button, so it takes the
+   button's background. Focus is shown here with shadows and tints, which such a theme removes, so it gets
+   an outline instead. Each theme's stylesheet gives every button the system's own colours, these included. */
+@media (forced-colors: active) {
+  .pl-modal__panel { background-color: Canvas; }
+  .pl-fab__hint { background-color: ButtonFace; border: 1px solid ButtonText; }
+  .pl-fab { opacity: 1; }
+  .pl-fab:focus-visible,
+  .pl-modal__close:focus-visible,
+  .pl-card:focus-visible,
+  .pl-btn:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+}

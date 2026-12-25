@@ -1515,9 +1515,28 @@ section { overflow-x: clip; }
   }
 }
 
+/* The side-projects button sits in the bottom right corner of every theme (assets/projects-launcher.css:
+   44px, 1.5rem from the edges, and 40px at 1rem on a narrow screen). The back-to-top button used to sit in
+   the same corner, underneath it. It now goes directly above, centred on it, with a 12px gap. */
+.back-to-top { right: 1.5rem; bottom: calc(1.5rem + 44px + 12px); }
+@media (max-width: 640px) {
+  .back-to-top { right: calc(1rem - 2px); bottom: calc(1rem + 40px + 12px); }
+}
+
 /* A Windows contrast theme replaces the page's colours with the visitor's own. The colour picker would be an
    empty button that changes nothing, so it is left out. */
 @media (forced-colors: active) {
   #themeToggle,
   #themePalette { display: none; }
+
+  /* The reset near the top takes the background off every button and gives it the page's text colour. In a
+     contrast theme the visitor has chosen a colour for buttons and one for the words on them, and a page
+     that keeps only one of the two can end up with words nobody can read. So every button takes both from
+     the system, and so do the parts inside it. Nothing less than !important reaches every button here. */
+  button { background-color: ButtonFace !important; color: ButtonText !important; }
+  button * { color: ButtonText !important; }
+  button kbd { border-color: ButtonText !important; }
+
+  /* The three bars of the menu button are drawn with a background colour, which a contrast theme removes. */
+  .nav__menu-btn span { background: ButtonText; forced-color-adjust: none; }
 }

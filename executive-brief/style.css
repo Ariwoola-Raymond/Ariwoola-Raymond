@@ -1637,16 +1637,24 @@ html:not(.js) .sit__panel + .sit__panel { border-top: 1px solid var(--rule); }
   .pal,
   .idx__block--palette { display: none; }
 
-  /* Lines and bars that are drawn with a background colour. */
-  .idx-btn__bars i,
+  /* The reset near the top takes the background off every button and gives it the page's text colour. In a
+     contrast theme the visitor has chosen a colour for buttons and one for the words on them, and a page
+     that keeps only one of the two can end up with words nobody can read. So every button takes both from
+     the system, and so do the parts inside it. Nothing less than !important reaches every button here. */
+  button { background-color: ButtonFace !important; color: ButtonText !important; }
+  button * { color: ButtonText !important; }
+  button kbd { border-color: ButtonText !important; }
+
+  /* Lines and bars that are drawn with a background colour. Those inside a button take the button's text colour. */
+  .idx-btn__bars i { background: ButtonText; forced-color-adjust: none; }
   .ba__row i { background: CanvasText; forced-color-adjust: none; }
   .ba__row--after i,
   .hdr__bar i { background: Highlight; forced-color-adjust: none; }
 
   /* The selected problem is marked by a tint and a thin bar, and both are gone. It takes the system's
      selection colours instead, as a selected item does everywhere else in Windows. */
-  .sit__tab[aria-selected="true"] { background: Highlight; color: HighlightText; forced-color-adjust: none; }
-  .sit__tab[aria-selected="true"] * { color: HighlightText; }
+  .sit__tab[aria-selected="true"] { background: Highlight !important; color: HighlightText !important; forced-color-adjust: none; }
+  .sit__tab[aria-selected="true"] * { color: HighlightText !important; }
   .sit__tab[aria-selected="true"]::before { background: HighlightText; }
   .sit__tab[aria-selected="true"]:focus-visible { outline-color: HighlightText; }
 
