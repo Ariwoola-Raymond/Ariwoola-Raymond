@@ -1540,3 +1540,33 @@ section { overflow-x: clip; }
   /* The three bars of the menu button are drawn with a background colour, which a contrast theme removes. */
   .nav__menu-btn span { background: ButtonText; forced-color-adjust: none; }
 }
+
+/* ---------- When scripts are off, or stop ----------
+   The blocks marked "reveal" start out invisible, and a script fades each one in as it scrolls into view. They
+   are hidden only while the "js" class is on <html>. The first script in the page puts it there, and takes it
+   away again if this theme's script fails to start, so the words are never left invisible. Controls that only
+   a script can work are left out in that case. */
+html:not(.js) .reveal,
+html:not(.js) .reveal--left,
+html:not(.js) .reveal--right,
+html:not(.js) .reveal--scale { opacity: 1; transform: none; }
+html:not(.js) #themeToggle,
+html:not(.js) #themePalette,
+html:not(.js) #menuBtn { display: none; }
+
+/* A section that a link has moved the keyboard to does not need a ring around the whole of it. */
+[tabindex="-1"]:focus { outline: none; }
+
+/* ---------- Reduced motion ----------
+   For a visitor who has asked their system for less motion: nothing fades, slides, floats, blinks or counts up,
+   and a link to a section goes there at once. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal,
+  .reveal--left,
+  .reveal--right,
+  .reveal--scale { opacity: 1 !important; transform: none !important; }
+  *,
+  *::before,
+  *::after { animation: none !important; transition: none !important; }
+}

@@ -6,6 +6,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 {{> head-meta}}
 
+  <!-- Runs before first paint. It says that scripts run, which is what lets the blocks below start out hidden
+       and fade in. It puts back the colours a visitor chose. And if this theme's own script has not started
+       by the time the page has been read, it takes its word back, so that nothing stays hidden. -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var t = localStorage.getItem('ra-theme-corp');
+        if (t === 'navy' || t === 'dark' || t === 'light' || t === 'vibrant') d.setAttribute('data-theme', t);
+      } catch (e) { /* the browser keeps nothing for this site: the default colours stay */ }
+      document.addEventListener('DOMContentLoaded', function () {
+        if (!d.hasAttribute('data-started')) d.classList.remove('js');
+      });
+    }());
+  </script>
+
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='4' fill='%23c9a84c'/><text x='50' y='68' font-family='Georgia' font-size='42' font-weight='bold' text-anchor='middle' fill='%230b1628'>RA</text></svg>">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -319,7 +336,7 @@
   <footer class="footer">
     <div class="container">
       <div class="footer__inner">
-        <p class="footer__text">&copy; <script>document.write(new Date().getFullYear())</script> Raymond Ariwoola. Built in Dubai.</p>
+        <p class="footer__text">&copy; {{build.year}} Raymond Ariwoola. Built in Dubai.</p>
         <div class="footer__links">
           <a href="{{person.linkedin.url}}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>

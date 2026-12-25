@@ -1,5 +1,5 @@
-// The home page with JavaScript off, with reduced motion and at nine screen widths, then every theme in a Windows
-// contrast theme.
+// The home page with JavaScript off, with reduced motion and at nine screen widths. Then every theme in a Windows
+// contrast theme, and every theme when scripts are off, stop early or may keep nothing, and with less motion.
 // Usage: node modes.js
 const { BASE, OUT, ENGINE, launch, launchWithOwnContrastTheme, newPage, reporter } = require('./helpers');
 
@@ -200,6 +200,97 @@ const URL = BASE + '/';
       }
     }
     await strict.close();
+  }
+
+  // 6) Every theme when scripts do not run, stop early or may keep nothing, and for a visitor who has asked for
+  //    less motion. Parts of each page start out invisible and are faded in by a script, so in each of these
+  //    cases the question is the same: are any words left that a visitor cannot see?
+  // Runs in the page: how many words are invisible although they are part of the page, with two examples.
+  const unseenWords = () => {
+    let unseen = 0, all = 0; const examples = [];
+    for (const el of document.querySelectorAll('main *, section *, header *, footer *')) {
+      const own = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent.trim()).join(' ').trim();
+      if (own.length < 3 || el.closest('dialog, [hidden], template, noscript, script, style')) continue;
+      let seen = 1;
+      for (let e = el; e && e !== document.documentElement; e = e.parentElement) {
+        const c = getComputedStyle(e);
+        if (c.display === 'none') { seen = -1; break; }   // left out on purpose, such as a menu that is closed
+        seen *= parseFloat(c.opacity);
+        if (c.visibility === 'hidden') seen = 0;
+      }
+      if (seen < 0) continue;
+      const words = own.split(/\s+/).length;
+      all += words;
+      if (seen < 0.1) { unseen += words; if (examples.length < 2) examples.push(own.slice(0, 40)); }
+    }
+    return { unseen, all, examples };
+  };
+  const walkDown = async (pg) => {
+    const height = await pg.evaluate(() => document.documentElement.scrollHeight);
+    for (let y = 0; y < height; y += 500) { await pg.evaluate((v) => window.scrollTo({ top: v, behavior: 'instant' }), y); await pg.waitForTimeout(60); }
+    await pg.waitForTimeout(1100);
+  };
+  const olderThemes = contrastPages.slice(2).map(([name]) => name);
+  for (const [name, path] of contrastPages) {
+    const own = (name === 'home' ? '/executive-brief' : '/' + name) + '/script.js';
+
+    // Scripts off: nothing can be faded in, so nothing may start out hidden.
+    ({ context, page } = await newPage(browser, { viewport: { width: 1280, height: 800 }, javaScriptEnabled: false }));
+    await page.goto(BASE + path, { waitUntil: 'load' }); await page.waitForTimeout(500);
+    const off = await page.evaluate(unseenWords);
+    await context.close();
+
+    // The browser refuses to keep anything for the site, which it reports by throwing an error.
+    ({ context, page } = await newPage(browser, { viewport: { width: 1280, height: 800 } }));
+    const thrown = []; page.on('pageerror', (e) => thrown.push(e.message.slice(0, 80)));
+    await page.addInitScript(() => {
+      const refuse = () => { throw new DOMException('The operation is insecure.', 'SecurityError'); };
+      Object.defineProperty(window, 'localStorage', { get: refuse });
+      Object.defineProperty(window, 'sessionStorage', { get: refuse });
+    });
+    await page.goto(BASE + path, { waitUntil: 'load' }); await page.waitForTimeout(500);
+    await walkDown(page);
+    const refused = await page.evaluate(unseenWords);
+    await context.close();
+
+    // The theme's own script never arrives.
+    ({ context, page } = await newPage(browser, { viewport: { width: 1280, height: 800 } }));
+    await page.route((url) => url.pathname.endsWith(own), (route) => route.abort());
+    await page.goto(BASE + path, { waitUntil: 'load' }); await page.waitForTimeout(700);
+    const missing = await page.evaluate(unseenWords);
+    await context.close();
+
+    t.check(off.unseen === 0 && refused.unseen === 0 && thrown.length === 0 && missing.unseen === 0,
+      `${name}: no words stay invisible with scripts off, with storage refused or when the theme's script does not arrive`,
+      { scriptsOff: off, storageRefused: refused, errors: thrown, scriptMissing: missing });
+
+    // Less motion: everything is there at once, nothing moves, and the figures are not counted up.
+    ({ context, page } = await newPage(browser, { viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' }));
+    await page.goto(BASE + path, { waitUntil: 'load' }); await page.waitForTimeout(700);
+    const calm = await page.evaluate(unseenWords);
+    const moving = await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').map((a) => a.animationName || a.transitionProperty || 'animation').slice(0, 5));
+    const typedBefore = await page.evaluate(() => ['typingText', 'heroName'].map((id) => (document.getElementById(id) || {}).textContent || '').join('|'));
+    const figures = await page.evaluate(() => [...document.querySelectorAll('[data-count]')].map((e) => e.textContent.trim()).join('|'));
+    await page.waitForTimeout(1500);
+    const typedAfter = await page.evaluate(() => ['typingText', 'heroName'].map((id) => (document.getElementById(id) || {}).textContent || '').join('|'));
+    const smooth = await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior);
+    await context.close();
+    const figuresRight = !olderThemes.includes(name) || figures === '10+|10,000+|100+|240';
+    // Creative types its title and Tech Forward its name. With less motion both must simply be there, and stay.
+    const typedRight = typedBefore === typedAfter && (!['creative-dynamic', 'tech-forward'].includes(name) || typedBefore.replace(/\|/g, '').length > 8);
+    t.check(calm.unseen === 0 && moving.length === 0 && typedRight && figuresRight && smooth !== 'smooth',
+      `${name}, less motion asked for: every word is there at once, nothing moves, types or counts up, and links jump`,
+      { unseen: calm, moving, typedBefore, typedAfter, figures, scrollBehaviour: smooth });
+
+    // A link in the menu takes the keyboard to its section and leaves the section's address behind.
+    if (olderThemes.includes(name)) {
+      ({ context, page } = await newPage(browser, { viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' }));
+      await page.goto(BASE + path, { waitUntil: 'load' }); await page.waitForTimeout(500);
+      await page.click('.nav__links a[href="#experience"]'); await page.waitForTimeout(500);
+      const went = await page.evaluate(() => ({ focus: document.activeElement.id, hash: location.hash, top: Math.round(document.getElementById('experience').getBoundingClientRect().top) }));
+      await context.close();
+      t.check(went.focus === 'experience' && went.hash === '#experience' && went.top >= -5 && went.top <= 140, `${name}: a link in the menu takes the keyboard to its section and leaves its address`, went);
+    }
   }
 
   t.done();

@@ -6,6 +6,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 {{> head-meta}}
 
+  <!-- Runs before first paint. It says that scripts run, which is what lets the blocks below start out hidden
+       and fade in. It puts back the colours a visitor chose. And if this theme's own script has not started
+       by the time the page has been read, it takes its word back, so that nothing stays hidden. -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var t = localStorage.getItem('ra-theme-min');
+        if (t === 'navy' || t === 'dark' || t === 'light' || t === 'vibrant') d.setAttribute('data-theme', t);
+      } catch (e) { /* the browser keeps nothing for this site: the default colours stay */ }
+      document.addEventListener('DOMContentLoaded', function () {
+        if (!d.hasAttribute('data-started')) d.classList.remove('js');
+      });
+    }());
+  </script>
+
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text x='50' y='72' font-family='Georgia' font-size='60' text-anchor='middle' fill='%231a1a1a'>R</text></svg>">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -281,7 +298,7 @@
   <!-- FOOTER -->
   <footer class="footer">
     <div class="wrap">
-      <p class="footer__text">&copy; <script>document.write(new Date().getFullYear())</script> Raymond Ariwoola</p>
+      <p class="footer__text">&copy; {{build.year}} Raymond Ariwoola</p>
 {{> theme-switcher}}
     </div>
   </footer>

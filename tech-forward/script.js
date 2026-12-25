@@ -5,13 +5,30 @@
 (function () {
   'use strict';
 
+  /* ----- What the visitor's browser allows ----- */
+  // A visitor who has asked their system for less motion gets no counting, typing or gliding.
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var glide = reduceMotion ? 'auto' : 'smooth';
+  // Some browsers refuse to keep anything for a site, and say so by throwing. The page must work all the same.
+  function recall(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function keep(key, value) { try { localStorage.setItem(key, value); } catch (e) { /* nothing is kept: fine */ } }
+  // A link to a section takes the keyboard there as well as the eye, so that the next Tab carries on from the
+  // section and not from the menu, and it leaves the section's address in the address bar.
+  function goTo(target, id) {
+    target.scrollIntoView({ behavior: glide });
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+    if (window.history && history.pushState) history.pushState(null, '', id);
+  }
+
   /* ---- Theme ---------------------------------------------------- */
   var html = document.documentElement;
   var themeToggle = document.getElementById('themeToggle');
   var palette = document.getElementById('palette');
   var swatches = document.querySelectorAll('[data-set-theme]');
 
-  var saved = localStorage.getItem('ra-theme-tech') || 'dark';
+  var saved = recall('ra-theme-tech');
+  if (!saved || !document.querySelector('[data-set-theme="' + saved + '"]')) saved = 'dark';
   html.setAttribute('data-theme', saved);
   markActive(saved);
 
@@ -24,7 +41,7 @@
     s.addEventListener('click', function () {
       var t = this.getAttribute('data-set-theme');
       html.setAttribute('data-theme', t);
-      localStorage.setItem('ra-theme-tech', t);
+      keep('ra-theme-tech', t);
       markActive(t);
       palette.classList.remove('open');
     });
@@ -53,7 +70,7 @@
   }, { passive: true });
 
   btt.addEventListener('click', function () {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: glide });
   });
 
   /* ---- Active nav link ------------------------------------------ */
@@ -94,16 +111,22 @@
   /* ---- Scroll reveal -------------------------------------------- */
   var reveals = document.querySelectorAll('.reveal');
 
-  var revealObs = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('revealed');
-        revealObs.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    reveals.forEach(function (el) { el.classList.add('revealed'); });
+  } else {
+    var revealObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          revealObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
 
-  reveals.forEach(function (el) { revealObs.observe(el); });
+    reveals.forEach(function (el) { revealObs.observe(el); });
+  }
+  // The first script in the page hides these blocks only while it believes this one is looking after them.
+  document.documentElement.setAttribute('data-started', '');
 
   /* ---- Counter animation ---------------------------------------- */
   var counters = document.querySelectorAll('[data-count]');
@@ -117,10 +140,12 @@
     });
   }, { threshold: 0.5 });
 
-  counters.forEach(function (c) { counterObs.observe(c); });
+  // The page already shows the final figures. They only count up for a visitor who has not asked for less motion.
+  if (!reduceMotion) counters.forEach(function (c) { counterObs.observe(c); });
 
   function animateCounter(el) {
     var target = parseInt(el.getAttribute('data-count'), 10);
+    var written = el.textContent;   // the figure as the content file gives it
     var duration = 2000;
     var start = null;
 
@@ -131,6 +156,7 @@
       var val = Math.floor(ease * target);
       el.textContent = (target >= 1000 ? val.toLocaleString() : val) + (el.hasAttribute('data-suffix') ? el.getAttribute('data-suffix') : '+');
       if (progress < 1) requestAnimationFrame(step);
+      else el.textContent = written;
     }
 
     requestAnimationFrame(step);
@@ -138,7 +164,8 @@
 
   /* ---- Typing effect for hero name ------------------------------ */
   var heroName = document.getElementById('heroName');
-  if (heroName) {
+  // The page already shows the name. It is only typed out for a visitor who has not asked for less motion.
+  if (heroName && !reduceMotion) {
     var fullText = heroName.textContent;
     heroName.textContent = '';
     heroName.style.visibility = 'visible';
@@ -164,7 +191,7 @@
       var target = document.querySelector(href);
       if (target) {
         e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth' });
+        goTo(target, href);
       }
     });
   });

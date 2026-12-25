@@ -6,6 +6,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 {{> head-meta}}
 
+  <!-- Runs before first paint. It says that scripts run, which is what lets the blocks below start out hidden
+       and fade in. It puts back the colours a visitor chose. And if this theme's own script has not started
+       by the time the page has been read, it takes its word back, so that nothing stays hidden. -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var t = localStorage.getItem('ra-theme');
+        if (t === 'navy' || t === 'dark' || t === 'light' || t === 'vibrant') d.setAttribute('data-theme', t);
+      } catch (e) { /* the browser keeps nothing for this site: the default colours stay */ }
+      document.addEventListener('DOMContentLoaded', function () {
+        if (!d.hasAttribute('data-started')) d.classList.remove('js');
+      });
+    }());
+  </script>
+
   <!-- Favicon (inline SVG) -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%233b82f6'/><text x='50' y='68' font-family='Arial' font-size='48' font-weight='bold' text-anchor='middle' fill='white'>RA</text></svg>">
 
@@ -317,7 +334,7 @@
   <footer class="footer">
     <div class="container">
       <p class="footer__text">
-        &copy; <script>document.write(new Date().getFullYear())</script> Raymond Ariwoola. Built with <span class="footer__heart">♥</span> in Dubai.
+        &copy; {{build.year}} Raymond Ariwoola. Built with <span class="footer__heart">♥</span> in Dubai.
       </p>
 {{> theme-switcher}}
     </div>

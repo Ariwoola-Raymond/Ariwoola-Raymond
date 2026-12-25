@@ -6,6 +6,22 @@
 (function () {
   'use strict';
 
+  /* ----- What the visitor's browser allows ----- */
+  // A visitor who has asked their system for less motion gets no counting, typing or gliding.
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var glide = reduceMotion ? 'auto' : 'smooth';
+  // Some browsers refuse to keep anything for a site, and say so by throwing. The page must work all the same.
+  function recall(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function keep(key, value) { try { localStorage.setItem(key, value); } catch (e) { /* nothing is kept: fine */ } }
+  // A link to a section takes the keyboard there as well as the eye, so that the next Tab carries on from the
+  // section and not from the menu, and it leaves the section's address in the address bar.
+  function goTo(target, id) {
+    target.scrollIntoView({ behavior: glide });
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+    if (window.history && history.pushState) history.pushState(null, '', id);
+  }
+
   /* ----- Theme Switching ----- */
   const html = document.documentElement;
   const themeToggle = document.getElementById('themeToggle');
@@ -13,7 +29,8 @@
   const swatches = document.querySelectorAll('[data-set-theme]');
 
   // Load saved theme
-  const savedTheme = localStorage.getItem('ra-theme') || 'dark';
+  var savedTheme = recall('ra-theme');
+  if (!savedTheme || !document.querySelector('[data-set-theme="' + savedTheme + '"]')) savedTheme = 'dark';
   html.setAttribute('data-theme', savedTheme);
   updateActiveSwatch(savedTheme);
 
@@ -26,7 +43,7 @@
     swatch.addEventListener('click', function () {
       var theme = this.getAttribute('data-set-theme');
       html.setAttribute('data-theme', theme);
-      localStorage.setItem('ra-theme', theme);
+      keep('ra-theme', theme);
       updateActiveSwatch(theme);
       themePalette.classList.remove('open');
     });
@@ -71,7 +88,7 @@
   }, { passive: true });
 
   backToTop.addEventListener('click', function () {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: glide });
   });
 
   /* ----- Active Nav Link Highlighting ----- */
@@ -155,26 +172,33 @@
     setTimeout(typeEffect, isDeleting ? deletingSpeed : typingSpeed);
   }
 
-  typeEffect();
+  // The page already shows the first title. It is only typed out and swapped for a visitor who has not asked for less motion.
+  if (!reduceMotion) typeEffect();
 
   /* ----- Scroll Reveal ----- */
   var revealElements = document.querySelectorAll('.reveal, .reveal--left, .reveal--right, .reveal--scale');
 
-  var revealObserver = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('revealed');
-        revealObserver.unobserve(entry.target);
-      }
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealElements.forEach(function (el) { el.classList.add('revealed'); });
+  } else {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -40px 0px'
     });
-  }, {
-    threshold: 0.1,
-    rootMargin: '0px 0px -40px 0px'
-  });
 
-  revealElements.forEach(function (el) {
-    revealObserver.observe(el);
-  });
+    revealElements.forEach(function (el) {
+      revealObserver.observe(el);
+    });
+  }
+  // The first script in the page hides these blocks only while it believes this one is looking after them.
+  document.documentElement.setAttribute('data-started', '');
 
   /* ----- Counter Animation ----- */
   var counters = document.querySelectorAll('[data-count]');
@@ -188,12 +212,16 @@
     });
   }, { threshold: 0.5 });
 
-  counters.forEach(function (counter) {
-    counterObserver.observe(counter);
-  });
+  // The page already shows the final figures. They only count up for a visitor who has not asked for less motion.
+  if (!reduceMotion) {
+    counters.forEach(function (counter) {
+      counterObserver.observe(counter);
+    });
+  }
 
   function animateCounter(el) {
     var target = parseInt(el.getAttribute('data-count'), 10);
+    var written = el.textContent;   // the figure as the content file gives it
     var duration = 2000;
     var startTime = null;
 
@@ -213,6 +241,8 @@
 
       if (progress < 1) {
         requestAnimationFrame(step);
+      } else {
+        el.textContent = written;
       }
     }
 
@@ -227,7 +257,7 @@
       var target = document.querySelector(targetId);
       if (target) {
         e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth' });
+        goTo(target, targetId);
       }
     });
   });
