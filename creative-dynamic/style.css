@@ -1603,3 +1603,10 @@ html:not(.js) #menuBtn { display: none; }
 .hero__title-typed.is-typed .hero__cursor { animation: none; opacity: 0; }
 /* Without scripts nothing is typed, so there is no cursor to show. */
 html:not(.js) .hero__cursor { display: none; }
+
+/* ---------- The back-to-top button before it shows ----------
+   Until the page has been scrolled the button was only made transparent, so the Tab key, walking backwards
+   from the top of the page, stopped at a button nobody could see. Hidden properly, it is out of reach until
+   it shows. It still fades in and out: the rule above it already eases every property that changes. */
+.back-to-top { visibility: hidden; }
+.back-to-top.visible { visibility: visible; }

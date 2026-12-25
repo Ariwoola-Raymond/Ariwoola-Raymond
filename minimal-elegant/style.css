@@ -1045,3 +1045,10 @@ html:not(.js) #menuBtn { display: none; }
   transform: translateY(-260%);
 }
 .skip:focus { transform: none; }
+
+/* ---------- The back-to-top button before it shows ----------
+   Until the page has been scrolled the button was only made transparent, so the Tab key, walking backwards
+   from the top of the page, stopped at a button nobody could see. Hidden properly, it is out of reach until
+   it shows. It still fades in and out: the rule above it already eases every property that changes. */
+.btt { visibility: hidden; }
+.btt.visible { visibility: visible; }
