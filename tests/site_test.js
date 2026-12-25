@@ -128,7 +128,9 @@ const books = readingPlan(JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 
     const violations = await axeViolations(page);
     await page.screenshot({ path: `${OUT}/not-found-${tag}.png` });
     await page.click('main a[href="/"]');
-    await page.waitForLoadState('load');
+    // Wait for the home page itself. Over a real network the address changes a moment before the page's parts
+    // are there, and "loaded" can still be the answer for the page that is being left.
+    await page.waitForFunction(() => location.pathname === '/' && !!document.getElementById('contact'), null, { timeout: 15000 }).catch(() => {});
     const landed = await page.evaluate(() => ({ path: location.pathname, home: !!document.getElementById('contact') }));
     const problems = [];
     if (!response || response.status() !== 404) problems.push('answered with status ' + (response ? response.status() : 'nothing') + ', expected 404');
