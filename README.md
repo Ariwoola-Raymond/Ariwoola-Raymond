@@ -98,6 +98,43 @@ narrow one, which is also what a visitor gets after zooming far in.
 The side-projects button sits in the bottom right corner of every theme (`assets/projects-launcher.css`).
 The four older themes also have a back-to-top button, which goes directly above it. Anything else that
 floats must keep clear of both: `tests/site_test.js` fails when two floating buttons sit on one another.
+Words must keep clear of them too. `tests/site_test.js` looks for words under a floating button on the
+first screen of every page, on a computer and on a phone, and `tests/modes.js` does the same for the home page
+at eleven window widths.
+
+## When a script does not run
+
+A page has to be readable when its script does not run: scripts switched off, a script file that never
+arrives, or a browser that refuses to keep anything for the site. Three rules keep it so, in every theme:
+
+- A block that fades in as it is scrolled to is hidden only while `<html>` carries the class `js`. The first
+  script in each page's `<head>` adds that class, so with scripts off nothing is hidden to begin with.
+- The same script takes the class away again if the theme's own script has not started by the time the page
+  is ready. The theme's script says it has started by setting `data-started` on `<html>`.
+- A control that only a script can work, such as a colour picker or the phone menu's button, is left out
+  while the class is absent (`html:not(.js)`).
+
+A visitor who has asked their device for less motion gets every word at once: nothing fades in, types itself
+or counts up, and links jump instead of gliding. Each stylesheet has a `prefers-reduced-motion` block, and
+each script asks the same question before it starts anything that moves.
+
+`tests/modes.js` checks all of this on every theme. A new block that starts out invisible needs the same
+three rules, or it can stay invisible for good.
+
+## The keyboard
+
+Every theme can be used with the keyboard alone:
+
+- "Skip to content" is the first stop of the Tab key and leads to `<main id="main">`.
+- Whatever moves the page takes the keyboard with it. A link in a menu, a choice in Quick jump and the
+  back-to-top button all put focus where the page went, so the next press of Tab carries on from there.
+- Whatever is closed or not yet shown is hidden with `visibility: hidden`, not only made transparent. The
+  phone menu, the colour pickers and the back-to-top button were once only transparent, and the Tab key
+  stopped at things nobody could see.
+
+`tests/keyboard.js` walks every stop of the Tab key on every theme, forwards and backwards, and fails on a
+stop that cannot be seen or has nothing drawn around it. A new part that hides itself, or that moves the
+page, needs the same care.
 
 ## The reading list
 
