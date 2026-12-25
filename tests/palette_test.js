@@ -1,7 +1,7 @@
 // The quick-jump palette ("/" or Ctrl+K) on every theme: opens, filters, jumps, changes colours, switches theme,
 // and its single-key shortcut can be turned off.
 // Usage: node palette_test.js
-const { BASE, OUT, PAGES, launch, newPage, settled, reporter, axeViolations } = require('./helpers');
+const { BASE, OUT, PAGES, launch, newPage, arrived, bring, reporter, axeViolations } = require('./helpers');
 
 // The home page and /executive-brief/ are the same template, so one of them is enough here.
 const pages = PAGES.filter(([name]) => name !== 'executive-brief');
@@ -15,6 +15,8 @@ const pages = PAGES.filter(([name]) => name !== 'executive-brief');
     await page.goto(BASE + path, { waitUntil: 'networkidle' }); await page.waitForTimeout(700);
     const R = {}; const isOpen = () => page.evaluate(() => { const d = document.querySelector('dialog.cp'); return !!(d && d.open); });
 
+    // The script shows the footer button once it has started, which on a busy computer can be a moment after the page has loaded.
+    await page.waitForFunction(() => { const w = document.querySelector('.ts-jump'); return !!w && !w.hidden; }, null, { timeout: 8000 }).catch(() => {});
     R.trigger = await page.evaluate(() => { const w = document.querySelector('.ts-jump'); return !!w && !w.hidden && w.getClientRects().length > 0; });
     await page.keyboard.press('/'); await page.waitForTimeout(250);
     R.slashOpens = await isOpen();
@@ -27,13 +29,13 @@ const pages = PAGES.filter(([name]) => name !== 'executive-brief');
 
     await page.keyboard.type('contact'); await page.waitForTimeout(150);
     R.filterTop = await page.evaluate(() => (document.querySelector('.cp__opt[aria-selected="true"] .cp__label') || {}).textContent);
-    await page.keyboard.press('Enter'); await settled(page);
+    await page.keyboard.press('Enter'); await arrived(page, '#contact', { max: 400 });
     R.jump = await page.evaluate(() => ({ open: document.querySelector('dialog.cp').open, hash: location.hash, top: Math.round(document.getElementById('contact').getBoundingClientRect().top), focus: document.activeElement.id }));
 
     await page.keyboard.press('Control+k'); await page.waitForTimeout(200); R.ctrlK = await isOpen();
     await page.keyboard.press('Escape'); await page.waitForTimeout(200); R.escCloses = !(await isOpen());
     await page.keyboard.press('ArrowDown');   // must not throw or reopen
-    await page.evaluate(() => document.querySelector('[data-open-palette]').scrollIntoView({ block: 'center' })); await page.waitForTimeout(300);
+    await bring(page, '[data-open-palette]'); await page.waitForTimeout(150);
     await page.click('[data-open-palette]'); await page.waitForTimeout(200); R.buttonOpens = await isOpen();
     // Colour command: pick the first colour that is not the current one.
     const before = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));
@@ -89,7 +91,7 @@ const pages = PAGES.filter(([name]) => name !== 'executive-brief');
   // Phone: opens from the footer button and fits the screen.
   ({ context, page } = await newPage(browser, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }));
   await page.goto(BASE + '/', { waitUntil: 'networkidle' });
-  await page.evaluate(() => document.querySelector('[data-open-palette]').scrollIntoView({ block: 'center' })); await page.waitForTimeout(500);
+  await bring(page, '[data-open-palette]'); await page.waitForTimeout(350);
   await page.tap('[data-open-palette]'); await page.waitForTimeout(400);
   const mob = await page.evaluate(() => { const d = document.querySelector('dialog.cp'); const r = d.getBoundingClientRect(); return { open: d.open, w: Math.round(r.width), left: Math.round(r.left), overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth }; });
   await page.screenshot({ path: `${OUT}/home-palette-mobile.png` });

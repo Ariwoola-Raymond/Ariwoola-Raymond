@@ -76,5 +76,7 @@ a real iPhone before relying on it.
   from `content/site.json`.
 - A theme added or retired: update `PAGES` in `helpers.js`.
 - A new Executive Brief colour pair: add it to the list in `contrast.js`.
-- A check that measures where the page lands after a jump: wait with `settled(page)` from `helpers.js`, never for
-  a fixed time. A smooth scroll down a long page takes over a second, and how long changes with the browser's version.
+- A check that measures where the page lands after a jump: wait with `arrived(page, selector)` from `helpers.js`,
+  never for a fixed time. A smooth scroll down a long page takes over a second, and how long changes with the
+  browser, its version and how busy the computer is. Before pressing something far down the page, put it in view
+  at once with `bring(page, selector)`.

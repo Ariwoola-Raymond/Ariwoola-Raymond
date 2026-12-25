@@ -138,21 +138,35 @@ async function newPage(browser, options = {}) {
   return { context, page };
 }
 
-/* Waits for a jump down the page to finish. A smooth scroll over a long page takes more than a second, and how
-   long depends on the browser and its version, so no fixed wait is safe. This gives the scroll a moment to
-   begin, because the page closes its dialog first, then waits until the page has stopped moving. */
-async function settled(page, { begin = 500, limit = 6000 } = {}) {
-  await page.waitForTimeout(begin);
+/* Waits for a jump down the page to arrive: the element sits just under the top of the window and the page has
+   stopped moving. A smooth scroll down a long page takes more than a second, and how long depends on the
+   browser, its version and how busy the computer is, so no fixed wait is safe, and a page that stands still
+   for a moment may simply not have started yet. This gives up quietly at the limit, and the check that
+   follows then fails as it should. "max" is how far below the top of the window still counts as arrived. */
+async function arrived(page, selector, { max = 120, limit = 12000 } = {}) {
   const started = Date.now();
   let last = null;
   let still = 0;
   while (Date.now() - started < limit) {
-    const y = await page.evaluate(() => Math.round(window.scrollY));
-    still = y === last ? still + 1 : 0;
-    if (still >= 3) return;
-    last = y;
+    const at = await page.evaluate((sel) => {
+      const el = document.querySelector(sel);
+      return el ? { top: Math.round(el.getBoundingClientRect().top), y: Math.round(window.scrollY) } : null;
+    }, selector);
+    still = at && at.y === last ? still + 1 : 0;
+    if (at && at.top >= -5 && at.top <= max && still >= 3) return;
+    last = at ? at.y : null;
     await page.waitForTimeout(100);
   }
+}
+
+/* Puts an element in the middle of the window at once, before a test presses it. The pages scroll smoothly,
+   and a press that has to wait for a long glide to end is at the mercy of how busy the computer is. It waits
+   for the page's typefaces first: one that arrives late moves everything below it by a few hundred pixels,
+   and a press aimed a moment earlier then lands beside its target. */
+async function bring(page, selector) {
+  await page.evaluate(() => (document.fonts ? document.fonts.ready.then(() => true) : true));
+  await page.evaluate((sel) => { const el = document.querySelector(sel); if (el) el.scrollIntoView({ block: 'center', behavior: 'instant' }); }, selector);
+  await page.waitForTimeout(150);
 }
 
 /* The colour of one pixel on screen, as [r, g, b]. x and y are measured from the top left of the window. */
@@ -211,5 +225,5 @@ async function axeViolations(page, selector) {
 
 module.exports = {
   BASE, BASE_MANY, COVERS, ENGINE, OUT, ROOT, PAGES, AXE_TAGS, COVER_COLOUR, COVER_HOST,
-  launch, launchWithOwnContrastTheme, guard, newPage, settled, coverRequests, pixelAt, sameColour, reporter, axeViolations,
+  launch, launchWithOwnContrastTheme, guard, newPage, arrived, bring, coverRequests, pixelAt, sameColour, reporter, axeViolations,
 };

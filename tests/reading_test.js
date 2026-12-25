@@ -9,7 +9,7 @@
 // and passes its address in BASE_MANY; without it, those checks are skipped and the run says so.
 const fs = require('fs');
 const path = require('path');
-const { BASE, BASE_MANY, COVERS, OUT, ROOT, PAGES, COVER_COLOUR, launch, newPage, coverRequests, pixelAt, sameColour, reporter, axeViolations } = require('./helpers');
+const { BASE, BASE_MANY, COVERS, OUT, ROOT, PAGES, COVER_COLOUR, launch, newPage, coverRequests, pixelAt, sameColour, reporter, axeViolations, bring } = require('./helpers');
 const { readingPlan } = require('./fixture');
 
 const read = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -180,7 +180,7 @@ async function bringShelfIntoView(page) {
     // The link opens the whole list as a dialog; its covers are only asked for then.
     const smallBefore = coverRequests(page).filter((u) => SMALL.test(u)).length;
     const linkText = (await page.locator('[data-reading-open]').innerText()).replace(/\s+/g, ' ').trim();
-    await page.locator('[data-reading-open]').scrollIntoViewIfNeeded();
+    await bring(page, '[data-reading-open]');
     await page.click('[data-reading-open]');
     await page.waitForTimeout(700);
     const open = await page.evaluate(() => {
@@ -231,7 +231,7 @@ async function bringShelfIntoView(page) {
     const { context, page } = await newPage(browser, PHONE);
     await page.goto(BASE_MANY + '/', { waitUntil: 'load' });
     await bringShelfIntoView(page);
-    await page.locator('[data-reading-open]').scrollIntoViewIfNeeded();
+    await bring(page, '[data-reading-open]');
     await page.tap('[data-reading-open]'); await page.waitForTimeout(600);
     const fit = await page.evaluate(() => { const d = document.getElementById('reading-all'); const r = d.getBoundingClientRect(); return { open: d.open, left: Math.round(r.left), right: Math.round(r.right), bottom: Math.round(r.bottom), w: window.innerWidth, h: window.innerHeight, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth }; });
     await page.screenshot({ path: `${OUT}/home-collection-phone-${COVERS}.png` });
@@ -244,6 +244,7 @@ async function bringShelfIntoView(page) {
     const { context, page } = await newPage(browser, { ...DESKTOP, javaScriptEnabled: false });
     await page.goto(BASE_MANY + route, { waitUntil: 'load' });
     const closed = await page.evaluate(() => document.getElementById('reading-all').getClientRects().length);
+    await bring(page, '[data-reading-open]');
     await page.click('[data-reading-open]'); await page.waitForTimeout(500);
     const inPlace = await page.evaluate(() => { const d = document.getElementById('reading-all'); return { shown: d.getClientRects().length > 0, open: d.open, position: getComputedStyle(d).position, rows: d.querySelectorAll('.rd-row').length, hash: location.hash, close: d.querySelector('[data-reading-close]').getAttribute('href') }; });
     await page.click('[data-reading-close]'); await page.waitForTimeout(300);
