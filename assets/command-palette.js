@@ -67,13 +67,20 @@
     if (window.history && history.pushState) history.pushState(null, '', '#' + sec.id);
   }
 
+  /* The keyboard goes up with the page, to the first landmark: the header or the menu. The next press of Tab
+     then starts from the top, whatever had focus when the list was opened. */
+  function goToTop() {
+    window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    const first = document.querySelector('body > header, body > nav');
+    if (!first) return;
+    if (!first.hasAttribute('tabindex')) first.setAttribute('tabindex', '-1');
+    first.focus({ preventScroll: true });
+  }
+
   function commands() {
     const out = [];
 
-    out.push({
-      group: 'Go to', label: 'Top of page', keywords: 'start home beginning',
-      run() { window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' }); },
-    });
+    out.push({ group: 'Go to', label: 'Top of page', keywords: 'start home beginning', run() { goToTop(); } });
     const seen = new Set();
     document.querySelectorAll('section[id]').forEach((sec) => {
       if (seen.has(sec.id) || sec.closest('dialog') || !sec.getClientRects().length) return;
@@ -277,7 +284,11 @@
     dialog.querySelector('.cp__close').addEventListener('click', close);
     dialog.addEventListener('click', (e) => { if (e.target === dialog) close(); });
     dialog.addEventListener('close', () => {
-      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus({ preventScroll: true });
+      // Focus goes back to where it was, unless the chosen command has already taken it somewhere: a jump to
+      // a section takes the keyboard along, and handing it back here would leave it behind.
+      const now = document.activeElement;
+      const taken = !!now && now !== document.body && now !== lastFocus && !dialog.contains(now);
+      if (!taken && lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus({ preventScroll: true });
       lastFocus = null;
     });
   }

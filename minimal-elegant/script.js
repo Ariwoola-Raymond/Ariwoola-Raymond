@@ -71,6 +71,10 @@
 
   btt.addEventListener('click', function () {
     window.scrollTo({ top: 0, behavior: glide });
+    // The keyboard goes up with the page. This button comes last in the page's order, so without this the
+    // next press of Tab would carry on from the foot of the page, and Shift+Tab would scroll back down to it.
+    if (!nav.hasAttribute('tabindex')) nav.setAttribute('tabindex', '-1');
+    nav.focus({ preventScroll: true });
   });
 
   /* Active link */

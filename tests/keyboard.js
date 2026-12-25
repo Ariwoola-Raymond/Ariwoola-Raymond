@@ -1,6 +1,7 @@
 // Every theme, used with the keyboard alone: the page's landmarks, the skip link, and a walk through every stop
 // of the Tab key, forwards and backwards. A stop fails if a sighted keyboard user could not follow it: focus on
-// something invisible or off screen, or focus with nothing drawn to show it.
+// something invisible or off screen, or focus with nothing drawn to show it. Where a theme has a back-to-top
+// button, it is pressed too: the keyboard has to go up with the page.
 //
 // Safari stops only at buttons and fields until "Press Tab to highlight each item on a webpage" is switched on
 // in its settings, and the build of its engine that Playwright provides has no such switch. There the skip link
@@ -92,6 +93,33 @@ const stopNow = () => {
       t.check(Math.min(...counts) >= FEWEST_STOPS && lost.length === 0 && closed.length === 0,
         `${name.padEnd(19)} ${String(width).padStart(4)}px: every stop of the Tab key can be seen and is marked, ${counts[0]} forwards and ${counts[1]} backwards, and closed panels are out of reach`, { stops: counts, lost: lost.slice(0, 8), closedPanelsStillReachable: closed });
     }
+
+    // --- "Back to top", pressed with the keyboard ---
+    // The button comes last in the page's order. If focus stayed on it, the next press of Tab would carry on
+    // from the foot of the page, and Shift+Tab would scroll straight back down. Motion is left on here, as
+    // most visitors have it: the page glides up while the button fades away under the keyboard.
+    ({ context, page } = await newPage(browser, { viewport: { width: 1280, height: 800 } }));
+    await page.goto(BASE + path, { waitUntil: 'load' }); await page.waitForTimeout(600);
+    if (await page.evaluate(() => !!document.querySelector('#backToTop, #btt'))) {
+      const went = {};
+      for (const key of ['Tab', 'Shift+Tab']) {
+        await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+        await page.waitForFunction(() => document.querySelector('#backToTop, #btt').classList.contains('visible'), null, { timeout: 8000 }).catch(() => {});
+        await page.waitForTimeout(450);   // the button fades in
+        await page.focus('#backToTop, #btt');
+        await page.keyboard.press('Enter');
+        await page.waitForFunction(() => window.scrollY === 0, null, { timeout: 12000 }).catch(() => {});
+        await page.waitForTimeout(500);   // and fades out again
+        const atTop = await page.evaluate(() => { const first = document.querySelector('body > header, body > nav'); return window.scrollY === 0 && !!first && first.contains(document.activeElement); });
+        await page.keyboard.press(key); await page.waitForTimeout(300);
+        const next = await page.evaluate(stopNow);
+        // Going backwards from the top, focus may leave the page for the browser's own bar. That is still the top.
+        went[key] = { atTop, next: next ? next.label : 'out of the page', seen: !next || (!next.invisible && !next.offScreen), pageAt: await page.evaluate(() => Math.round(window.scrollY)) };
+      }
+      t.check(['Tab', 'Shift+Tab'].every((key) => went[key].atTop && went[key].seen && went[key].pageAt === 0),
+        `${name.padEnd(19)} "Back to top" by keyboard: the keyboard goes up with the page, and the next press either way stays at the top`, went);
+    }
+    await context.close();
   }
 
   if (!TAB_STOPS_AT_LINKS) console.log('     (Safari\'s engine: the skip link was given focus directly, and the walks cover buttons and fields only. See the top of this file.)');
