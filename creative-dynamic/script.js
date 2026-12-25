@@ -22,6 +22,12 @@
     if (window.history && history.pushState) history.pushState(null, '', id);
   }
 
+  /* ----- The year in the footer ----- */
+  // The page is built with the year of the build written into it, and that is what a visitor without scripts
+  // gets. The site is only built again when something is published, so here the year follows the calendar.
+  var year = document.getElementById('year');
+  if (year) year.textContent = String(new Date().getFullYear());
+
   /* ----- Theme Switching ----- */
   const html = document.documentElement;
   const themeToggle = document.getElementById('themeToggle');

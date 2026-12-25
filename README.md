@@ -118,6 +118,11 @@ A visitor who has asked their device for less motion gets every word at once: no
 or counts up, and links jump instead of gliding. Each stylesheet has a `prefers-reduced-motion` block, and
 each script asks the same question before it starts anything that moves.
 
+The year in each footer works the same way round. The build writes the year into the page, which is what a
+visitor without scripts gets, and the page's script then sets it from the visitor's calendar. The site is only
+built again when something is published, so without that second step every footer would show last year from
+the first of January until the next change.
+
 `tests/modes.js` checks all of this on every theme. A new block that starts out invisible needs the same
 three rules, or it can stay invisible for good.
 

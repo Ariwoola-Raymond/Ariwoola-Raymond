@@ -39,6 +39,12 @@
     });
   }
 
+  /* ----- The year in the footer ----- */
+  // The page is built with the year of the build written into it, and that is what a visitor without scripts
+  // gets. The site is only built again when something is published, so here the year follows the calendar.
+  var year = doc.getElementById('year');
+  if (year) year.textContent = String(new Date().getFullYear());
+
   function init() {
     /* ----- "You are here": the path in the top bar and the matching node on the map ----- */
     var pathNow = doc.getElementById('pathNow');

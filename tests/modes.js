@@ -1,5 +1,6 @@
 // The home page with JavaScript off, with reduced motion and at eleven screen widths. Then every theme in a Windows
 // contrast theme, and every theme when scripts are off, stop early or may keep nothing, and with less motion.
+// Last, the year in every footer, with the page's calendar moved to next January.
 // Usage: node modes.js
 const { BASE, OUT, ENGINE, launch, launchWithOwnContrastTheme, newPage, typefacesIn, wordsUnderButtons, reporter } = require('./helpers');
 
@@ -313,6 +314,35 @@ const URL = BASE + '/';
       await context.close();
       t.check(went.focus === 'experience' && went.hash === '#experience' && went.top >= -5 && went.top <= 140, `${name}: a link in the menu takes the keyboard to its section and leaves its address`, went);
     }
+  }
+
+  // 7) The year in the footer. Each page is built with the year written into it, and the site is only built
+  //    again when something is published. So the page's script has to follow the visitor's calendar, or every
+  //    January the footer would show last year until the next change to the site.
+  const thisYear = new Date().getFullYear();
+  const yearShown = () => { const m = ([...document.querySelectorAll('footer')].map((f) => f.textContent).join(' ') || document.body.textContent).match(/©\s*(\d{4})/); return m ? Number(m[1]) : null; };
+  for (const [name, path] of contrastPages) {
+    // The page's calendar is moved to the second of January next year.
+    ({ context, page } = await newPage(browser, { viewport: { width: 1280, height: 800 } }));
+    await page.addInitScript((next) => {
+      const Real = Date;
+      const ahead = new Real(next, 0, 2, 10).getTime() - Real.now();
+      class Moved extends Real {
+        constructor(...args) { if (args.length) super(...args); else super(Real.now() + ahead); }
+        static now() { return Real.now() + ahead; }
+      }
+      window.Date = Moved;
+    }, thisYear + 1);
+    await page.goto(BASE + path, { waitUntil: 'load' }); await page.waitForTimeout(400);
+    const nextJanuary = await page.evaluate(yearShown);
+    await context.close();
+    // Without scripts nothing can correct it, so the year of the build has to be there to begin with.
+    ({ context, page } = await newPage(browser, { viewport: { width: 1280, height: 800 }, javaScriptEnabled: false }));
+    await page.goto(BASE + path, { waitUntil: 'load' });
+    const withoutScripts = await page.evaluate(yearShown);
+    await context.close();
+    t.check(nextJanuary === thisYear + 1 && (withoutScripts === thisYear || withoutScripts === thisYear - 1),
+      `${name}: the year in the footer follows the visitor's calendar, and without scripts it is the year of the build`, { nextJanuary, withoutScripts });
   }
 
   t.done();
