@@ -1,7 +1,7 @@
-// The home page with JavaScript off, with reduced motion and at nine screen widths. Then every theme in a Windows
+// The home page with JavaScript off, with reduced motion and at eleven screen widths. Then every theme in a Windows
 // contrast theme, and every theme when scripts are off, stop early or may keep nothing, and with less motion.
 // Usage: node modes.js
-const { BASE, OUT, ENGINE, launch, launchWithOwnContrastTheme, newPage, reporter } = require('./helpers');
+const { BASE, OUT, ENGINE, launch, launchWithOwnContrastTheme, newPage, typefacesIn, wordsUnderButtons, reporter } = require('./helpers');
 
 const URL = BASE + '/';
 
@@ -34,15 +34,19 @@ const URL = BASE + '/';
   t.check(reduced.waiting === 0 && reduced.opacityZero === 0 && reduced.firstCount === '10,000' && reduced.scroll === 'auto', 'with reduced motion everything is visible at once', reduced);
   await context.close();
 
-  // 3) Widths: the page never scrolls sideways, and the situation tabs change from a column to a row at 860px.
-  for (const w of [320, 360, 414, 600, 768, 820, 1024, 1280, 1920]) {
+  // 3) Widths: the page never scrolls sideways, the situation tabs change from a column to a row at 860px, and no
+  //    words sit under the side-projects button on the first screen. Between about 900 and 1160 pixels the strip of
+  //    sections at the foot of the first screen is too long to fit, which is where it used to run under the button.
+  for (const w of [320, 360, 414, 600, 768, 820, 960, 1024, 1100, 1280, 1920]) {
     ({ context, page } = await newPage(browser, { viewport: { width: w, height: 900 } }));
     await page.goto(URL, { waitUntil: 'load' }); await page.waitForTimeout(500);
+    await typefacesIn(page);
     const r = await page.evaluate(() => {
       const de = document.documentElement;
       return { overflow: de.scrollWidth - de.clientWidth, orient: document.querySelector('.sit__list').getAttribute('aria-orientation') };
     });
-    t.check(r.overflow === 0 && r.orient === (w <= 860 ? 'horizontal' : 'vertical'), `${String(w).padStart(4)}px wide: no sideways scroll, tabs ${r.orient}`, r);
+    r.covered = await page.evaluate(wordsUnderButtons);
+    t.check(r.overflow === 0 && r.orient === (w <= 860 ? 'horizontal' : 'vertical') && r.covered.length === 0, `${String(w).padStart(4)}px wide: no sideways scroll, tabs ${r.orient}, no words under a floating button`, r);
     if (w === 820 || w === 1920) await page.screenshot({ path: `${OUT}/home-w${w}.png` });
     await context.close();
   }

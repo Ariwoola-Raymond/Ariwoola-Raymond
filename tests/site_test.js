@@ -2,7 +2,7 @@
 // Usage: node site_test.js
 const fs = require('fs');
 const path = require('path');
-const { BASE, OUT, ROOT, PAGES, launch, newPage, reporter, axeViolations } = require('./helpers');
+const { BASE, OUT, ROOT, PAGES, launch, newPage, typefacesIn, wordsUnderButtons, reporter, axeViolations } = require('./helpers');
 const { readingPlan } = require('./fixture');
 
 // How many books the Reading shelf should hold, worked out from the content file.
@@ -22,6 +22,9 @@ const books = readingPlan(JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 
       await page.waitForTimeout(1500);
       // Measured here too, before any scrolling: a block waiting to slide in from the side can widen the page until it arrives.
       const overflowAtTop = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      // On the first screen, no words may sit under a floating button.
+      await typefacesIn(page);
+      const coveredAtTop = await page.evaluate(wordsUnderButtons);
       // Scroll the whole page so every scroll-triggered entrance has run before anything is measured.
       const total = await page.evaluate(() => document.documentElement.scrollHeight);
       for (let y = 0; y < total; y += Math.round(h * 0.7)) { await page.evaluate((v) => window.scrollTo(0, v), y); await page.waitForTimeout(110); }
@@ -78,6 +81,7 @@ const books = readingPlan(JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 
       if (failed.length) problems.push('failed requests ' + JSON.stringify(failed));
       if (info.overflow > 1) problems.push('sideways overflow ' + info.overflow + 'px');
       if (overflowAtTop > 1) problems.push('sideways overflow at the top of the page, before scrolling: ' + overflowAtTop + 'px');
+      if (coveredAtTop.length) problems.push('words under a floating button on the first screen: ' + coveredAtTop.join('; '));
       if (info.roles !== 6 && info.stops !== 6) problems.push('roles=' + info.roles);
       if (!info.order) problems.push('current role is not first');
       if (!info.pce || info.pceCards !== 4 || info.pceCss !== 'grid' || info.pceBeforeEducation !== true) problems.push('people-experience ' + JSON.stringify([info.pce, info.pceCards, info.pceCss, info.pceBeforeEducation]));

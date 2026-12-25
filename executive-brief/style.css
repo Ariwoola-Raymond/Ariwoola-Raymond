@@ -679,6 +679,14 @@ h2 { font-size: var(--step-3); }
   scrollbar-width: none;
 }
 .hero__index ol::-webkit-scrollbar { display: none; }
+/* The side-projects button floats in the bottom right corner, 24px in and 44px wide, right where this strip
+   ends on the first screen. On a window too narrow for all the sections, the strip scrolls sideways, and its
+   last visible word used to sit under the button. The strip's box now stops 8px short of the button. */
+.hero__index ol { margin-right: max(0px, calc(76px - var(--gutter))); }
+/* The strip is one cell of the hero's grid. A grid cell will not shrink below the width of what is in it unless
+   told that it may, so on a window narrower than the eleven sections the whole strip stuck out past the right
+   edge, where it was cut off and could not be scrolled. Allowed to shrink, the list scrolls as it was meant to. */
+.hero__index { min-width: 0; }
 .hero__index a {
   display: flex;
   align-items: baseline;

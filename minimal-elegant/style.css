@@ -979,6 +979,8 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 @media (max-width: 640px) {
   .btt { right: calc(1rem + 2px); bottom: calc(1rem + 40px + 12px); }
 }
+/* The word "Scroll" stands in the same corner on the first screen, and was half hidden by the same button. */
+.hero__scroll { bottom: calc(1.5rem + 44px + 16px); }
 
 /* A Windows contrast theme replaces the page's colours with the visitor's own. The colour picker would be an
    empty button that changes nothing, so it is left out. */

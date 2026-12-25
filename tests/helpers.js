@@ -183,6 +183,40 @@ async function bring(page, selector) {
   await page.waitForTimeout(100);
 }
 
+/* Runs in the page (pass it to page.evaluate): the words that sit under a small button floating over the page,
+   such as the side-projects button, as short lines. It looks at the lines of text themselves, not at the
+   boxes around them, and at whatever is on screen at the moment. */
+const wordsUnderButtons = () => {
+  const floating = [...document.querySelectorAll('body *')].filter((e) => {
+    const c = getComputedStyle(e), r = e.getBoundingClientRect();
+    return c.position === 'fixed' && c.visibility !== 'hidden' && parseFloat(c.opacity) > 0.05 && r.width > 0 && r.width < 120 && r.height < 120 && r.top > window.innerHeight / 2;
+  });
+  const found = new Set();
+  for (const button of floating) {
+    const b = button.getBoundingClientRect();
+    for (const el of document.querySelectorAll('body *')) {
+      if (button.contains(el) || el.contains(button)) continue;
+      if (![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 1)) continue;
+      const c = getComputedStyle(el);
+      if (c.visibility === 'hidden' || parseFloat(c.opacity) < 0.05) continue;
+      // What a scrolling box cuts off cannot be seen, so only the part of each line inside every such box counts.
+      const windows = [];
+      for (let box = el.parentElement; box && box !== document.documentElement; box = box.parentElement) {
+        const o = getComputedStyle(box);
+        if (o.overflowX !== 'visible' || o.overflowY !== 'visible') windows.push(box.getBoundingClientRect());
+      }
+      const range = document.createRange(); range.selectNodeContents(el);
+      for (const line of range.getClientRects()) {
+        let left = line.left, right = line.right, top = line.top, bottom = line.bottom;
+        for (const w of windows) { left = Math.max(left, w.left); right = Math.min(right, w.right); top = Math.max(top, w.top); bottom = Math.min(bottom, w.bottom); }
+        const across = Math.min(right, b.right) - Math.max(left, b.left), down = Math.min(bottom, b.bottom) - Math.max(top, b.top);
+        if (right - left > 2 && across > 2 && down > 2) { found.add(`"${el.textContent.trim().slice(0, 24)}" under ${String(button.className).split(' ')[0] || button.id}`); break; }
+      }
+    }
+  }
+  return [...found];
+};
+
 /* The colour of one pixel on screen, as [r, g, b]. x and y are measured from the top left of the window. */
 async function pixelAt(page, x, y) {
   const png = await page.screenshot({ clip: { x: Math.round(x), y: Math.round(y), width: 1, height: 1 } });
@@ -239,5 +273,5 @@ async function axeViolations(page, selector) {
 
 module.exports = {
   BASE, BASE_MANY, COVERS, ENGINE, OUT, ROOT, PAGES, AXE_TAGS, COVER_COLOUR, COVER_HOST,
-  launch, launchWithOwnContrastTheme, guard, newPage, arrived, bring, typefacesIn, coverRequests, pixelAt, sameColour, reporter, axeViolations,
+  launch, launchWithOwnContrastTheme, guard, newPage, arrived, bring, typefacesIn, wordsUnderButtons, coverRequests, pixelAt, sameColour, reporter, axeViolations,
 };
