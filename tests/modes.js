@@ -227,7 +227,13 @@ const URL = BASE + '/';
   };
   const walkDown = async (pg) => {
     const height = await pg.evaluate(() => document.documentElement.scrollHeight);
-    for (let y = 0; y < height; y += 500) { await pg.evaluate((v) => window.scrollTo({ top: v, behavior: 'instant' }), y); await pg.waitForTimeout(60); }
+    for (let y = 0; y < height; y += 400) { await pg.evaluate((v) => window.scrollTo({ top: v, behavior: 'instant' }), y); await pg.waitForTimeout(80); }
+    // A block that was on screen for a single frame may not have been noticed. Visit whatever is still waiting.
+    const waiting = await pg.evaluate(() => document.querySelectorAll('.reveal:not(.revealed), .reveal--left:not(.revealed), .reveal--right:not(.revealed), .reveal--scale:not(.revealed), [data-reveal]:not(.is-in)').length);
+    for (let i = 0; i < waiting; i += 1) {
+      await pg.evaluate(() => { const el = document.querySelector('.reveal:not(.revealed), .reveal--left:not(.revealed), .reveal--right:not(.revealed), .reveal--scale:not(.revealed), [data-reveal]:not(.is-in)'); if (el) el.scrollIntoView({ block: 'center', behavior: 'instant' }); });
+      await pg.waitForTimeout(160);
+    }
     await pg.waitForTimeout(1100);
   };
   const olderThemes = contrastPages.slice(2).map(([name]) => name);

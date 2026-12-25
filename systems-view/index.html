@@ -9,7 +9,7 @@
 
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%2312161a'/><path d='M28 30h20v0M28 30v40M28 70h44M72 70V50' fill='none' stroke='%236ea0ff' stroke-width='6' stroke-linecap='round'/><circle cx='28' cy='30' r='9' fill='%236ea0ff'/><circle cx='72' cy='50' r='9' fill='%233ddc97'/><circle cx='50' cy='30' r='6' fill='%23f3f5f2'/></svg>">
 
-  <!-- Runs before first paint: flags JS support and restores the saved light/dark choice -->
+  <!-- Runs before first paint: flags JS support, restores the saved light/dark choice, and takes the flag back if the theme's script never starts -->
   <script>
     (function () {
       var d = document.documentElement;
@@ -18,6 +18,11 @@
         var t = localStorage.getItem('ra-theme-systems');
         if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
       } catch (e) {}
+      // If this theme's own script has not started by the time the page has been read, nothing would ever fade
+      // the hidden blocks in. Taking the class away shows the page the way it reads without scripts.
+      document.addEventListener('DOMContentLoaded', function () {
+        if (!d.hasAttribute('data-started')) d.classList.remove('js');
+      });
     }());
   </script>
 

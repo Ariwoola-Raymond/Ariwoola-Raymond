@@ -95,6 +95,13 @@
     });
   }
 
-  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init, { once: true });
-  else init();
+  /* The first script in the page hides the blocks that fade in only while it believes this script is looking
+     after them. Reaching this line says that it has started. If init() then fails, the page falls back to the
+     way it reads without scripts, so that nothing stays hidden. */
+  root.setAttribute('data-started', '');
+  function start() {
+    try { init(); } catch (e) { root.classList.remove('js'); throw e; }
+  }
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start, { once: true });
+  else start();
 }());

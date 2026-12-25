@@ -9,7 +9,7 @@
 
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='6' fill='%23071d22'/><text x='50' y='66' font-family='Arial' font-size='44' font-weight='bold' text-anchor='middle' fill='%23ff7a59'>RA</text></svg>">
 
-  <!-- Runs before first paint: flags JS support and restores the saved palette -->
+  <!-- Runs before first paint: flags JS support, restores the saved palette, and takes the flag back if the theme's script never starts -->
   <script>
     (function () {
       var d = document.documentElement;
@@ -18,6 +18,11 @@
         var t = localStorage.getItem('ra-theme-brief');
         if (t === 'petrol' || t === 'midnight' || t === 'graphite' || t === 'mono') d.setAttribute('data-theme', t);
       } catch (e) {}
+      // If this theme's own script has not started by the time the page has been read, nothing would ever fade
+      // the hidden blocks in. Taking the class away shows the page the way it reads without scripts.
+      document.addEventListener('DOMContentLoaded', function () {
+        if (!d.hasAttribute('data-started')) d.classList.remove('js');
+      });
     }());
   </script>
 
